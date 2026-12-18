@@ -1,5 +1,7 @@
 # 2026 年 12 月 · 申报和验收
 
+[月赛资料](README.md) · [版本发布](../engineering/release.md)
+
 [12 月报名表](https://bxup9uklfcb.feishu.cn/share/base/form/shrcnWUMlgpbwHaXgzV7HmNhNhg) · [章程](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd) · [12 月执行规则记录](https://github.com/Milky2018/osc2026-guide/blob/a8ce738b2832647ba5c34dbf9cda078d4d9ffab3/references/2026-09-12-hackathon-research.md) · [一页草稿](proposal.md)
 
 采用 12 月 11 日核对的当月执行口径。通用章程的组队、项目数、自动参与评优及旧金额有不同表述，提交时按当月表单与主办方最新答复复核。12 月个人参赛，最多申报 3 项，激励每人最多计 1 项。报名和验收均截至 **2026-12-31 23:59 北京时间**。本项目只报 [Science](https://github.com/pu-007/gaborsight-science)，申请新生态项目方向。Lab 是专门开发的下游应用，Workspace 展示工程过程，Archive 是原作。月赛只需公开 GitHub 地址。
@@ -7,7 +9,7 @@
 ## 提交前由本人核对
 
 - [ ] 亲自写一页 Markdown。清楚说明痛点、三种完整场景、通用性、技术取舍、实现范围、测试文档、交付目标与唯一参赛链接。讨论稿不能冒充本人定稿。联系方式仅填表单。
-- [ ] 如实区分已有基础和本期贡献。原作未作为 MoonBit 作品申报，原基准没有根许可证，归档时原创代码采用 MIT。交代重写范围和排除资产。新项目最终认定由主办方决定。
+- [ ] 如实区分已有基础和本期贡献。据作者说明，原作未作为 MoonBit 作品申报，原基准没有根许可证，归档时原创代码采用 MIT。交代重写范围和排除资产。新项目最终认定由主办方决定。
 - [ ] 检查生态重合。12 月 18 日 `moon search psychophysics --limit 5` 未命中，`staircase` 仅见 SSH 项目。`gabor` 含 [图像处理](https://mooncakes.io/docs/walkzzz/image.process) 和 [DSP](https://mooncakes.io/docs/hwlxmm/dsp)，与实验刺激、应答状态和阈值估计的用途不同。提交前再查一次，避免绝对首创表述。
 - [ ] 如有意参与季度评选，在报名时勾选。用同一 GitHub 账号登录 MoonBit365 领取符合条件的激励。MoonBit365、Mooncakes、GitHub 各自独立。12 月口径为初审 300 元等值 MoonBit365 Token，验收另 500 元现金，非本项目收益承诺。
 - [ ] 本人核对提交记录、邮箱和初审反馈。允许尚无代码时申报，无需为提交数制造空提交。

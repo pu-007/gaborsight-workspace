@@ -1,5 +1,34 @@
 # GaborSight Workspace · 跨仓库开发指南
 
+[首页](README.md) · [分层地图](docs/README.md) · [当前进度](PROGRESS.md) · [任务](tasks/README.md) · [贡献与 PR](CONTRIBUTING.md)
+
+## 第一次进入，先建立最少上下文
+
+1. 确认 `git rev-parse --show-toplevel`。父仓管理方法和证据，独立子仓存软件。工作区根没有 `moon.mod`。先读进度和任务，核对 `scripts/status.sh`。`scripts/bootstrap.sh` 补齐缺失子仓，不重置工作树。版本清单与当前 HEAD 不同就先确认是开发中还是基线过期。
+2. 每次新任务先 `moonx scripts/skills.mbtx`。安装器校验固定 SHA，自动补齐缺少的七个技能。`bootstrap.sh` 和 `verify.sh` 也会运行它。[版本、缓存与更新](docs/moonbit/skills.md)写明冲突处理。只读所需技能，不要把所有参考文件塞入上下文。
+3. 按任务读[工程](docs/engineering/README.md)、[架构](docs/architecture/README.md)或[科学验证](docs/verification/README.md)，进入子仓再读本地 `AGENTS.md` 与 `docs/README.md`。找出可编辑路径、负责角色、输入与验收条件。不要从规划推断已有能力。
+4. 把当前 SHA、工作目录、任务目标和第一项验证写进任务条目。优先复现一个最小失败。工作树不干净时先识别既有改动，保留它们。只在此次任务负责的路径内写入。
+
+## 官方技能路由
+
+所有名称对应 `.agents/skills/<名称>/SKILL.md`。从 [moonbitlang/skills](https://github.com/moonbitlang/skills/tree/964304f806ba0892f2df26bfa41259e1e8116ce4/skills) 按审核过的版本安装。技能属于工作区开发工具，不能成为用户编译独立库的前置条件。
+
+| 当前任务 | 明确使用 | 工程检查 |
+|---|---|---|
+| 版本、语法、诊断、平台疑问 | `moonbit-orientation` | 当前工具链与实际 API |
+| 常规编码、模块、测试、脚本 | `moonbit-agent-guide` | 实际包布局、`moon ide`、`.mbtx` |
+| 新接口的规范与反例 | `moonbit-spec-test-development` | 先定义输入域、错误和可观察结果 |
+| 从已有 MoonBit 实现提取测试 | `moonbit-extract-spec-test` | 与外部定义交叉核对，拒绝锁死错误 |
+| 证明、契约、引理和循环不变量 | `moonbit-proof` | 执行证明并检查非空目标、前提和报告 |
+| 语义重构和拆包 | `moonbit-refactoring` | 查看引用、预览补丁、核对 `.mbti` |
+| 单独的 C 绑定 | `moonbit-c-binding` | ABI 与内存所有权。浏览器 DOM 不用此技能 |
+
+## 项目目标和角色
+
+Science 统一刺激定义、心理物理测量、实验与验证，子包应能独立使用。Lab 面向成人弱视训练，目标有完整五模式、跨会话记录、历史与恢复。当前界面仍是无计时预览，不能声称可以正式使用。跨仓需求见[产品范围](docs/project/training.md)。
+
+角色不超过四个。`gs-lead` 持有父仓进度，`gs-code` 只写一个分支，`gs-review` 独立验证，`gs-visual` 实际操作和看图。按需启用，角色介绍见 [bots](bots/README.md)。Orca 角色创建、Agent 自己的审查结论、CI 和 GitHub 的批准是不同状态，不可互相代签。
+
 此仓公开。所有记录面向未来的维护者。进入任务先读 [README](README.md)、[进度](PROGRESS.md)、[阶段目标](GOALS.md)、[任务目录](tasks/) 和 [架构](docs/architecture.md)。运行 `scripts/status.sh` 查看子仓分支与本地改动。进入目标仓后重新阅读它自己的 `AGENTS.md`。工具不一定跨 Git 根加载规则，独立 worktree 的任务说明应附上影响该任务的契约和链接。
 
 ## 边界
@@ -8,7 +37,7 @@
 - `gaborsight-science` 是唯一申报主体。科学文档、参考公式、测试、示例、CI 和许可要能独立使用。按文献、解析算例与独立复核修正旧行为，严禁把历史输出当作唯一基准。通用库不依赖前端、系统时钟、GUI、数据库或游戏化策略。
 - `gaborsight-lab` 是 MoonBit + Rabbita 浏览器应用。真实接入只使用已发布的 Science 版本。平台 FFI 需说明边界。预览、应用、物理测量的证据分开记录。[三轮真实反馈](docs/feedback/README.md) 必须能复现。
 - `gaborsight-archive` 已归档，仅查历史。禁止修改、重新发布、恢复第三方教程或复制旧代码树。未确认素材不能进任何新仓。
-- 核心科学结论不交给单个 Agent 自证。测试全用合成数据。公开文档和 CI 不得包含患者隐私、个人病史、私聊、凭据或未授权材料。禁止向模型传递密钥。登录、发布、申报与远端治理按用户授权分开处理。
+- 核心科学结论不交给单个 Agent 自证。测试全用合成数据。除本人明确授权的 Workspace README 和申报讨论稿叙述外，公开文档和 CI 不得包含患者隐私、个人病史、私聊、凭据或未授权材料。禁止向模型传递密钥。登录、发布、申报与远端治理按用户授权分开处理。
 
 ## MoonBit 1.0 RC2 原生工作方式
 
@@ -31,4 +60,14 @@
 6. **验证**。在负责的子仓执行 `moon fmt`，检查差异，运行 `moon fmt --check`、`moon check --deny-warn`、`moon build`、`moon test --deny-warn`、`moon info`。审阅 `git diff -- '*.mbti'` 与新增文件。Science 加测 `--target all`，Lab 只测试 JS，页面改动还需 Playwright。集成前回父仓运行 `scripts/verify.sh --browser`。该脚本要求工作树接口已与 Git 索引一致。
 7. **交接**。按 [协作约定](docs/collaboration.md) 记录提交、验证证据、未覆盖条件和下一步。每个任务单独维护记录，协调者更新进度和基线。不得以仅有框架、README 或 CI 通过声称发布、实验或反馈已完成。
 
-详见 [工具链与 AI 开发方法](docs/moonbit.md)。本地可选 `.agents/skills/moonbit-orientation`、`moonbit-agent-guide`、`moonbit-refactoring`、`moonbit-spec-test-development`。比赛资料由 `.agents/skill/osc2026-guide` 提供本地索引，未安装时看 [赛事清单](docs/competition/checklist.md)。这些本地目录不进入 Git。`AGENT.md` 是本文件的兼容入口。
+详见 [工具链与 AI 开发方法](docs/moonbit.md)。工作区自动校验上表七个技能。比赛资料由 `.agents/skill/osc2026-guide` 提供本地索引，未安装时看 [赛事清单](docs/competition/checklist.md)。这些本地目录不进入 Git。`AGENT.md` 是本文件的兼容入口。
+
+## 交付前必须能够回答的问题
+
+- **方法是否改变？** 公式、参考和单位写在 Science。解析案例和独立 Python 数据要先定容差。跨后端比较时保留最大误差、失败输入与样本数。[方法](docs/verification/numerical.md)。
+- **离散规则如何保证？** 运行 `moon -C gaborsight-science prove --deny-warn`，并在 Science 根执行 `moonx validation/prove.mbtx`。检查当前报告、目标数与契约。零目标、超时和未启用不算通过。使用 `@process.run` 显式拒绝非零退出或检查返回的退出码。[证明](docs/moonbit/proof.md)。
+- **用户看到的东西是否正确？** 修改界面、刺激或图表时必须实际打开浏览器、模拟操作并用多模态能力查看截图。逐项核对布局、位置、状态、错误和缺失条件。没有读图能力就交给具备能力的审核者，留下“未验证”。[步骤](docs/verification/visual.md)。
+- **版本如何交付？** 独立任务分支、[PR](docs/engineering/github-cli.md)、[CI](docs/engineering/ci.md)、[发布](docs/engineering/release.md)与真实下游接入分别记录。断网后先查上次操作的结果，再重试。公开副作用和清理遵守授权范围。
+- **下个任务能否避免同一错误？** 在状态变化时同步任务，按[问题簿](docs/verification/incidents.md)记录最小失败、修正、复测和规则变更。复审旧记录，列出可恢复的清理建议，只有本人明确确认后才删除。[维护机制](docs/agents/maintenance.md)。
+
+改文档时从分层地图检查可达性。新文件先暂存，`moonx scripts/docs.mbtx` 检查相对链接，手工核对外链、截图与图表。项目叙述与技术参考分开写。README 和申报故事可用 `qu-ai-wei` 打磨已有内容，保留作者原意和证据强度，正式申报由本人撰写。不得把历史私聊或未经授权的个人信息扩散到公开仓库。

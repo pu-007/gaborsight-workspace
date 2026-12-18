@@ -8,3 +8,6 @@
 /.local/
 .env*
 .DS_Store
+
+_build/
+symbols.jsonl

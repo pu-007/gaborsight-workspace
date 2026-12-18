@@ -1,0 +1,37 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+}
+----
+
+///| Check repository-relative inline links in tracked Markdown. Deliberately
+/// exclude web URLs, anchors and generated files outside this checkout.
+fn main {
+  let files = @process.run("git", ["ls-files", "-z", "--", "*.md"], stdout=Collect, accepted_exit_code=code => code == 0).stdout_text()
+  let mut links = 0
+  let mut pages = 0
+  let mut missing = 0
+  for file in files.split("\u0000") {
+    if file.is_empty() { continue }
+    pages += 1
+    let dir = match file.rev_find("/") {
+      Some(i) => file[:i].to_owned()
+      None => "."
+    }
+    let text = @fs.read_text(file)
+    for part in text.split("](").drop(1) {
+      guard part.find(")") is Some(end) else { continue }
+      let raw = part[:end]
+      if raw.contains("://") || raw.has_prefix("#") { continue }
+      let path = raw[:raw.find("#").unwrap_or(raw.length())]
+      links += 1
+      if !@fs.exists("\{dir}/\{path}") {
+        println("Missing in \{file}: \{path}")
+        missing += 1
+      }
+    }
+  }
+  println("\{pages} Markdown files, \{links} local links, \{missing} missing")
+  if missing > 0 || pages == 0 { fail("Documentation check failed") }
+}
