@@ -7,7 +7,7 @@
 | Science | [eec2f16](https://github.com/pu-007/gaborsight-science/commit/eec2f16995a9c82c2e4df10d9d924a3e24e1c679) · [CI](https://github.com/pu-007/gaborsight-science/actions/runs/50235952785)。间距换算、三下一上计数、可执行文档、间距示例，7 个测试在四后端通过，本地打包成功 | 几何校准、光栅帧、完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
 | Lab | [039210c](https://github.com/pu-007/gaborsight-lab/commit/039210c69b906966acf572428b11650d7eba930d) · [CI](https://github.com/pu-007/gaborsight-lab/actions/runs/50236224817)。Rabbita 单目标与侧翼预览，1 项状态单测，Chromium 360 / 1200 px 检查 | 尚无科学库依赖、真实刺激、计时或保存。[反馈 0/3](docs/feedback/README.md) |
 | Archive | [4f2a801](https://github.com/pu-007/gaborsight-archive/commit/4f2a8015618bddd58967801729bee731f097fd1a)。干净导出版本通过 149 项 Vitest 和生产构建。GitHub 已归档 | 旧代码保留历史行为，限制见归档 README。未改写历史 |
-| Workspace | 独立克隆、版本清单、复现脚本、分期目标、评审设计、申报讨论稿 | Orca 并行试点、Bot 审核与正式申报均未执行 |
+| Workspace | 从 GitHub 干净克隆后，执行初始化脚本、四端测试、打包与浏览器检查均通过。已有分期目标、评审设计和申报讨论稿 | Orca 并行试点、Bot 审核与正式申报均未执行 |
 
 ## 已捕获的回归
 
