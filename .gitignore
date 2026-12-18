@@ -1,0 +1,10 @@
+/gaborsight-archive/
+/gaborsight-science/
+/gaborsight-lab/
+/.agents/
+/.codex/
+/.tools/
+/.worktrees/
+/.local/
+.env*
+.DS_Store
