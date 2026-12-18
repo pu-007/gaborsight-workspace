@@ -1,0 +1,44 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async",
+}
+----
+
+///| Keep the reviewed Git revision separate from an agent's editable copies.
+fn main {
+  let commit = "964304f806ba0892f2df26bfa41259e1e8116ce4"
+  let source = ".tools/skills-\{commit}"
+  let destination = ".agents/skills"
+  @fs.mkdir(destination, recursive=true, allow_existing=true)
+  if !@fs.exists(source) {
+    @fs.mkdir(".tools", allow_existing=true)
+    let staging = @process.run("mktemp", ["-d", ".tools/fetch.XXXXXXXX"], stdout=Collect, accepted_exit_code=code => code == 0).stdout_text().trim().to_owned()
+    defer @fs.remove(staging, recursive=true, allow_missing=true)
+    ignore(@process.run("git", ["init", "-q", staging], accepted_exit_code=code => code == 0))
+    for attempt in 0..<3 {
+      let result = @process.run("git", ["-C", staging, "fetch", "--depth=1", "https://github.com/moonbitlang/skills.git", commit], accepted_exit_code=_ => true)
+      if result.exit_code == 0 { break }
+      if attempt == 2 { fail("Unable to fetch the pinned skills revision") }
+      @async.sleep(2000 * (attempt + 1))
+    }
+    ignore(@process.run("git", ["-C", staging, "checkout", "--detach", "-q", commit], accepted_exit_code=code => code == 0))
+    @fs.rename(staging, source, replace=false)
+  }
+  let head = @process.run("git", ["-C", source, "rev-parse", "HEAD"], stdout=Collect, accepted_exit_code=code => code == 0).stdout_text()
+  guard head.trim() == commit else { fail("Wrong skills revision") }
+  let diff = @process.run("git", ["-C", source, "status", "--porcelain", "--ignored", "--", "skills/"], stdout=Collect, accepted_exit_code=code => code == 0).stdout_text()
+  guard diff == "" else { fail("Modified skill cache, inspect it before proceeding") }
+  for name in ["moonbit-orientation", "moonbit-agent-guide", "moonbit-proof", "moonbit-refactoring", "moonbit-extract-spec-test", "moonbit-spec-test-development", "moonbit-c-binding"] {
+    let src = "\{source}/skills/\{name}"
+    let dst = "\{destination}/\{name}"
+    if !@fs.exists("\{src}/SKILL.md") { fail("Missing skill \{name}") }
+    if !@fs.exists(dst) {
+      ignore(@process.run("cp", ["-R", src, dst], accepted_exit_code=code => code == 0))
+      println("Installed \{name}")
+    }
+    ignore(@process.run("diff", ["-qr", src, dst], accepted_exit_code=code => code == 0))
+  }
+  println("Verified 7 MoonBit skills at \{commit}")
+}

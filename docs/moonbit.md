@@ -1,5 +1,7 @@
 # MoonBit 工具链、依赖与 AI 工作方法
 
+[文档地图](README.md) · [MoonBit 专项指南](moonbit/README.md) · [发布流程](engineering/release.md)
+
 本页记录 2026-12-18 在 Linux 上实际验证的组合。后续版本以 `moon version --all`、目标仓的清单和本机 `moon ide` 查询为准。新机器按 [MoonBit 官方安装说明](https://www.moonbitlang.com/download) 安装。使用 `moon upgrade` 前确认其他项目的版本要求，升级后重开终端和编辑器语言服务。
 
 | 组件 | 已核对版本与角色 |
@@ -28,7 +30,7 @@
 | 验证与性能 | `moon coverage analyze` 找未覆盖行。独立报告 CLI、浏览器和设备测量。对热路径用 `moon bench`，报告后端、构建模式、数据规模、预热和多次运行离散度 |
 | 自动化 | `moonx path/to/check.mbtx` 运行独立脚本，`----` 包围导入，`fn main` 自动推导异步与错误。子进程分开传可执行名和参数，限制文件和进程权限 |
 
-经核对的[官方 Agent Skills](https://github.com/moonbitlang/skills/tree/964304f806ba0892f2df26bfa41259e1e8116ce4/skills) 可按仓库 README 安装。此工作区本地副本位于 `.agents/skills/`，重新克隆不自带。语法与诊断先看 `moonbit-orientation`，项目与命令看 `moonbit-agent-guide`，接口整理看 `moonbit-refactoring`，从规范设计测试看 `moonbit-spec-test-development`。在独立工作树显式传递必要文档，不依赖某个工具自动发现父仓规则。工具输出与实际测试是复核依据。
+经核对的[官方 Agent Skills](https://github.com/moonbitlang/skills/tree/964304f806ba0892f2df26bfa41259e1e8116ce4/skills) 可按仓库 README 安装。此工作区本地副本位于 `.agents/skills/`，每次初始化及整体验证都会自动安装缺失项，并核对已有副本。语法与诊断先看 `moonbit-orientation`，项目与命令看 `moonbit-agent-guide`，接口整理看 `moonbit-refactoring`，从规范设计测试看 `moonbit-spec-test-development`。在独立工作树显式传递必要文档，不依赖某个工具自动发现父仓规则。工具输出与实际测试是复核依据。
 
 ## 登录和发布
 

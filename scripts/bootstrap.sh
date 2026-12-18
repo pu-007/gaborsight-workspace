@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 if [[ -n ${1:-} && $1 != --with-archive ]]; then
   echo 'Usage: scripts/bootstrap.sh [--with-archive]' >&2; exit 2
 fi
+moonx scripts/skills.mbtx
 while IFS=$'\t' read -r dir origin ref; do
   [[ -z $dir || $dir == '#'* ]] && continue
   if [[ $dir == gaborsight-archive && ${1:-} != --with-archive ]]; then continue; fi

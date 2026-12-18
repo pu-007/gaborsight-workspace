@@ -1,0 +1,16 @@
+name: Workspace
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  handbook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - run: moon version --all
+      - run: bash -n scripts/bootstrap.sh && bash -n scripts/status.sh && bash -n scripts/verify.sh
+      - run: moonx scripts/docs.mbtx
+      - run: moonx scripts/skills.mbtx
+      - run: moonx scripts/skills.mbtx
+      - run: git diff --exit-code
