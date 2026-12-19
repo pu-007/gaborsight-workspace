@@ -1,6 +1,6 @@
 # 进度 · 2026-12-20
 
-**12 月 20 日 02:10 北京时间。** 在上次出错的 Chromium 148 环境中，Lab 重新进入全屏后能用键盘调节卡宽，首次按右键时卡宽从 400 增至 401 CSS px。独立联验一次通过，校准 82/82。[版本清单](repositories.tsv) 已更新为 Science `eb4e1d1` 和 Lab `deb7b03`。[复测记录](tasks/active/GS-002.md#修复后的三仓联验)保留了旧版失败条件。Lab 工程专项和键盘读图仍在复核。
+**12 月 20 日 02:19 北京时间。** Lab 全屏校准通过工程和键盘复核。滑块刚获焦就按方向键，新版 40 次都调到了预期宽度。[三仓联验](tasks/active/GS-002.md#修复后的三仓联验)在上次出错的 Chromium 148 环境中一次通过，校准 82/82。[版本清单](repositories.tsv) 记录 Science `eb4e1d1` 和 Lab `deb7b03`。Chromium 148 在新旧两版页面上都出现了[控制台报错](tasks/active/GS-002.md#键盘与读图复核)，影响待查。
 
 四个 PR 已合并。Science 能生成单目标灰度图。Lab 能预览和校准，尚未接入 Science。开发验证后[直接推送到主线](docs/engineering/github-cli.md)，`scripts/status.sh` 显示本地检出状态。上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。
 
