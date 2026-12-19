@@ -1,6 +1,6 @@
 # 进度 · 2026-12-20
 
-**12 月 20 日 02:05 北京时间。** Lab 已针对[快速重入全屏](tasks/active/GS-002.md#冻结绘制后重试全屏)和[滑块首次按键漏步](tasks/active/GS-002.md#卡宽滑块首次按键)提交修复，主线检查通过。工程复核、键盘读图和三仓联验正在进行。[版本清单](repositories.tsv) 暂时保留 Science `d3eff90` 和 Lab `7d13bfc`。
+**12 月 20 日 02:10 北京时间。** 在上次出错的 Chromium 148 环境中，Lab 重新进入全屏后能用键盘调节卡宽，首次按右键时卡宽从 400 增至 401 CSS px。独立联验一次通过，校准 82/82。[版本清单](repositories.tsv) 已更新为 Science `eb4e1d1` 和 Lab `deb7b03`。[复测记录](tasks/active/GS-002.md#修复后的三仓联验)保留了旧版失败条件。Lab 工程专项和键盘读图仍在复核。
 
 四个 PR 已合并。Science 能生成单目标灰度图。Lab 能预览和校准，尚未接入 Science。开发验证后[直接推送到主线](docs/engineering/github-cli.md)，`scripts/status.sh` 显示本地检出状态。上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。
 
@@ -29,6 +29,8 @@
 - [申报材料](docs/competition/proposal.md) 仅为讨论稿。需本人撰写定稿，并核对 [当月清单](docs/competition/checklist.md)。三轮接入是项目自定目标。
 
 ## 工程基础更新
+
+- 12 月 20 日 02:04:27 至 02:05:48，独立副本使用 Workspace `a679a22` 的 `bash scripts/verify.sh --browser`，搭配 Science `eb4e1d1` 和 Lab `deb7b03`。Science 四端各 78/78，数学整数模型下单帧 7 项、阶梯 2 项有效。Lab JS 8/8、预览 2/2、校准 82/82。三个工作树均干净，接口无差异。此项联验分别检查两个项目，发布包安装和实际接入另验。
 
 - 12 月 20 日 01:43，Science [eb4e1d1](https://github.com/pu-007/gaborsight-science/commit/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5) 仅改四份文档，[主线 CI](https://github.com/pu-007/gaborsight-science/actions/runs/50518184534) 和工程复核通过。双语首页增加原尺寸图入口，方法页用 5×5 示例解释像素索引。下述联验使用改稿前的 `6ba6cb7`。
 - 12 月 20 日 01:35:55，联合验证退出 1。Science 四端各 78/78，数学整数帧索引 7 项、阶梯 2 项通过。Lab 的 JS 单测 7/7、预览 2/2，校准 11 项通过、第 12 项失败、余下 64 项未执行。正在对照 Chromium 148 和 160 的事件顺序。
