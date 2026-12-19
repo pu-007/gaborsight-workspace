@@ -1,13 +1,13 @@
 # 进度 · 2026-12-20
 
-**12 月 20 日 01:43 北京时间。** 两仓主线检查均通过，但联合验证在 Lab 全屏校准重试时失败。冻结画面更新后连续按 `Enter`、`Esc`、`Enter`，卡宽滑块短暂获焦后消失。[失败记录](tasks/active/GS-002.md#冻结绘制后重试全屏)列出了复测条件。[版本清单](repositories.tsv) 暂时保留 Science `d3eff90` 和 Lab `7d13bfc`。
+**12 月 20 日 02:05 北京时间。** Lab 已针对[快速重入全屏](tasks/active/GS-002.md#冻结绘制后重试全屏)和[滑块首次按键漏步](tasks/active/GS-002.md#卡宽滑块首次按键)提交修复，主线检查通过。工程复核、键盘读图和三仓联验正在进行。[版本清单](repositories.tsv) 暂时保留 Science `d3eff90` 和 Lab `7d13bfc`。
 
 四个 PR 已合并。Science 能生成单目标灰度图。Lab 能预览和校准，尚未接入 Science。开发验证后[直接推送到主线](docs/engineering/github-cli.md)，`scripts/status.sh` 显示本地检出状态。上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。
 
 | 仓库 | 已有结果 | 尚未交付 |
 |---|---|---|
-| Science | [6ba6cb7](https://github.com/pu-007/gaborsight-science/commit/6ba6cb7cce5685acb8ab9277780dc7fea4b28caf) · [CI 通过](https://github.com/pu-007/gaborsight-science/actions/runs/50512507065)。间距、三下一上计数、四向 E 掩码、显示几何、局部采样、sRGB、Michelson 对比度、[Gabor 单帧图解](https://github.com/pu-007/gaborsight-science/blob/6ba6cb7cce5685acb8ab9277780dc7fea4b28caf/frame/README.mbt.md)、8 位量化与 Bayer 抖动 | 完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
-| Lab | [375f8df](https://github.com/pu-007/gaborsight-lab/commit/375f8dff640a2db1de9e9f4ef4963532bf1cea11) · [CI 通过](https://github.com/pu-007/gaborsight-lab/actions/runs/50516763258)。单目标与侧翼预览、[全屏校准图解](https://github.com/pu-007/gaborsight-lab/blob/375f8dff640a2db1de9e9f4ef4963532bf1cea11/docs/training.md#全屏校准图解)。退出全屏后再截图，独立复验中 | 尚待真实刺激、计时、保存与跨会话五模式训练。[反馈 0/3](docs/feedback/README.md) |
+| Science | [eb4e1d1](https://github.com/pu-007/gaborsight-science/commit/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5) · [CI 通过](https://github.com/pu-007/gaborsight-science/actions/runs/50518184534)。间距、三下一上计数、四向 E 掩码、显示几何、局部采样、sRGB、Michelson 对比度、[Gabor 单帧图解](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/README.mbt.md)、8 位量化与 Bayer 抖动 | 完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
+| Lab | [deb7b03](https://github.com/pu-007/gaborsight-lab/commit/deb7b03bc81006f3920addb507ea4fb6cd202e9f) · [CI 通过](https://github.com/pu-007/gaborsight-lab/actions/runs/50520620018)。单目标与侧翼预览、[全屏校准图解](https://github.com/pu-007/gaborsight-lab/blob/deb7b03bc81006f3920addb507ea4fb6cd202e9f/docs/training.md#全屏校准图解) | 尚待真实刺激、计时、保存与跨会话五模式训练。[反馈 0/3](docs/feedback/README.md) |
 | Archive | [4f2a801](https://github.com/pu-007/gaborsight-archive/commit/4f2a8015618bddd58967801729bee731f097fd1a)。干净导出版本通过 149 项 Vitest 和生产构建。GitHub 已归档 | 旧代码保留历史行为，限制见归档 README。未改写历史 |
 | Workspace | 从 GitHub 干净克隆后，执行初始化脚本、四端测试、打包与浏览器检查均通过。已有分期目标、评审设计和申报讨论稿 | 真实接入与正式申报尚未完成 |
 
