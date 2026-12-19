@@ -66,7 +66,7 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 
 - **方法是否改变？** 公式、参考和单位写在 Science。解析案例和独立 Python 数据要先定容差。跨后端比较时保留最大误差、失败输入与样本数。[方法](docs/verification/numerical.md)。
 - **离散规则如何保证？** 运行 `moon -C gaborsight-science prove --deny-warn`，并在 Science 根执行 `moonx validation/prove.mbtx`。检查当前报告、目标数与契约。零目标、超时和未启用不算通过。使用 `@process.run` 显式拒绝非零退出或检查返回的退出码。[证明](docs/moonbit/proof.md)。
-- **用户看到的东西是否正确？** 修改界面、刺激或图表时必须实际打开浏览器、模拟操作并用多模态能力查看截图。逐项核对布局、位置、状态、错误和缺失条件。没有读图能力就交给具备能力的审核者，留下“未验证”。[步骤](docs/verification/visual.md)。
+- **用户看到的东西是否正确？** 浏览器测试仅用无头模式。本机在 WSL 运行 Linux Playwright Chromium，使用独立上下文，不接入个人桌面、系统输入或有界面浏览器。按[运行指南](docs/engineering/build.md)隔离测试进程。用宽屏视口模拟操作并实际读图，纯刺激可直接检查原始图。不能覆盖的实机条件标为未验证。详见[视觉审核步骤](docs/verification/visual.md)。
 - **版本如何交付？** 独立任务分支、[PR](docs/engineering/github-cli.md)、[CI](docs/engineering/ci.md)、[发布](docs/engineering/release.md)与真实下游接入分别记录。断网后先查上次操作的结果，再重试。公开副作用和清理遵守授权范围。
 - **下个任务能否避免同一错误？** 在状态变化时同步任务，按[问题簿](docs/verification/incidents.md)记录最小失败、修正、复测和规则变更。复审旧记录，列出可恢复的清理建议，只有本人明确确认后才删除。[维护机制](docs/agents/maintenance.md)。
 

@@ -63,7 +63,7 @@ moon -C gaborsight-science run examples/spacing
 python3 -m http.server 4178 --bind 127.0.0.1 --directory gaborsight-lab
 ```
 
-最后一条启动本地预览，打开 <http://127.0.0.1:4178/>。完整浏览器测试按 [Lab 的安装说明](https://github.com/pu-007/gaborsight-lab#readme) 配置 Playwright 后运行 `scripts/verify.sh --browser`。
+最后一条供手动预览，地址为 <http://127.0.0.1:4178/>。自动化按[无头构建指南](docs/engineering/build.md)配置 Linux Playwright 和 Chromium，测试只在隔离的无头浏览器中运行。
 
 首次开发请按[构建指南](docs/engineering/build.md)准备 Z3。每次初始化和整体验证都会检查并补齐[七项官方技能](docs/moonbit/skills.md)。`bootstrap.sh` 只克隆缺失的开发仓库，保持已有分支和改动。需要历史参考时加 `--with-archive`，默认浅克隆归档最新版本。[清单](repositories.tsv) 中的提交是上次核验基线，脚本默认克隆 main。`status.sh` 离线显示差异，不自动拉取或重置。要复查特定提交，在相应子仓库用 `git worktree add --detach <新目录> <提交>`。
 

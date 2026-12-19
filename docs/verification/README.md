@@ -6,13 +6,13 @@
 
 | 级别 | 用途 | 入口或判据 |
 |---|---|---|
-| 快速冒烟 | 确认工程能工作 | Science `moon run examples/spacing` 第二项 0.5°，Lab `moon test cmd/web` 后实际打开首页 |
+| 快速冒烟 | 确认工程能工作 | Science `moon run examples/spacing` 第二项 0.5°，Lab `moon test cmd/web` 后用[无头浏览器](../engineering/build.md)加载首页 |
 | 逻辑回归 | 状态、顺序、错误 | `moon test staircase -f '*six*'` 核对完整六步，枚举错答前的三种状态 |
 | 数学与边界 | 单位、中心值、守恒与异常 | [解析算例与独立数据](numerical.md)，覆盖非有限、负值、上下溢及合法零 |
 | 形式化 | 所有合法单步状态与组合 | [契约、引理、报告](../moonbit/proof.md)，至少两个已有目标，必须执行成功 |
 | 跨端 | 相同公开行为与容差 | Science `moon test --target all --deny-warn`，另对 native 和 JS 示例独立比对 |
 | 模拟与回放 | 偏差及跨会话一致性 | [模拟设计](numerical.md)、[数据契约](../architecture/contracts.md)，尚待引擎实现 |
-| 多模态与交互 | 发现数值断言漏掉的显示问题 | [视觉复核](visual.md)，保留操作、截图、控制台、观察与限制 |
+| 多模态与交互 | 发现数值断言漏掉的显示问题 | 按[视觉复核](visual.md)在 WSL 无头 Chromium 中复现宽屏操作，实际读图并记录控制台、观察与实机限制 |
 | 工程指标 | 覆盖率、耗时与内存 | [基准方法](benchmarks.md)，无可信基线时不承诺提速 |
 | 集成 | 实际发布依赖与应用复测 | [三轮记录](../feedback/README.md)，需版本、实际问题或取舍、修改与重跑 |
 
