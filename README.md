@@ -57,6 +57,8 @@ flowchart TD
 
 [四个角色模板](bots/README.md)分别负责协调、实现、独立复核和多模态视觉审查，按任务选用。模板可供 Orca 使用，创建角色仍需在 Orca 确认。公开记录保留方法、样本和判断依据。长期维护时，旧分支、重复说明与失效基线先进入清理建议，确认无需保留后再处理。
 
+写给第一次接触项目的读者时，我们请项目外的 [Writer](docs/agents/writing.md) 帮忙改稿。读者应当能照着示例做一遍，知道图中该看哪里，也能分清哪些结果只在模拟环境里验证过。
+
 ## 本地复现
 
 需要 Git、[MoonBit](https://www.moonbitlang.com/download)、C 编译器、Node.js、Python 3.10+ 和 Z3 4.15.4。当前验证基线为 `moon 0.1.20261207` 与 `moonc v1.0.0-rc2`。

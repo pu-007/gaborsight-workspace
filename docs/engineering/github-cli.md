@@ -1,4 +1,4 @@
-# GitHub CLI 与分支操作
+# 开发阶段直接推送到 main
 
 [工程目录](README.md) · [独立审核](../agents/review.md) · [CI](ci.md) · [gh 手册](https://cli.github.com/manual/)
 
@@ -17,19 +17,19 @@ gh pr list --state open
 优先复用已有任务。新工单写清可复现输入、期望、版本和完成条件。先用 `gh issue create --help` 查看模板及可用字段。仓库维护者决定里程碑、标签和权限变化。使用 `git fetch origin main`，从 `origin/main` 创建 `feat/GS-001` 等独立任务分支。完成验证，逐文件暂存并审查 `git diff --cached --check` 和 `git diff --cached`，再提交。
 
 ```sh
-git push -u origin HEAD
-gh pr create --base main --title 'Describe the verified change' --body-file /tmp/gs-pr-body.md
+git fetch origin main
+git log --oneline origin/main..HEAD
+git merge-base --is-ancestor origin/main HEAD && git push origin HEAD:refs/heads/main
 ```
 
-实际执行时填好 `.github/pull_request_template.md` 的副本，使用真实标题和文件路径。多个仓库分别开 PR，互链版本与依赖顺序。失败重试前先 `gh pr list --head 分支名`。
+每仓同一时间由一位作者推送。如果主线多了本地没有的提交，最后一行会停在推送之前。核对差异，在新主线上重新验证改动。遇到保护规则或权限限制，保留提交并报告原因，不强推、不改权限。网络中断时先查远端是否已收到提交。
 
 ```sh
-gh pr view --json url,headRefOid,baseRefName,mergeable,reviewDecision
-gh pr diff
-gh pr checks --watch
-gh run list --limit 5
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+gh run list --branch main --commit "$(git rev-parse HEAD)" --event push
 gh run view RUN_ID --log-failed
 gh run download RUN_ID --dir .local/review
 ```
 
-替换 `RUN_ID`。核对审核针对的提交与当前 head 一致。独立审核者才使用 `gh pr review`，不得自批。维护者确认合并时使用 `gh pr merge 编号 --merge --match-head-commit 完整SHA`，再 `git fetch origin main`、`git switch main`、`git merge --ff-only origin/main`。不要默认删除分支。遇到冲突或历史分叉先保留现场。
+前两个命令用于核对提交号。检查失败时，把 `RUN_ID` 换成对应的运行编号。记录失败输入并交原作者修复，追加提交后重新核查。向复核者提供完整提交号、命令和结果；界面、刺激和图表另交视觉复核。发布软件包需另行确认。

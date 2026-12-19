@@ -1,10 +1,10 @@
-# 进度 · 2026-12-19
+# 进度 · 2026-12-20
 
-**G1 进行中，12 月 19 日恢复。** 上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。Science 已合入显示几何、光度、四向 E 和 Gabor 角坐标采样。共享接口的后续工作按依赖串行接入。本页由协调者在阶段切换、合并或阻塞变化时更新。[版本清单](repositories.tsv) 记录已核验的三个子仓提交，`scripts/status.sh` 查看实时本地状态。
+**12 月 20 日 00:32 北京时间。** 负责人已合并 Science 和 Lab 的四个 PR。Science 主线检查通过。Lab 在按 Esc 退出全屏时，截图前后读到的状态不同，开发者正在排查。后续开发验证后[直接推送到主线](docs/engineering/github-cli.md)。[版本清单](repositories.tsv) 保留通过验证的提交，`scripts/status.sh` 查看本地状态。上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。
 
 | 仓库 | 已验证 | 尚未交付 |
 |---|---|---|
-| Science | [11faeaf](https://github.com/pu-007/gaborsight-science/commit/11faeaf4ce55bccee7a2555382edfe8ab77e2633) · [CI](https://github.com/pu-007/gaborsight-science/actions/runs/50422411788)。间距、三下一上计数、四向 E 掩码、sRGB、Michelson 对比度和 Gabor 角坐标采样。显示几何及局部采样边界。四端各 59 项测试通过，阶梯证明 2 项，每端几何示例复算 36 项通过 | 量化、光栅帧、完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
+| Science | [d3eff90](https://github.com/pu-007/gaborsight-science/commit/d3eff90e918206978ddc1c224b947d979a004755) · [CI 通过](https://github.com/pu-007/gaborsight-science/actions/runs/50511114511)。间距、三下一上计数、四向 E 掩码、显示几何、局部采样、sRGB、Michelson 对比度、Gabor 单帧、8 位量化与 Bayer 抖动 | 完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
 | Lab | [7d13bfc](https://github.com/pu-007/gaborsight-lab/commit/7d13bfc32299ba2c93044327cf60b8f85e7c260f) · [CI](https://github.com/pu-007/gaborsight-lab/actions/runs/50243903901)。Rabbita 单目标与侧翼预览，1 项状态单测，Chromium 360 / 1200 px 操作检查，[八图复核](docs/verification/visual.md) | 尚待真实刺激、计时、保存与跨会话五模式训练。[反馈 0/3](docs/feedback/README.md) |
 | Archive | [4f2a801](https://github.com/pu-007/gaborsight-archive/commit/4f2a8015618bddd58967801729bee731f097fd1a)。干净导出版本通过 149 项 Vitest 和生产构建。GitHub 已归档 | 旧代码保留历史行为，限制见归档 README。未改写历史 |
 | Workspace | 从 GitHub 干净克隆后，执行初始化脚本、四端测试、打包与浏览器检查均通过。已有分期目标、评审设计和申报讨论稿 | 真实接入与正式申报尚未完成 |
@@ -17,15 +17,41 @@
 ## 下一步与阻塞
 
 - [GS-001](tasks/active/GS-001.md) [Science PR 2](https://github.com/pu-007/gaborsight-science/pull/2) 已于 09:02 合并，保留分支。主线 CI 和无头联验通过。
-- [GS-002](tasks/active/GS-002.md) Lab PR 2 `b4bff05` 修复已推送，两项 CI 成功。09:10 工程复审发现进入全屏时可能漏掉首次 Esc。I-12 已交原作者修复，稳定态退出、瞬态尺寸及快速输入已通过工程复测。视觉结论另计。
+- [GS-002](tasks/active/GS-002.md) [Lab PR 2](https://github.com/pu-007/gaborsight-lab/pull/2) `ce7afbf` 修复了取消后立即重试时误开校准的问题。加上校准说明后，图形下移 13 px。[图库 PR 3](https://github.com/pu-007/gaborsight-lab/pull/3) `8863282` 现在按图形的实际位置截图。独立版和临时组合版各七张图都已检查。整合时还需统一首页和训练页的校准说明。
 - [GS-003](tasks/active/GS-003.md)、[GS-004](tasks/active/GS-004.md)、[GS-005](tasks/active/GS-005.md) 已合入 Science，均保留分支。
-- [GS-006](tasks/active/GS-006.md) Science PR 6 `22f0232` 两项 CI 成功，09:12 视觉复核通过，09:13 独立复算通过，09:14 与 `11faeaf` 的本地组合四端各 66/66。待维护者确认合并。量化接口合入后再实现单帧缓冲和 `generate_stimulus`。
+- [GS-006](tasks/active/GS-006.md) Science PR 6 `22f0232` 两项 CI 成功，09:12 视觉复核通过，09:13 独立复算通过，09:14 与 `11faeaf` 的本地组合四端各 66/66。09:52 已按确认合入 `d0e4b6b`，保留分支。
+- [GS-007](tasks/active/GS-007.md) [Science PR 8](https://github.com/pu-007/gaborsight-science/pull/8) `e09da94` 更新了像素位置的计算和证明。七个示例场景里的 42,461 个灰度值都与参考结果相同。按数学整数检查时，7 项证明全部通过。按机器整数检查时，6 项通过，5 项超时。这 5 项还没有结论。
 - 新增实现由 gs-code 负责，gs-review 按提交独立复算，界面和刺激由 gs-visual 操作和读图。gs-lead 维护任务边界、进度和验收记录。现有分支保留原写入者。
 - Lab 训练目标为电脑宽屏全屏。自动化只用 WSL 内无头 Chromium，实机全屏另列未验证。验证须记录实际全屏状态、视口、设备缩放、绘图缓冲和键盘交互，退出全屏或缩放变化后检查校准有效性。历史窄屏截图仅作辅助回归，不能证明桌面全屏训练可用。
-- [12 月 18 日预检](tasks/active/GS-000.md)在 Science `e91d2d3` 上运行 `moon publish --dry-run`，服务端返回 202。当前 `11faeaf` 已检查包清单，尚未发布。0.1.0 尚待量化和单帧示例交付，[正式发布](docs/engineering/release.md)另行确认。
+- [12 月 18 日预检](tasks/active/GS-000.md)在 Science `e91d2d3` 上运行 `moon publish --dry-run`，服务端返回 202。单帧示例已合入主线，尚未发布，Lab 还未接入发布包。[正式发布](docs/engineering/release.md)另行确认。
 - [申报材料](docs/competition/proposal.md) 仅为讨论稿。需本人撰写定稿，并核对 [当月清单](docs/competition/checklist.md)。三轮接入是项目自定目标。
 
 ## 工程基础更新
+
+- 12 月 20 日 00:32，Science 主线已包含单帧和双语说明，正在为帧证明报告补独立检查。[Lab 主线 f00b3d5](https://github.com/pu-007/gaborsight-lab/commit/f00b3d54a35ec865f3d81376f736e0076b33d2ff) 已包含图库和校准，但[主线 CI 失败](https://github.com/pu-007/gaborsight-lab/actions/runs/50511084644)。原 PR 的成功记录不能替代主线结果。待复测通过后再更新 Lab 的验证版本。
+
+- 23:34，[Science PR 7](https://github.com/pu-007/gaborsight-science/pull/7) `26662be` 的工程和视觉复核均通过。独立文档分支不含量化示例，双语说明已指明需包含 `d0e4b6b` 的源码。分支包与组合包相对链接分别通过 170/170 和 175/175。中英文 896 和 358 px 离屏排版无裁字，未实测 GitHub 托管样式。
+- 本轮四个开放 PR 的八项检查全部成功，未见未解决的审核讨论。当前 GitHub 账号是四个 PR 的作者，不能自批；独立复核结论不代表 GitHub 正式批准。
+
+- 13:51，Science PR 7 已更新到 `26662be`，两项 CI 成功。此前的图文复核针对 `39a74da`，新提交仍需核对量化示例的版本前提。Science PR 8 `1a518e6` 和 Lab PR 2 `ce7afbf` 均待工程复核结论，三项 PR 均未合并。
+
+- 13:36，Science PR 7 `39a74da` 的视觉复核通过。两张 WebP 与原重建件一致，中英文各在 896、720、358 px 栏宽检查，未见裁字。线性灰度 128 与编码后 188 的说明清楚。量化示例依赖 `d0e4b6b` 的版本前提仍待原作者补充，下一次复核以新提交为准。
+
+- 13:19，Science PR 7 `39a74da` 的工程复核发现量化说明缺少版本前提。单独检出文档分支时，81 项实包不含量化示例，`moon run examples/quantization --target native` 退出 255。与 `d0e4b6b` 合成的 `0f10f13` 实包有 91 项，同一示例经 `python3 validation/quantization.py` 核对，整数结果零差异。两版实包的相对链接分别通过 169/169、174/174。已请原作者在视觉复核完成后补充双语说明和 PR 描述，再按新提交复核。
+
+- 13:12，[Science PR 7](https://github.com/pu-007/gaborsight-science/pull/7) 已更新到 `39a74da`。作者报告[分支检查](https://github.com/pu-007/gaborsight-science/actions/runs/50446741968)四端各 59/59，[与主线组合检查](https://github.com/pu-007/gaborsight-science/actions/runs/50446745355)四端各 66/66，两项均已核实成功。增量仅八份文档，原图不变。已请工程和视觉复核人核对实包链接及双语说明，重点区分线性光 0.5 直接映射的示意灰度 128 与一次 sRGB 编码后就近量化的 188。
+
+- 13:03，`docs-science-gallery` 本地提交 `39a74da` 修改八份文档。此时 Science PR 7 仍为 `18a0dcb`，其 CI 和审查不覆盖本地修订。推送后按新提交核对双语说明、图注和实包链接。
+
+- 12:58，Science PR 7 `18a0dcb` 的两张无损 WebP 共 15,856 字节，独立重建逐通道一致。斜向频谱峰连线约 33.69°，与设定的 30° 有限网格取样有关。四向 E 每向 17/25 黑格。原稿基于 `11faeaf`，已交原作者同步 `d0e4b6b` 的量化状态。Lab PR 3 `9a8b5e2` 与 Science PR 7 的现有提交各两项 CI 成功，均待合并决定。
+
+- 09:53，Lab PR 3 `9a8b5e2` 已补齐公开复现入口，七张无损 WebP 共 80,226 字节。增量文档及四张变更图复核通过，与校准 `61d6435` 无合并冲突。PR 保持开放，暂停。
+
+- 09:48，[Workspace PR 2](https://github.com/pu-007/gaborsight-workspace/pull/2) 按确认合入 `17e4511`，[主线检查](https://github.com/pu-007/gaborsight-workspace/actions/runs/50427581842) 通过，保留分支。Lab PR 3 的 `63117ac` 七图复核通过，含字图重拍有字体差异，待原作者补齐公开复现步骤。Science PR 7 `18a0dcb` 独立读图中。
+
+- 09:41，[Science 文档 PR 7](https://github.com/pu-007/gaborsight-science/pull/7) `18a0dcb` 的双语说明与图源复核通过，独立读图另计。发布前需处理[实包内的两处 CI 链接](docs/engineering/release.md#预检)。
+
+- 12 月 19 日 09:35，[Workspace PR 2](https://github.com/pu-007/gaborsight-workspace/pull/2) `15b6e0b` 已通过独立文档及图像复核，等待合并决定。[Science PR 7](https://github.com/pu-007/gaborsight-science/pull/7) `18a0dcb` 与 [Lab PR 3](https://github.com/pu-007/gaborsight-lab/pull/3) `63117ac` 均已通过两项 CI。Lab 配图的宽屏复现说明需修改，见 [I-16](docs/verification/incidents.md)。
 
 - 12 月 19 日，[项目图解](docs/project/README.md)加入三向 Gabor 样本和侧翼间距图。图源为 Science `11faeaf` 的合成样本和方法算例。两个 WebP 分别为 1440×728（61,808 字节）和 1440×468（11,400 字节），渲染 PNG 原为 101,490 和 31,485 字节。比较解码后的 RGB，差异像素均为零。图中伪彩仅作讲解，原始数值保留在独立验证流程中。
 

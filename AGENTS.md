@@ -1,6 +1,6 @@
 # GaborSight Workspace · 跨仓库开发指南
 
-[首页](README.md) · [分层地图](docs/README.md) · [当前进度](PROGRESS.md) · [任务](tasks/README.md) · [贡献与 PR](CONTRIBUTING.md)
+[首页](README.md) · [分层地图](docs/README.md) · [当前进度](PROGRESS.md) · [任务](tasks/README.md) · [贡献与推送](CONTRIBUTING.md)
 
 ## 第一次进入，先建立最少上下文
 
@@ -25,9 +25,13 @@
 
 ## 项目目标和角色
 
+开发阶段，Workspace、Science 和 Lab 各仓由一位作者在独立工作树验证后[直接快进推送到 main](docs/engineering/github-cli.md)，不开 PR、不等待人工审批。按远端提交号核对主线 CI 和独立复核结果。主线有新提交时先核对差异、重测，不强推。Archive 只读。
+
 Science 统一刺激定义、心理物理测量、实验与验证，子包应能独立使用。Lab 面向成人弱视训练，目标有完整五模式、跨会话记录、历史与恢复。当前界面仍是无计时预览，不能声称可以正式使用。跨仓需求见[产品范围](docs/project/training.md)。
 
-角色不超过四个。`gs-lead` 持有父仓进度，`gs-code` 只写一个分支，`gs-review` 独立验证，`gs-visual` 实际操作和看图。按需启用，角色介绍见 [bots](bots/README.md)。Orca 角色创建、Agent 自己的审查结论、CI 和 GitHub 的批准是不同状态，不可互相代签。
+项目内设四个技术角色。`gs-lead` 持有父仓进度，`gs-code` 只写一个分支，`gs-review` 独立验证，`gs-visual` 实际操作和看图。角色介绍见 [bots](bots/README.md)。Orca 角色创建、Agent 自己的审查结论、CI 和 GitHub 的批准是不同状态，不可互相代签。
+
+Workspace、Science 和 Lab 面向读者的 README、使用文档、图注、申报材料和阶段报告，统一由 `gs-lead` 协调[项目外的 Writer 润色](docs/agents/writing.md)。简体中文使用 `qu-ai-wei`。交稿用脱敏初稿和已核实的例子，原作者核对事实后写回。
 
 此仓公开。所有记录面向未来的维护者。进入任务先读 [README](README.md)、[进度](PROGRESS.md)、[阶段目标](GOALS.md)、[任务目录](tasks/) 和 [架构](docs/architecture.md)。运行 `scripts/status.sh` 查看子仓分支与本地改动。进入目标仓后重新阅读它自己的 `AGENTS.md`。工具不一定跨 Git 根加载规则，独立 worktree 的任务说明应附上影响该任务的契约和链接。
 
@@ -44,6 +48,8 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 变更协作规则时，同步检查本文件、受影响仓库的约束与功能文档、[工作流](docs/agents/workflow.md)、[角色说明](bots/README.md)和相关 Bot 的本地记忆。把公开规则写进版本库，私有记忆只留在本机。每个功能交付都评估是否有图能解释行为或差异，按[文档配图规范](docs/verification/visual.md#文档配图)选图、压缩和检查，报告采用或略过的原因。
 
 ## MoonBit 1.0 RC2 原生工作方式
+
+复杂逻辑优先用 `moon ide` 定位实际调用路径，用可执行规格固定输入输出。对整数边界、循环和状态转换尝试[原生契约和证明](docs/moonbit/proof.md)，以可重复的反例检验约束是否足够。报告证明范围与工具限制，浮点和图像另行复核。
 
 1. **定位**。在目标仓运行 `moon version --all`、`moon tree`，阅读 `moon.mod`、目标 `moon.pkg`、`pkg.generated.mbti`。本次验证 `moon 0.1.20261207` / `moonc v1.0.0-rc2`。更新工具链后重新核查命令帮助、API 和编译目标。系统 `moon`、`moon-ide`、`moon-lsp` 应来自同一 bin 目录。
 2. **先问编译器**。语义查找优先于猜库名和整仓粘贴。命令从 Workspace 根执行。
@@ -71,7 +77,7 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 - **方法是否改变？** 公式、参考和单位写在 Science。解析案例和独立 Python 数据要先定容差。跨后端比较时保留最大误差、失败输入与样本数。[方法](docs/verification/numerical.md)。
 - **离散规则如何保证？** 运行 `moon -C gaborsight-science prove --deny-warn`，并在 Science 根执行 `moonx validation/prove.mbtx`。检查当前报告、目标数与契约。零目标、超时和未启用不算通过。使用 `@process.run` 显式拒绝非零退出或检查返回的退出码。[证明](docs/moonbit/proof.md)。
 - **用户看到的东西是否正确？** 浏览器测试仅用无头模式。本机在 WSL 运行 Linux Playwright Chromium，使用独立上下文，不接入个人桌面、系统输入或有界面浏览器。按[运行指南](docs/engineering/build.md)隔离测试进程。用宽屏视口模拟操作并实际读图，纯刺激可直接检查原始图。不能覆盖的实机条件标为未验证。详见[视觉审核步骤](docs/verification/visual.md)。
-- **版本如何交付？** 独立任务分支、[PR](docs/engineering/github-cli.md)、[CI](docs/engineering/ci.md)、[发布](docs/engineering/release.md)与真实下游接入分别记录。断网后先查上次操作的结果，再重试。公开副作用和清理遵守授权范围。
+- **版本如何交付？** 分别记录[主线提交](docs/engineering/github-cli.md)、[CI](docs/engineering/ci.md)、独立复核、[发布](docs/engineering/release.md)与真实下游接入。断网后先查远端是否已收到提交，再决定是否重试。发布、权限和清理仍由本人决定。
 - **下个任务能否避免同一错误？** 在状态变化时同步任务，按[问题簿](docs/verification/incidents.md)记录最小失败、修正、复测和规则变更。复审旧记录，列出可恢复的清理建议，只有本人明确确认后才删除。[维护机制](docs/agents/maintenance.md)。
 
 改文档时从分层地图检查可达性。新文件先暂存，`moonx scripts/docs.mbtx` 检查相对链接，手工核对外链、截图与图表。项目叙述与技术参考分开写。README 和申报故事可用 `qu-ai-wei` 打磨已有内容，保留作者原意和证据强度，正式申报由本人撰写。不得把历史私聊或未经授权的个人信息扩散到公开仓库。

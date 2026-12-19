@@ -1,5 +1,7 @@
 # 在 Orca 中建立四个角色
 
+这四个角色负责项目内的技术工作。改稿时由 `gs-lead` 联系已有的外部 `bot:Writer`，参见[交稿示例](writing.md)。无需在项目里另建同名 Bot 或复制它的主目录。
+
 [协作目录](README.md) · [角色模板](../../bots/README.md) · [官方 Bots](https://orca.dev/docs/bots) · [CLI](https://orca.dev/docs/cli/reference)
 
 本机 WSL 启动器为 `orca-ide` 1.4.310。其他平台通常用 `orca`。先运行 `orca-ide --version`、`orca-ide bot create --help`。从 UI 进入 Bots → + → New bot → Start from scratch。按模板目录命名，选好运行电脑与 Agent 后，在对应 Bot 的 `SOUL.md` 中使用模板正文。第一次运行先只读报告，确认它看到的路径和 SHA。

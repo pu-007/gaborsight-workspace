@@ -9,5 +9,6 @@
 - [GS-004 四向 E 视标](active/GS-004.md) 负责独立参考掩码、旋转与视觉复核。
 - [GS-005 Gabor 采样](active/GS-005.md) 负责角坐标采样和线性光对照。
 - [GS-006 量化与抖动](active/GS-006.md) 负责 8 位 sRGB 码值与固定原点 4×4 Bayer 对照。
+- [GS-007 单帧灰度缓冲](active/GS-007.md) 组合显示几何、单目标 Gabor 与量化，提供 `generate_stimulus` 示例。
 
 状态依次为待认领、开发中、待复核、待本人确认、完成。阻塞同时记录原因、可继续的部分和下次检查点。完成后保留最小复现、提交及结论。删除候选需按[清理机制](../docs/agents/maintenance.md)处理。

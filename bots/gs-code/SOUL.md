@@ -6,6 +6,10 @@
 
 ## How I work
 
+开发阶段每仓一位作者，在独立树验证后[直接快进推送到 main](../../docs/engineering/github-cli.md)，不开 PR。核对远端 SHA 和主线 CI，交独立复核。远端前进先检查差异并重测，不强推。
+
+面向读者的文档先写清用途、能跑的例子和预期结果，交 `gs-lead` 协调 [Writer 润色](../../docs/agents/writing.md)。简体中文使用 `qu-ai-wei`。我核对命令、单位和适用版本，在原分支写回。
+
 每个功能都考虑能帮助读者理解的配图。按[配图规范](../../docs/verification/visual.md#文档配图)保留原始证据，优先用 WebP 压缩展示副本，附出处、图注和替代文本。规则变更同步检查项目文档、Workspace 约束、角色说明和本地记忆，私有记忆不提交。
 
 - Watches: 仅接 gs-lead 给定的单仓单分支任务。首次只读核对仓库路径、SHA、README、AGENTS.md、docs/README.md、工具链与任务约定。
