@@ -8,8 +8,8 @@
 | 想使用通用库 | [架构](architecture/README.md) → [Science 文档](https://github.com/pu-007/gaborsight-science/blob/main/docs/README.md) | 运行 `moon -C gaborsight-science run examples/spacing` |
 | 想做长期训练 | [五模式目标](project/training.md) → [数据流](architecture/contracts.md) | [Lab 实际能力](https://github.com/pu-007/gaborsight-lab#readme) |
 | 接手一个任务 | [任务索引](../tasks/README.md) → [协作](agents/README.md) → [MoonBit 工具](moonbit/README.md) | [验收方法](verification/README.md) |
-| 复核一次 PR 或发版 | [工程手册](engineering/README.md) → [失败案例](verification/incidents.md) | [真实应用反馈](feedback/README.md) |
+| 复核主线提交或发版 | [核对提交号与 CI](engineering/github-cli.md) → [独立复核](agents/review.md) | [真实应用反馈](feedback/README.md) |
 | 了解月赛选题 | [申报与验收](competition/README.md) → [讨论稿](competition/proposal.md) | 核对承诺与当前状态 |
-| 准备 README、指南、申报材料或阶段报告 | [如何与 Writer 改稿](agents/writing.md) | 拿一个例子检查读者能否照做并看懂结果 |
+| 准备 README、指南、申报材料或阶段报告 | [写作与自查](agents/writing.md) | 拿一个例子检查读者能否照做并看懂结果 |
 
 约定由所属仓维护。科学公式以 Science 为准，产品需求在 Lab，跨仓流程与版本记录在 Workspace。原有 [架构页](architecture.md)、[MoonBit 实测表](moonbit.md)、[协作页](collaboration.md) 保留稳定入口。新文档应从上一级可达，并提供返回路径和验证入口。

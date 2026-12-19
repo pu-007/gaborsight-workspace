@@ -1,6 +1,6 @@
 # 在 Orca 中建立四个角色
 
-这四个角色负责项目内的技术工作。改稿时由 `gs-lead` 联系已有的外部 `bot:Writer`，参见[交稿示例](writing.md)。无需在项目里另建同名 Bot 或复制它的主目录。
+这四个角色负责项目内的技术工作。日常文档自行维护。关键读者稿确实需要润色时，由 `gs-lead` 按[交稿示例](writing.md)联系已有的外部 `bot:Writer`。不用另建同名 Bot。
 
 [协作目录](README.md) · [角色模板](../../bots/README.md) · [官方 Bots](https://orca.dev/docs/bots) · [CLI](https://orca.dev/docs/cli/reference)
 

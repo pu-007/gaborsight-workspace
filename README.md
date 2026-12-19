@@ -27,7 +27,7 @@ GaborSight 把视觉实验中的三个问题放到一起检验。屏幕上的图
 | [GaborSight Archive](https://github.com/pu-007/gaborsight-archive) | 本人原来的 Vue 和 TypeScript 应用 | 五种训练模式、数据设计、旧行为和方法局限，已只读归档 |
 | [GaborSight Workspace](https://github.com/pu-007/gaborsight-workspace) | 本仓记录架构、开发方法、任务、证据与跨仓决策 | 可复现的构建入口、角色模板、问题簿和审查流程 |
 
-Science 的使用者可以单独换算间距、检查局部采样是否足够，或从角坐标求一个 Gabor 样本的线性光。要看同一数字如何因单位不同改变画面，参见[侧翼间距图解](docs/project/README.md#三个波长和三个标准差)。整帧生成和自适应测量仍在开发。
+Science 已能从源码[生成一张单目标 Gabor 灰度图](https://github.com/pu-007/gaborsight-science/blob/6ba6cb7cce5685acb8ab9277780dc7fea4b28caf/frame/README.mbt.md)，也能单独换算间距、检查局部采样或计算单点线性光。想知道同一数字怎样因单位不同改变画面，参见[侧翼间距图解](docs/project/README.md#三个波长和三个标准差)。Science 尚未正式发布，Lab 还没接入发布包。多刺激布局和完整的自适应测量仍在开发。
 
 Lab 的目标是让人隔天再打开程序，能从上次停下的地方接着练，还能回查每次练习的刺激、作答和无效原因。最终要有**单图、三图、清晰图像、移图和拥挤**五种模式，配套适应与正式训练、跨会话进度、完整历史和导出。首个可用版本先打通校准、两种检测、保存、恢复和导出。具体见[产品规格](docs/project/training.md)。
 
@@ -57,7 +57,7 @@ flowchart TD
 
 [四个角色模板](bots/README.md)分别负责协调、实现、独立复核和多模态视觉审查，按任务选用。模板可供 Orca 使用，创建角色仍需在 Orca 确认。公开记录保留方法、样本和判断依据。长期维护时，旧分支、重复说明与失效基线先进入清理建议，确认无需保留后再处理。
 
-写给第一次接触项目的读者时，我们请项目外的 [Writer](docs/agents/writing.md) 帮忙改稿。读者应当能照着示例做一遍，知道图中该看哪里，也能分清哪些结果只在模拟环境里验证过。
+我们希望第一次接触项目的读者能照着示例做一遍，知道图中该看哪里，也能分清哪些结果只在模拟环境里验证过。[写作指南](docs/agents/writing.md)用一个校准例子说明怎么写清这些区别。
 
 ## 本地复现
 

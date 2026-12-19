@@ -19,7 +19,7 @@
 2. 执行[完整验证](build.md)，用 `moon package --list` 核对包名、MIT、README、例子、证明模型、验证资料和排除项。禁止引入旧媒体、缓存和私人样本。
 3. `moon whoami` 核对 `pu-007`。缺登录由本人交互执行 `moon login`。`moon publish --dry-run` 会将候选包提交服务端验证，检查本地解包及服务端结果。202 Accepted 只表明预检受理。
 
-**0.1.0 待复查**　2026-12-19 对 [Science 文档提交 18a0dcb](https://github.com/pu-007/gaborsight-science/commit/18a0dcb2117a2343ad4c6a2985e7f4513236ffa6) 的独立复核发现，仓内相对链接 167/167 可达，解包后仅 165/167。`docs/README.md` 和 `docs/maintenance.md` 都链接到未随包分发的 `../.github/workflows/ci.yml`。发布前在 Science 用固定提交的[公开工作流链接](https://github.com/pu-007/gaborsight-science/blob/11faeaf4ce55bccee7a2555382edfe8ab77e2633/.github/workflows/ci.yml)替换对应引用，再从临时目录解开候选实包，分别核对两处入口、剩余本地链接与图片。
+**0.1.0 候选包检查**　[旧版 18a0dcb](https://github.com/pu-007/gaborsight-science/commit/18a0dcb2117a2343ad4c6a2985e7f4513236ffa6) 仓内相对链接 167/167 可达，解包后仅 165/167，因为实包不含工作流文件。到 `d3eff90`，`docs/README.md` 和 `docs/maintenance.md` 已改用指向 `blob/main` 的公开链接，内容会随主线变化。发布前核对候选版本对应的工作流，把浮动链接固定到适用提交，重新打包并在空目录解包，逐项检查两处入口及其余链接、图片。`6ba6cb7` 的本地相对链接检查结果为源码 225/225、实包 224/224，不包括外部网址。
 
 ## 正式发布和回退
 

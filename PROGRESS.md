@@ -31,7 +31,7 @@
 - 12 月 20 日 00:32，Science 主线已包含单帧和双语说明，正在为帧证明报告补独立检查。[Lab 主线 f00b3d5](https://github.com/pu-007/gaborsight-lab/commit/f00b3d54a35ec865f3d81376f736e0076b33d2ff) 已包含图库和校准，但[主线 CI 失败](https://github.com/pu-007/gaborsight-lab/actions/runs/50511084644)。原 PR 的成功记录不能替代主线结果。待复测通过后再更新 Lab 的验证版本。
 
 - 23:34，[Science PR 7](https://github.com/pu-007/gaborsight-science/pull/7) `26662be` 的工程和视觉复核均通过。独立文档分支不含量化示例，双语说明已指明需包含 `d0e4b6b` 的源码。分支包与组合包相对链接分别通过 170/170 和 175/175。中英文 896 和 358 px 离屏排版无裁字，未实测 GitHub 托管样式。
-- 本轮四个开放 PR 的八项检查全部成功，未见未解决的审核讨论。当前 GitHub 账号是四个 PR 的作者，不能自批；独立复核结论不代表 GitHub 正式批准。
+- 12 月 20 日 00:21，合并前四个 PR 的八项检查全部成功，当时没有未解决的审核讨论。账号与作者相同，未自批。负责人随后合并了四个 PR，合并后的主线检查另记。
 
 - 13:51，Science PR 7 已更新到 `26662be`，两项 CI 成功。此前的图文复核针对 `39a74da`，新提交仍需核对量化示例的版本前提。Science PR 8 `1a518e6` 和 Lab PR 2 `ce7afbf` 均待工程复核结论，三项 PR 均未合并。
 

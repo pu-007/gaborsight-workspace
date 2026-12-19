@@ -2,7 +2,7 @@
 
 开发阶段，`gs-lead` 负责 Workspace，`gs-code` 协调 Science、Lab 各自的作者。每仓验证后由一人[直接推送到 main](../docs/engineering/github-cli.md)，不必开 PR。`gs-review` 和 `gs-visual` 按推送的提交号复核。
 
-四个技术角色之外，项目使用已有的外部编辑 Writer（Gemini Neon）。`gs-lead` 负责[交稿与验收](../docs/agents/writing.md)，简体中文润色使用 `qu-ai-wei`。Writer 的角色说明和记忆保存在项目外，不复制到仓库。
+日常文档由原作者维护。只有关键读者稿需要外部编辑时，`gs-lead` 才[集中交给 Writer](../docs/agents/writing.md)。Writer 由本人在项目外维护，项目角色不修改它的说明、记忆或配置。
 
 处理复杂逻辑时，开发者优先用 MoonBit 原生工具和可执行规格，尝试证明生产代码中的离散性质。审核者核对非空目标、调用前提及反例；视觉审核者独立读图。协调者按[证明边界](../docs/moonbit/proof.md)分别记录证明、测试与未验证项。
 
