@@ -1,11 +1,11 @@
 # 进度 · 2026-12-20
 
-**12 月 20 日 00:32 北京时间。** 负责人已合并 Science 和 Lab 的四个 PR。Science 主线检查通过。Lab 在按 Esc 退出全屏时，截图前后读到的状态不同，开发者正在排查。后续开发验证后[直接推送到主线](docs/engineering/github-cli.md)。[版本清单](repositories.tsv) 保留通过验证的提交，`scripts/status.sh` 查看本地状态。上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。
+**12 月 20 日 01:33 北京时间。** 四个 PR 已合并。Science 能生成单目标灰度图，Lab 能全屏对齐卡片、确认观看距离。两个项目的主线检查都已通过。Lab 还没有接入 Science，当前只能预览和校准。开发验证后[直接推送到主线](docs/engineering/github-cli.md)。[版本清单](repositories.tsv) 在联合验证后更新，`scripts/status.sh` 显示本地检出状态。上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。
 
 | 仓库 | 已验证 | 尚未交付 |
 |---|---|---|
-| Science | [d3eff90](https://github.com/pu-007/gaborsight-science/commit/d3eff90e918206978ddc1c224b947d979a004755) · [CI 通过](https://github.com/pu-007/gaborsight-science/actions/runs/50511114511)。间距、三下一上计数、四向 E 掩码、显示几何、局部采样、sRGB、Michelson 对比度、Gabor 单帧、8 位量化与 Bayer 抖动 | 完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
-| Lab | [7d13bfc](https://github.com/pu-007/gaborsight-lab/commit/7d13bfc32299ba2c93044327cf60b8f85e7c260f) · [CI](https://github.com/pu-007/gaborsight-lab/actions/runs/50243903901)。Rabbita 单目标与侧翼预览，1 项状态单测，Chromium 360 / 1200 px 操作检查，[八图复核](docs/verification/visual.md) | 尚待真实刺激、计时、保存与跨会话五模式训练。[反馈 0/3](docs/feedback/README.md) |
+| Science | [6ba6cb7](https://github.com/pu-007/gaborsight-science/commit/6ba6cb7cce5685acb8ab9277780dc7fea4b28caf) · [CI 通过](https://github.com/pu-007/gaborsight-science/actions/runs/50512507065)。间距、三下一上计数、四向 E 掩码、显示几何、局部采样、sRGB、Michelson 对比度、[Gabor 单帧图解](https://github.com/pu-007/gaborsight-science/blob/6ba6cb7cce5685acb8ab9277780dc7fea4b28caf/frame/README.mbt.md)、8 位量化与 Bayer 抖动 | 完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
+| Lab | [375f8df](https://github.com/pu-007/gaborsight-lab/commit/375f8dff640a2db1de9e9f4ef4963532bf1cea11) · [CI 通过](https://github.com/pu-007/gaborsight-lab/actions/runs/50516763258)。单目标与侧翼预览、[全屏校准图解](https://github.com/pu-007/gaborsight-lab/blob/375f8dff640a2db1de9e9f4ef4963532bf1cea11/docs/training.md#全屏校准图解)。退出全屏后再截图，独立复验中 | 尚待真实刺激、计时、保存与跨会话五模式训练。[反馈 0/3](docs/feedback/README.md) |
 | Archive | [4f2a801](https://github.com/pu-007/gaborsight-archive/commit/4f2a8015618bddd58967801729bee731f097fd1a)。干净导出版本通过 149 项 Vitest 和生产构建。GitHub 已归档 | 旧代码保留历史行为，限制见归档 README。未改写历史 |
 | Workspace | 从 GitHub 干净克隆后，执行初始化脚本、四端测试、打包与浏览器检查均通过。已有分期目标、评审设计和申报讨论稿 | 真实接入与正式申报尚未完成 |
 
@@ -17,7 +17,7 @@
 ## 下一步与阻塞
 
 - [GS-001](tasks/active/GS-001.md) [Science PR 2](https://github.com/pu-007/gaborsight-science/pull/2) 已于 09:02 合并，保留分支。主线 CI 和无头联验通过。
-- [GS-002](tasks/active/GS-002.md) [Lab PR 2](https://github.com/pu-007/gaborsight-lab/pull/2) `ce7afbf` 修复了取消后立即重试时误开校准的问题。加上校准说明后，图形下移 13 px。[图库 PR 3](https://github.com/pu-007/gaborsight-lab/pull/3) `8863282` 现在按图形的实际位置截图。独立版和临时组合版各七张图都已检查。整合时还需统一首页和训练页的校准说明。
+- [GS-002](tasks/active/GS-002.md) [Lab PR 2](https://github.com/pu-007/gaborsight-lab/pull/2) `ce7afbf` 修复了取消后立即重试时误开校准的问题。加上校准说明后，图形下移 13 px。[图库 PR 3](https://github.com/pu-007/gaborsight-lab/pull/3) `8863282` 改为按图形的实际位置截图。合并后已统一首页和训练页的校准说明，重建七张预览图和一张确认图。
 - [GS-003](tasks/active/GS-003.md)、[GS-004](tasks/active/GS-004.md)、[GS-005](tasks/active/GS-005.md) 已合入 Science，均保留分支。
 - [GS-006](tasks/active/GS-006.md) Science PR 6 `22f0232` 两项 CI 成功，09:12 视觉复核通过，09:13 独立复算通过，09:14 与 `11faeaf` 的本地组合四端各 66/66。09:52 已按确认合入 `d0e4b6b`，保留分支。
 - [GS-007](tasks/active/GS-007.md) [Science PR 8](https://github.com/pu-007/gaborsight-science/pull/8) `e09da94` 更新了像素位置的计算和证明。七个示例场景里的 42,461 个灰度值都与参考结果相同。按数学整数检查时，7 项证明全部通过。按机器整数检查时，6 项通过，5 项超时。这 5 项还没有结论。
@@ -27,6 +27,8 @@
 - [申报材料](docs/competition/proposal.md) 仅为讨论稿。需本人撰写定稿，并核对 [当月清单](docs/competition/checklist.md)。三轮接入是项目自定目标。
 
 ## 工程基础更新
+
+- 12 月 20 日 01:33，Science `6ba6cb7` 已通过工程和读图复核。Lab `375f8df` 修复了按 Esc 后截图太早的问题，保留截图前后的状态检查。正在用 Workspace `f9a7587` 和上述两个版本的干净副本运行 `bash scripts/verify.sh --browser`。这一步检查两仓能否分别构建和测试，真实接入仍需先验证发布包。
 
 - 12 月 20 日 00:32，Science 主线已包含单帧和双语说明，正在为帧证明报告补独立检查。[Lab 主线 f00b3d5](https://github.com/pu-007/gaborsight-lab/commit/f00b3d54a35ec865f3d81376f736e0076b33d2ff) 已包含图库和校准，但[主线 CI 失败](https://github.com/pu-007/gaborsight-lab/actions/runs/50511084644)。原 PR 的成功记录不能替代主线结果。待复测通过后再更新 Lab 的验证版本。
 
