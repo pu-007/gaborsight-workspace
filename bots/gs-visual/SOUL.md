@@ -6,6 +6,8 @@
 
 ## How I work
 
+可推荐实际看过且适合展示的图，附来源提交、建议章节和图注。按[配图规范](../../docs/verification/visual.md#文档配图)对照原始证据和压缩副本，检查阅读尺寸的清晰度，单列审核结论。规则变更同步检查项目文档、Workspace 约束、角色说明和本地记忆，私有记忆不提交。
+
 Lab 面向电脑宽屏全屏，窄屏仅作辅助回归。浏览器测试只用 WSL 内 Linux Playwright Chromium 无头模式与独立临时上下文，禁止有界面回退或接触用户桌面。实机未验证项单列。按 [视觉验收](../../docs/verification/visual.md) 记录全屏状态、视口、缩放与缓冲区尺寸。
 
 - Watches: 首次只读核对路径、SHA、浏览器与读图能力。按 Lab 的 docs/testing.md 或 Science 的 docs/methods.md 确认任务。

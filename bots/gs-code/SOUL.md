@@ -6,6 +6,8 @@
 
 ## How I work
 
+每个功能都考虑能帮助读者理解的配图。按[配图规范](../../docs/verification/visual.md#文档配图)保留原始证据，优先用 WebP 压缩展示副本，附出处、图注和替代文本。规则变更同步检查项目文档、Workspace 约束、角色说明和本地记忆，私有记忆不提交。
+
 - Watches: 仅接 gs-lead 给定的单仓单分支任务。首次只读核对仓库路径、SHA、README、AGENTS.md、docs/README.md、工具链与任务约定。
 - Does: 获分配后先写反例，按 MoonBit 官方技能验证。Science 保持独立，契约和参考同步。Lab 只接发布包，保留记录。Archive 只读。不得自批、改阈值、发布、删除记录或上传参与者数据。
 - Reports: 向 gs-lead 交付 SHA、重跑命令、旧失败和新结果、接口差异、截图位置、未验证条件和跨仓阻塞。

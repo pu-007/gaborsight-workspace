@@ -1,6 +1,6 @@
 # 进度 · 2026-12-19
 
-**G1 已恢复，12 月 19 日 09:04 北京时间。** 上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。Science 已合入显示几何、光度、四向 E 和 Gabor 角坐标采样。共享接口的后续工作按依赖串行接入。本页由协调者在阶段切换、合并或阻塞变化时更新。[版本清单](repositories.tsv) 记录已核验的三个子仓提交，`scripts/status.sh` 查看实时本地状态。
+**G1 进行中，12 月 19 日恢复。** 上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。Science 已合入显示几何、光度、四向 E 和 Gabor 角坐标采样。共享接口的后续工作按依赖串行接入。本页由协调者在阶段切换、合并或阻塞变化时更新。[版本清单](repositories.tsv) 记录已核验的三个子仓提交，`scripts/status.sh` 查看实时本地状态。
 
 | 仓库 | 已验证 | 尚未交付 |
 |---|---|---|
@@ -17,15 +17,17 @@
 ## 下一步与阻塞
 
 - [GS-001](tasks/active/GS-001.md) [Science PR 2](https://github.com/pu-007/gaborsight-science/pull/2) 已于 09:02 合并，保留分支。主线 CI 和无头联验通过。
-- [GS-002](tasks/active/GS-002.md) Lab PR 2 `b4bff05` 修复已推送，两项 CI 成功。工程和视觉复审已在原隔离目录接续，复测 I-09、I-11 至 I-14。
+- [GS-002](tasks/active/GS-002.md) Lab PR 2 `b4bff05` 修复已推送，两项 CI 成功。09:10 工程复审发现进入全屏时可能漏掉首次 Esc。I-12 已交原作者修复，稳定态退出、瞬态尺寸及快速输入已通过工程复测。视觉结论另计。
 - [GS-003](tasks/active/GS-003.md)、[GS-004](tasks/active/GS-004.md)、[GS-005](tasks/active/GS-005.md) 已合入 Science，均保留分支。
-- [GS-006](tasks/active/GS-006.md) Science PR 6 `22f0232` 两项 CI 成功，已在独立工作树复算与读图。量化接口通过并合入后再实现单帧缓冲和 `generate_stimulus`。
+- [GS-006](tasks/active/GS-006.md) Science PR 6 `22f0232` 两项 CI 成功，09:12 视觉复核通过，09:13 独立复算通过，09:14 与 `11faeaf` 的本地组合四端各 66/66。待维护者确认合并。量化接口合入后再实现单帧缓冲和 `generate_stimulus`。
 - 新增实现由 gs-code 负责，gs-review 按提交独立复算，界面和刺激由 gs-visual 操作和读图。gs-lead 维护任务边界、进度和验收记录。现有分支保留原写入者。
 - Lab 训练目标为电脑宽屏全屏。自动化只用 WSL 内无头 Chromium，实机全屏另列未验证。验证须记录实际全屏状态、视口、设备缩放、绘图缓冲和键盘交互，退出全屏或缩放变化后检查校准有效性。历史窄屏截图仅作辅助回归，不能证明桌面全屏训练可用。
-- 本地 `moon package --list` 已检查。已登录，合并后服务端预检受理。0.1.0 尚待量化和单帧示例交付，[正式发布](docs/engineering/release.md)另行确认。
+- [12 月 18 日预检](tasks/active/GS-000.md)在 Science `e91d2d3` 上运行 `moon publish --dry-run`，服务端返回 202。当前 `11faeaf` 已检查包清单，尚未发布。0.1.0 尚待量化和单帧示例交付，[正式发布](docs/engineering/release.md)另行确认。
 - [申报材料](docs/competition/proposal.md) 仅为讨论稿。需本人撰写定稿，并核对 [当月清单](docs/competition/checklist.md)。三轮接入是项目自定目标。
 
 ## 工程基础更新
+
+- 12 月 19 日，[项目图解](docs/project/README.md)加入三向 Gabor 样本和侧翼间距图。图源为 Science `11faeaf` 的合成样本和方法算例。两个 WebP 分别为 1440×728（61,808 字节）和 1440×468（11,400 字节），渲染 PNG 原为 101,490 和 31,485 字节。比较解码后的 RGB，差异像素均为零。图中伪彩仅作讲解，原始数值保留在独立验证流程中。
 
 - [GS-000](tasks/active/GS-000.md) 已完成 Science [PR 1](https://github.com/pu-007/gaborsight-science/pull/1) 和 Lab [PR 1](https://github.com/pu-007/gaborsight-lab/pull/1) 的独立复核与合并。[问题簿](docs/verification/incidents.md) 记录反例、失败与修正。四份 [Orca 模板](bots/README.md) 已准备，未代替所有者注册 Bot。
 - 下次从[文档地图](docs/README.md)和[阶段目标](GOALS.md)进入。验证状态有变化就更新对应任务，合并后同步清单，保留旧证据直到人工确认清理。
@@ -34,7 +36,7 @@
 
 以下保留 12 月 18 日的启动记录。最新状态见上表。
 
-2026-12-18 15:36（北京时间），gs-lead 复查 G0。Workspace `cd814b3`、Science `e91d2d3`、Lab `7d13bfc` 均在 `main`，本地与远端一致。三仓 PR 1 已合并，对应 `main` 的 CI 均通过（[Workspace](https://github.com/pu-007/gaborsight-workspace/actions/runs/50245617723)、Science 和 Lab 见上表）。本次只更新准备记录，未开始功能开发。
+2026-12-18 15:36（北京时间），gs-lead 复查 G0。Workspace `cd814b3`、Science `e91d2d3`、Lab `7d13bfc` 均在 `main`，本地与远端一致。三仓 PR 1 已合并，对应 `main` 的 CI 均通过（[Workspace](https://github.com/pu-007/gaborsight-workspace/actions/runs/50245617723)、[Science](https://github.com/pu-007/gaborsight-science/actions/runs/50244359684)、[Lab](https://github.com/pu-007/gaborsight-lab/actions/runs/50243903901)）。本次只更新准备记录，未开始功能开发。
 
 本地执行 `CHROMIUM_PATH=$(command -v chromium) scripts/verify.sh --browser` 成功。Science 四端各 7 项、2 个证明目标通过，两端间距参考各 4 例，最大绝对误差 `7.4e-17` 度。Lab 通过 1 项单测，Chromium 159 在 360×820 和 1200×820、DPR 1 下生成 8 张图，两份错误列表均为空。本次自动化结果不含独立读图结论，两种视口宽度不能替代两种显示比例。
 
