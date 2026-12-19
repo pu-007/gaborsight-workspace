@@ -2,6 +2,14 @@
 
 [现在能运行什么](PROGRESS.md) · [开发路线](GOALS.md) · [文档地图](docs/README.md) · [新 Agent 从这里开始](AGENTS.md) · [贡献指南](CONTRIBUTING.md)
 
+GaborSight 把视觉实验中的三个问题放到一起检验。屏幕上的图案有多大？条纹的亮度怎样变化？答对一次后，下一次该有多难？[Science](https://github.com/pu-007/gaborsight-science) 提供可复算的方法，[Lab](https://github.com/pu-007/gaborsight-lab) 展示浏览器里的任务流程，本仓记录两者如何验证和接入。
+
+![相同载频的三组 Gabor 样本，左为竖纹，中为横纹，右为斜纹。下方曲线沿各自中心行读取线性光。](docs/images/gabor.webp)
+
+*同为每度两个周期，沿中心行看，竖纹有多个波峰，横纹只剩包络。颜色表示相对线性光，黄点标出中心。[查看参数与读图方法](docs/project/README.md#从条纹读出方向与相位)。*
+
+## 为什么把实验方法单独做成库
+
 我左眼弱视。最初是想自己做视觉训练，发现相关软件价格不低，就开始查资料，试着用浏览器写一个。后来有了第一版 GaborSight。屏幕上闪两次，判断哪一次出现了条纹。看起来只要画个图、记个按键，写下去却发现，哪怕只想比较昨天和今天的结果，也得先知道两次到底看到了什么。
 
 举个例子。同一张图换了屏幕，像素数没变，眼睛看到的大小可能已经变了。再比如论文里写侧翼间距是三个波长。光栅每度六个周期，三个波长就是 0.5°。如果把它读成三个高斯包络标准差，取 σ = 0.7°，间距就变成了 2.1°。只看画面，两边仍然各有一团条纹，很难知道是哪一步出了问题。
@@ -14,12 +22,12 @@
 
 | 从哪里开始 | 它承担什么 | 当前能看到什么 |
 |---|---|---|
-| [GaborSight Science](https://github.com/pu-007/gaborsight-science) | 面向视觉心理物理研究的 MoonBit 库，也是 12 月唯一参赛主体 | 角距换算、三下一上规则、独立数值参考和 Z3 证明 |
+| [GaborSight Science](https://github.com/pu-007/gaborsight-science) | 面向视觉心理物理研究的 MoonBit 库，也是 12 月唯一参赛主体 | 屏幕视角与采样检查、线性光、Gabor 采样、四向 E 掩码和带证明的三下一上计数 |
 | [GaborSight Lab](https://github.com/pu-007/gaborsight-lab) | 用 MoonBit 和 Rabbita 开发的实验性弱视训练应用 | 可切换单图和侧翼示意图，交换时段。当前不计时、不采集作答 |
 | [GaborSight Archive](https://github.com/pu-007/gaborsight-archive) | 本人原来的 Vue 和 TypeScript 应用 | 五种训练模式、数据设计、旧行为和方法局限，已只读归档 |
 | [GaborSight Workspace](https://github.com/pu-007/gaborsight-workspace) | 本仓记录架构、开发方法、任务、证据与跨仓决策 | 可复现的构建入口、角色模板、问题簿和审查流程 |
 
-Science 的使用者可以直接换算一个间距，也可以给自己的实验接入阶梯规则，无需创建训练档案。下一步会增加显示校准、Gabor 采样和自适应测量。非 Gabor 刺激优先做 Tumbling E，用它检验同一套单位、排列和记录接口能否支持拥挤训练。
+Science 的使用者可以单独换算间距、检查局部采样是否足够，或从角坐标求一个 Gabor 样本的线性光。要看同一数字如何因单位不同改变画面，参见[侧翼间距图解](docs/project/README.md#三个波长和三个标准差)。整帧生成和自适应测量仍在开发。
 
 Lab 的目标是让人隔天再打开程序，能从上次停下的地方接着练，还能回查每次练习的刺激、作答和无效原因。最终要有**单图、三图、清晰图像、移图和拥挤**五种模式，配套适应与正式训练、跨会话进度、完整历史和导出。首个可用版本先打通校准、两种检测、保存、恢复和导出。具体见[产品规格](docs/project/training.md)。
 
@@ -60,10 +68,11 @@ scripts/bootstrap.sh
 scripts/status.sh
 scripts/verify.sh
 moon -C gaborsight-science run examples/spacing
+moon -C gaborsight-science run examples/geometry
 python3 -m http.server 4178 --bind 127.0.0.1 --directory gaborsight-lab
 ```
 
-最后一条启动本地预览，打开 <http://127.0.0.1:4178/>。完整浏览器测试按 [Lab 的安装说明](https://github.com/pu-007/gaborsight-lab#readme) 配置 Playwright 后运行 `scripts/verify.sh --browser`。
+最后一条供手动预览，地址为 <http://127.0.0.1:4178/>。自动化按[无头构建指南](docs/engineering/build.md)配置 Linux Playwright 和 Chromium，测试只在隔离的无头浏览器中运行。
 
 首次开发请按[构建指南](docs/engineering/build.md)准备 Z3。每次初始化和整体验证都会检查并补齐[七项官方技能](docs/moonbit/skills.md)。`bootstrap.sh` 只克隆缺失的开发仓库，保持已有分支和改动。需要历史参考时加 `--with-archive`，默认浅克隆归档最新版本。[清单](repositories.tsv) 中的提交是上次核验基线，脚本默认克隆 main。`status.sh` 离线显示差异，不自动拉取或重置。要复查特定提交，在相应子仓库用 `git worktree add --detach <新目录> <提交>`。
 

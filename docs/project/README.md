@@ -14,4 +14,26 @@
 | 试次与尝试 | 一个计划可能因中断产生多次尝试 | 无效尝试仍可审计，不能重复更新阶梯 |
 | 训练与研究 | 训练维护个人历史，研究要求明确可复核的实验条件 | 经验分、称号或次数不能代替测量指标 |
 
+## 从条纹读出方向与相位
+
+![三组 129×129 的角坐标样本。方向从 0° 变为 90° 时，竖纹转为横纹。第三组方向 30°、相位 60°，亮峰偏离中心。](../images/gabor.webp)
+
+方向指亮度变化最快的载波方向，垂直于条纹。从左到右，空间频率向量与 x 轴的夹角为 0°、90°、30°。前两组相位为 0°，中心值均为 0.7。第三组同时把相位改为 60°，中心值变为 `0.5 × (1 + 0.4 × cos 60°) = 0.6`。因此，第三组中心行的黄点不在峰顶。
+
+- 数据来自 [Science 示例](https://github.com/pu-007/gaborsight-science/blob/11faeaf4ce55bccee7a2555382edfe8ab77e2633/examples/gabor/main.mbt) 的 `x`、`y`、`oblique`。每组 129×129 点，间隔 1/64°，左上角为 (−1°, +1°)。载频 2 cpd，σu = 0.5°，σv = 0.25°。
+- 每个采样点画成 3×3 色块，线性光 0.3、0.5、0.7 分别对应青、深蓝、金色，区间内分段线性插色。下方白线读第 64 行（从 0 起），三条水平线从上到下对应 0.7、0.5、0.3。伪彩色帮助读数，不用于训练或设备标定。
+
+## 三个波长和三个标准差
+
+![同一角度轴上，空心圆是中心目标。青色侧翼距中心 0.5°，橙色侧翼距中心 2.1°。](../images/spacing.webp)
+
+读图时从空心圆量到任意一侧的实心圆。载频为 6 cpd 时，三个波长是 `3 ÷ 6 = 0.5°`。若改用三个高斯标准差，σ = 0.7° 时得到 `3 × 0.7 = 2.1°`。下排间距是上排的 4.2 倍。圆点只表示位置，直径不代表刺激大小。这里使用不同于上图的[间距算例](https://github.com/pu-007/gaborsight-science/blob/11faeaf4ce55bccee7a2555382edfe8ab77e2633/docs/methods.md#从屏幕到视角)。
+
+从 Workspace 根目录重建读图所用的数值。第一条输出四组角坐标及线性光，第二条核对波长换算。σ 的计算见上式。
+
+```sh
+moon -C gaborsight-science run examples/gabor --target native
+moon -C gaborsight-science run examples/spacing
+```
+
 [研究文献与对照](https://github.com/pu-007/gaborsight-science/blob/main/docs/validation.md) · [历史实现](https://github.com/pu-007/gaborsight-archive)
