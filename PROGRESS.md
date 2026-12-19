@@ -1,8 +1,10 @@
 # 进度 · 2026-12-20
 
-**12 月 20 日 01:33 北京时间。** 四个 PR 已合并。Science 能生成单目标灰度图，Lab 能全屏对齐卡片、确认观看距离。两个项目的主线检查都已通过。Lab 还没有接入 Science，当前只能预览和校准。开发验证后[直接推送到主线](docs/engineering/github-cli.md)。[版本清单](repositories.tsv) 在联合验证后更新，`scripts/status.sh` 显示本地检出状态。上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。
+**12 月 20 日 01:43 北京时间。** 两仓主线检查均通过，但联合验证在 Lab 全屏校准重试时失败。冻结画面更新后连续按 `Enter`、`Esc`、`Enter`，卡宽滑块短暂获焦后消失。[失败记录](tasks/active/GS-002.md#冻结绘制后重试全屏)列出了复测条件。[版本清单](repositories.tsv) 暂时保留 Science `d3eff90` 和 Lab `7d13bfc`。
 
-| 仓库 | 已验证 | 尚未交付 |
+四个 PR 已合并。Science 能生成单目标灰度图。Lab 能预览和校准，尚未接入 Science。开发验证后[直接推送到主线](docs/engineering/github-cli.md)，`scripts/status.sh` 显示本地检出状态。上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。
+
+| 仓库 | 已有结果 | 尚未交付 |
 |---|---|---|
 | Science | [6ba6cb7](https://github.com/pu-007/gaborsight-science/commit/6ba6cb7cce5685acb8ab9277780dc7fea4b28caf) · [CI 通过](https://github.com/pu-007/gaborsight-science/actions/runs/50512507065)。间距、三下一上计数、四向 E 掩码、显示几何、局部采样、sRGB、Michelson 对比度、[Gabor 单帧图解](https://github.com/pu-007/gaborsight-science/blob/6ba6cb7cce5685acb8ab9277780dc7fea4b28caf/frame/README.mbt.md)、8 位量化与 Bayer 抖动 | 完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
 | Lab | [375f8df](https://github.com/pu-007/gaborsight-lab/commit/375f8dff640a2db1de9e9f4ef4963532bf1cea11) · [CI 通过](https://github.com/pu-007/gaborsight-lab/actions/runs/50516763258)。单目标与侧翼预览、[全屏校准图解](https://github.com/pu-007/gaborsight-lab/blob/375f8dff640a2db1de9e9f4ef4963532bf1cea11/docs/training.md#全屏校准图解)。退出全屏后再截图，独立复验中 | 尚待真实刺激、计时、保存与跨会话五模式训练。[反馈 0/3](docs/feedback/README.md) |
@@ -27,6 +29,9 @@
 - [申报材料](docs/competition/proposal.md) 仅为讨论稿。需本人撰写定稿，并核对 [当月清单](docs/competition/checklist.md)。三轮接入是项目自定目标。
 
 ## 工程基础更新
+
+- 12 月 20 日 01:43，Science [eb4e1d1](https://github.com/pu-007/gaborsight-science/commit/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5) 仅改四份文档，[主线 CI](https://github.com/pu-007/gaborsight-science/actions/runs/50518184534) 和工程复核通过。双语首页增加原尺寸图入口，方法页用 5×5 示例解释像素索引。下述联验使用改稿前的 `6ba6cb7`。
+- 12 月 20 日 01:35:55，联合验证退出 1。Science 四端各 78/78，数学整数帧索引 7 项、阶梯 2 项通过。Lab 的 JS 单测 7/7、预览 2/2，校准 11 项通过、第 12 项失败、余下 64 项未执行。正在对照 Chromium 148 和 160 的事件顺序。
 
 - 12 月 20 日 01:33，Science `6ba6cb7` 已通过工程和读图复核。Lab `375f8df` 修复了按 Esc 后截图太早的问题，保留截图前后的状态检查。正在用 Workspace `f9a7587` 和上述两个版本的干净副本运行 `bash scripts/verify.sh --browser`。这一步检查两仓能否分别构建和测试，真实接入仍需先验证发布包。
 
