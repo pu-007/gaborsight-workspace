@@ -1,5 +1,7 @@
 # 进度 · 2026-12-20
 
+**18:16 北京时间，首帧联调启动。** 从 Workspace `7f68ee8` 和[已验证版本](repositories.tsv)出发，已分派 [Science 英文首页与首帧图版](tasks/active/GS-008.md)、[Lab 校准与首帧预演](tasks/active/GS-009.md)、[机器整数超时诊断](tasks/active/GS-010.md)和[控制台与画面独立对照](tasks/active/GS-011.md)。先核对 5×5 帧的中心灰度码 218，再检查同一张卡片在两种显示比例下分别占 428 和 856 个缓冲像素。新提交和接入结果待验。
+
 **12 月 20 日上午，调整下一轮范围。** [当前阶段验收](GOALS.md#当前阶段验收)包括英文科学库文档、可复现实验和五模式 Demo。先查 Chromium 148 的 `file:` 报错和单帧索引的 5 项机器整数超时。当前可运行的是 Science 单帧示例与 Lab 预览、校准；[应用反馈](docs/feedback/README.md)仍为 0/3。下文保留改动前的复测记录。
 
 **12 月 20 日 02:19 北京时间。** Lab 全屏校准通过工程和键盘复核。滑块刚获焦就按方向键，新版 40 次都调到了预期宽度。[三仓联验](tasks/active/GS-002.md#修复后的三仓联验)在上次出错的 Chromium 148 环境中一次通过，校准 82/82。[版本清单](repositories.tsv) 记录 Science `eb4e1d1` 和 Lab `deb7b03`。Chromium 148 在新旧两版页面上都出现了[控制台报错](tasks/active/GS-002.md#键盘与读图复核)，影响待查。
