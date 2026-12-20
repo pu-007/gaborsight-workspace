@@ -1,5 +1,7 @@
 # 进度 · 2026-12-20
 
+**12 月 20 日上午，调整下一轮范围。** [当前阶段验收](GOALS.md#当前阶段验收)包括英文科学库文档、可复现实验和五模式 Demo。先查 Chromium 148 的 `file:` 报错和单帧索引的 5 项机器整数超时。当前可运行的是 Science 单帧示例与 Lab 预览、校准；[应用反馈](docs/feedback/README.md)仍为 0/3。下文保留改动前的复测记录。
+
 **12 月 20 日 02:19 北京时间。** Lab 全屏校准通过工程和键盘复核。滑块刚获焦就按方向键，新版 40 次都调到了预期宽度。[三仓联验](tasks/active/GS-002.md#修复后的三仓联验)在上次出错的 Chromium 148 环境中一次通过，校准 82/82。[版本清单](repositories.tsv) 记录 Science `eb4e1d1` 和 Lab `deb7b03`。Chromium 148 在新旧两版页面上都出现了[控制台报错](tasks/active/GS-002.md#键盘与读图复核)，影响待查。
 
 四个 PR 已合并。Science 能生成单目标灰度图。Lab 能预览和校准，尚未接入 Science。开发验证后[直接推送到主线](docs/engineering/github-cli.md)，`scripts/status.sh` 显示本地检出状态。上一轮见[阶段报告与恢复清单](tasks/G1-2026-12-18.md)。
@@ -26,7 +28,7 @@
 - 新增实现由 gs-code 负责，gs-review 按提交独立复算，界面和刺激由 gs-visual 操作和读图。gs-lead 维护任务边界、进度和验收记录。现有分支保留原写入者。
 - Lab 训练目标为电脑宽屏全屏。自动化只用 WSL 内无头 Chromium，实机全屏另列未验证。验证须记录实际全屏状态、视口、设备缩放、绘图缓冲和键盘交互，退出全屏或缩放变化后检查校准有效性。历史窄屏截图仅作辅助回归，不能证明桌面全屏训练可用。
 - [12 月 18 日预检](tasks/active/GS-000.md)在 Science `e91d2d3` 上运行 `moon publish --dry-run`，服务端返回 202。单帧示例已合入主线，尚未发布，Lab 还未接入发布包。[正式发布](docs/engineering/release.md)另行确认。
-- [申报材料](docs/competition/proposal.md) 仅为讨论稿。需本人撰写定稿，并核对 [当月清单](docs/competition/checklist.md)。三轮接入是项目自定目标。
+- [申报材料](docs/competition/proposal.md)保留为旧讨论稿。完成当前阶段验收后，按[交稿说明](docs/competition/brief.md)交 Writer 起草，参赛者本人撰写正式稿。三轮反馈是项目自定目标。
 
 ## 工程基础更新
 

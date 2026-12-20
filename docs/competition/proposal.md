@@ -1,6 +1,6 @@
 # GaborSight Science · MoonBit 视觉心理物理实验库
 
-> 2026 年 12 月申报讨论稿，AI 辅助整理。正式申报由参赛者本人撰写。
+> 2026 年 12 月申报讨论稿，AI 辅助整理。当前阶段目标见 [GOALS](../../GOALS.md)。阶段完成后按[交稿安排](brief.md)更新讨论稿，正式申报由参赛者本人撰写。
 
 Zion Pu（pu-007） · 新生态项目 · [参赛仓库](https://github.com/pu-007/gaborsight-science) · MIT
 
@@ -20,6 +20,6 @@ Zion Pu（pu-007） · 新生态项目 · [参赛仓库](https://github.com/pu-0
 
 计划用 MoonBit 实现视角换算、线性光 Gabor 采样、阶梯与可回放的试次，提供生成刺激和模拟会话示例、CSV 和 JSON 导出。CI 检查、构建、运行跨后端测试和独立数值对照。README 说明安装、参数、验证与局限。计划在 Mooncakes 发布 `pu-007/gaborsight-science`。
 
-我用 Rabbita 开发配套的实验性弱视训练应用 [Lab](https://github.com/pu-007/gaborsight-lab)，本期从校准、两种检测到恢复和导出做三轮接入与复测，长期补齐五种模式和跨会话记录。[Workspace](https://github.com/pu-007/gaborsight-workspace) 公开多 Agent 复核过程，把发现的问题转成回归测试。项目不作诊疗或疗效判断。
+我用 Rabbita 开发配套的实验性弱视训练应用 [Lab](https://github.com/pu-007/gaborsight-lab)。本期计划做出五模式 Demo，从单图检测开始，逐步验证跨会话恢复和导出。Lab 调用库时遇到的问题会带回 Science，修改后再用原场景复测。[Workspace](https://github.com/pu-007/gaborsight-workspace) 记录 Orca 协调的独立开发、复算、读图和联合验证。项目不作诊疗或疗效判断。
 
 本人原作 [GaborSight](https://github.com/pu-007/gaborsight-archive) 采用 Vue 和 TypeScript，归档时原创代码采用 MIT。本次参考其刺激、阶梯与数据需求重新设计，旧界面和第三方教程不随库分发。

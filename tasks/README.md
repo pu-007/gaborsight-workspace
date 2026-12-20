@@ -2,6 +2,8 @@
 
 [项目进度](../PROGRESS.md) · [分期目标](../GOALS.md) · [任务模板](TEMPLATE.md) · [12 月 18 日阶段快照](G1-2026-12-18.md) · [工作树与交接](../docs/agents/workflow.md)
 
+下一轮从[阶段验收](../GOALS.md#当前阶段验收)进入。先查 [Lab 控制台报错](active/GS-002.md#键盘与读图复核)和[机器整数未证明目标](../docs/moonbit/proof.md)，同步建设[英文科学文档](../docs/project/science-docs.md)。单图打通后逐项扩展到五模式，记录[应用反馈](../docs/feedback/README.md)。阶段通过后由 `gs-lead` 按[材料清单](../docs/competition/brief.md)交 Writer 起草。
+
 - [GS-000 工程基础](active/GS-000.md) 记录本轮验证与审查。由维护者验收后再归档。
 - [GS-001 屏幕几何](active/GS-001.md) 负责显示模型及局部采样限制。
 - [GS-002 桌面全屏校准](active/GS-002.md) 负责 Lab 设备输入和条件失效。

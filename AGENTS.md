@@ -27,7 +27,7 @@
 
 开发阶段，Workspace、Science 和 Lab 各仓由一位作者在独立工作树验证后[直接快进推送到 main](docs/engineering/github-cli.md)，不开 PR、不等待人工审批。按远端提交号核对主线 CI 和独立复核结果。主线有新提交时先核对差异、重测，不强推。Archive 只读。
 
-Science 统一刺激定义、心理物理测量、实验与验证，子包应能独立使用。Lab 面向成人弱视训练，目标有完整五模式、跨会话记录、历史与恢复。当前界面仍是无计时预览，不能声称可以正式使用。跨仓需求见[产品范围](docs/project/training.md)。
+Science 统一刺激定义、心理物理测量、实验与验证，子包应能独立使用。[Science 首页和文档](docs/project/science-docs.md)默认英文，提供中文入口，随功能交付示例和可重建图版。Lab 当前可预览和校准，本阶段完成[五模式 Demo](docs/project/training.md)。用[阶段验收](GOALS.md#当前阶段验收)区分已交付与计划。
 
 项目内设四个技术角色。`gs-lead` 持有父仓进度，`gs-code` 只写一个分支，`gs-review` 独立验证，`gs-visual` 实际操作和看图。角色介绍见 [bots](bots/README.md)。Orca 角色创建、Agent 自己的审查结论、CI 和 GitHub 的批准是不同状态，不可互相代签。
 
@@ -39,7 +39,7 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 
 - Workspace 只管理跨仓决策、研究索引、公开协作方式、阶段目标和验收证据。没有 `moon.mod`。不得将子仓内容或 gitlink 提交到父仓。`repositories.tsv` 记录最近一次联合验证的提交，不追踪每次中间开发。
 - `gaborsight-science` 是唯一申报主体。科学文档、参考公式、测试、示例、CI 和许可要能独立使用。按文献、解析算例与独立复核修正旧行为，严禁把历史输出当作唯一基准。通用库不依赖前端、系统时钟、GUI、数据库或游戏化策略。
-- `gaborsight-lab` 是 MoonBit + Rabbita 浏览器应用。真实接入只使用已发布的 Science 版本。平台 FFI 需说明边界。预览、应用、物理测量的证据分开记录。[三轮真实反馈](docs/feedback/README.md) 必须能复现。
+- `gaborsight-lab` 是 MoonBit + Rabbita 浏览器应用。开发预演仅在独立副本锁定 Science 提交，不提交本地路径；正式依赖只用已发布包。平台 FFI 需说明边界。[应用反馈](docs/feedback/README.md)追踪 Lab 实际使用中的库问题、Science 改动和 Lab 复测。预演、发布包接入与物理测量分列。
 - `gaborsight-archive` 已归档，仅查历史。禁止修改、重新发布、恢复第三方教程或复制旧代码树。未确认素材不能进任何新仓。
 - 核心科学结论不交给单个 Agent 自证。测试全用合成数据。除本人明确授权的 Workspace README 和申报讨论稿叙述外，公开文档和 CI 不得包含患者隐私、个人病史、私聊、凭据或未授权材料。禁止向模型传递密钥。登录、发布、申报与远端治理按用户授权分开处理。
 

@@ -29,9 +29,9 @@ GaborSight 把视觉实验中的三个问题放到一起检验。屏幕上的图
 
 Science 已能从源码[生成一张单目标 Gabor 灰度图](https://github.com/pu-007/gaborsight-science/blob/6ba6cb7cce5685acb8ab9277780dc7fea4b28caf/frame/README.mbt.md)，也能单独换算间距、检查局部采样或计算单点线性光。想知道同一数字怎样因单位不同改变画面，参见[侧翼间距图解](docs/project/README.md#三个波长和三个标准差)。Science 尚未正式发布，Lab 还没接入发布包。多刺激布局和完整的自适应测量仍在开发。
 
-Lab 的目标是让人隔天再打开程序，能从上次停下的地方接着练，还能回查每次练习的刺激、作答和无效原因。最终要有**单图、三图、清晰图像、移图和拥挤**五种模式，配套适应与正式训练、跨会话进度、完整历史和导出。首个可用版本先打通校准、两种检测、保存、恢复和导出。具体见[产品规格](docs/project/training.md)。
+本阶段要做出能从校准走到结果的[五模式 Demo](docs/project/training.md)：单图、三图、清晰图像、移图和拥挤。先打通单图，再复用呈现、作答、保存与恢复流程。隔天打开程序，使用者能接着做，还能回查每次刺激、作答和无效原因。
 
-Lab 会从 Mooncakes 安装 Science，至少完成[三轮实际接入和复测](docs/feedback/README.md)。当前库尚未发布，预览只能说明任务布局。两个项目分别构建成功还不能算一次接入。
+当前 Lab 能预览和全屏校准，Science 尚未发布。开发中用隔离副本预演，正式接入使用 Mooncakes 包。[三轮反馈](docs/feedback/README.md)记录 Lab 使用时碰到了什么困难、Science 怎样改、改后是否解决。[英文科学库文档规划](docs/project/science-docs.md)和[多仓开发实例](docs/competition/brief.md)说明如何复现和核对结果。
 
 ## 这个工作区也用来试验 AI 协作
 

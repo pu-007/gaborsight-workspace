@@ -25,7 +25,7 @@ Lab (MoonBit / Rabbita / JS target)        Headless examples
              audit + RNG state → replay / export
 ```
 
-Science 持有科学语义和确定性状态，Lab 持有设备、输入、持久化与交互。两者独立安装，唯一软件依赖方向是 Lab → 已发布的 Science。Workspace 与 Archive 均不参与构建。脚本 `verify.sh` 的两次独立构建只验证各自仓库，真正联调另留证据。
+Science 持有科学语义和确定性状态，Lab 持有设备、输入、持久化与交互。正式依赖方向是 Lab → 已发布的 Science。开发预演可在独立副本固定源码提交，不能提交本地路径依赖。Workspace 与 Archive 均不参与构建。脚本 `verify.sh` 的两次独立构建只验证各自仓库，真正联调另留[使用证据](feedback/README.md)。
 
 ### 试次交接约定
 
