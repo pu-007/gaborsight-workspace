@@ -2,7 +2,7 @@
 
 [应用反馈](README.md) · [Lab 首帧任务](../../tasks/active/GS-009.md)
 
-2026-12-21，作者在 [Lab 3a73545](https://github.com/pu-007/gaborsight-lab/tree/3a73545b50529c45b1e2c7ed6fe3a71bc11937a9) 的隔离副本调用 [Science eb4e1d1](https://github.com/pu-007/gaborsight-science/tree/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5)。目标只占屏幕中央的一小块，但 [generate_stimulus](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/render.mbt) 按整帧面积检查上限。调用方目前要自己拼接小帧和背景。这次源码预演已通过独立复算和读图。新接口仍待 Lab 在同样条件下复测，尚未计入完成数。
+2026-12-21，作者在 [Lab 3a73545](https://github.com/pu-007/gaborsight-lab/tree/3a73545b50529c45b1e2c7ed6fe3a71bc11937a9) 的隔离副本调用 [Science eb4e1d1](https://github.com/pu-007/gaborsight-science/tree/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5)。目标只占屏幕中央的一小块，但 [generate_stimulus](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/render.mbt) 按整帧面积检查上限。调用方目前要自己拼接小帧和背景。这次源码预演已通过独立复算和读图。新接口的应用复测见下文。
 
 ## 复现面积超限
 
@@ -55,4 +55,12 @@
 
 独立复核在 Science `f400e49` 上验证了上表。另在 255×140 画布上选取左上角为 (211, 7) 的 37×24 窗口，使用 Bayer4 量化。窗口内 888 个像素与整帧裁切逐点相同。若把抖动原点搬到窗口左上角，193 个字节会不同；若把全幅列号加一，446 个字节会不同。这能检出仅靠居中四像素看不出的错误。
 
-当前反馈仍为 0/3。Lab 复测固定 `3a73545`，在隔离副本中将 Science 从 `eb4e1d1` 换成 `f400e49`，沿用上述两档校准。核对居中和离轴窗口的实际缓冲、截图、Bayer 全幅相位、移走刺激后的背景恢复，并故意错移一像素。分别记录 4K 局部成功、面积超限和采样不足的提示。发布包安装、实机尺寸、亮度和显示时序另验。
+## 应用侧复测
+
+12 月 22 日 01:41，北京时间。作者固定 Lab 3a73545，在隔离副本中将 Science 从 eb4e1d1 换成 f400e49，沿用 500 mm 视距和两档卡宽。Linux 无头 Chromium 148 和 160 各 13 例通过，控制台零错误。两档居中 384×384 区域和旧预演保留的像素相同。以下为作者记录，独立核对前仍计 0/3。
+
+在 4K 画布的 (1919, 1079) 贴入 2×2 局部输出，四点均为 218。移除后整张画布恢复为 188。旧接口仍报 PixelLimit，新接口对 2160×2160 窗口返回请求面积与上限，合法面积下的采样不足另报 SamplingX。
+
+离轴对照把 Bayer 相位右移一列，两档分别改变 446、445 个字节；保持相位而将贴图右移一列，分别改变 858、826 个像素。4K 参考来自居中的 1920×1080 合法整帧，平移量 (960, 540) 都是 4 的倍数，因此保留了 Bayer 相位。没有生成 4K 整帧参考。Lab 仍需按全幅坐标量化背景并管理贴图和移除。
+
+这是源码预演，没有新的 Lab 提交或 CI。发布包安装、实机尺寸、亮度、发光时序和性能未验。
