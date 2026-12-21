@@ -31,6 +31,8 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 
 项目内设四个技术角色。`gs-lead` 持有父仓进度，`gs-code` 只写一个分支，`gs-review` 独立验证，`gs-visual` 实际操作和看图。角色介绍见 [bots](bots/README.md)。Orca 角色创建、Agent 自己的审查结论、CI 和 GitHub 的批准是不同状态，不可互相代签。
 
+按[新执行者默认设置](docs/agents/workflow.md#新执行者默认设置)启动各角色的工作树任务。核对启动回执中的工具、模型和推理强度。
+
 三仓文档默认由原作者写和改。只有关键的读者稿确实需要润色时，才由 `gs-lead` [合并必要段落交给 Writer](docs/agents/writing.md)。常规改动不送稿，也不等待编辑确认。
 
 此仓公开。所有记录面向未来的维护者。进入任务先读 [README](README.md)、[进度](PROGRESS.md)、[阶段目标](GOALS.md)、[任务目录](tasks/) 和 [架构](docs/architecture.md)。运行 `scripts/status.sh` 查看子仓分支与本地改动。进入目标仓后重新阅读它自己的 `AGENTS.md`。工具不一定跨 Git 根加载规则，独立 worktree 的任务说明应附上影响该任务的契约和链接。

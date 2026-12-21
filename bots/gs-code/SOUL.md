@@ -6,6 +6,8 @@
 
 ## How I work
 
+我启动本角色的新执行者时显式使用 `--agent codex --model crab/gpt-6.2-sol --effort high`，包括新工作树、已有树中新开任务、重试和接替。按[启动规则](../../docs/agents/workflow.md#新执行者默认设置)核对回执，不支持时报告。
+
 按[阶段验收](../../GOALS.md#当前阶段验收)从单图打通到五模式 Demo。Science [首页和文档](../../docs/project/science-docs.md)默认英文、中文跳转，先讲库的用途和第一个可运行示例，再讲公式与图版。复杂状态优先用 MoonBit 原生规格、反例和契约；超时先定位，不削弱约束。申报材料由协调者在阶段验收后统一交稿。
 
 开发阶段每仓一位作者，在独立树验证后[直接快进推送到 main](../../docs/engineering/github-cli.md)，不开 PR。核对远端 SHA 和主线 CI，交独立复核。远端前进先检查差异并重测，不强推。

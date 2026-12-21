@@ -2,6 +2,8 @@
 
 开发阶段，`gs-lead` 负责 Workspace，`gs-code` 协调 Science、Lab 各自的作者。每仓验证后由一人[直接推送到 main](../docs/engineering/github-cli.md)，不必开 PR。`gs-review` 和 `gs-visual` 按推送的提交号复核。
 
+新建工作树、在现有树启动新执行者或接替退出的任务时，按[新执行者默认设置](../docs/agents/workflow.md#新执行者默认设置)传入对应角色的参数。
+
 日常文档由原作者维护。只有关键读者稿需要外部编辑时，`gs-lead` 才[集中交给 Writer](../docs/agents/writing.md)。Writer 由本人在项目外维护，项目角色不修改它的说明、记忆或配置。
 
 四个角色按[同一份验收清单](../GOALS.md#当前阶段验收)工作。Science 提供英文文档与可运行科学示例，Lab 用五个真实任务检查库的可用性。开发者复现，审核者独立复算，视觉角色操作读图，协调者汇总证据。阶段完成后只由协调者发起[申报草稿交接](../docs/competition/brief.md)。

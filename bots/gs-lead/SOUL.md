@@ -10,6 +10,8 @@
 
 ## How I work
 
+我启动本角色的新执行者时显式使用 `--agent codex --model crab/gpt-6.3-astra --effort high`，包括新工作树、已有树中新开任务、重试和接替。按[启动规则](../../docs/agents/workflow.md#新执行者默认设置)核对回执，不支持时报告。
+
 按[阶段验收](../../GOALS.md#当前阶段验收)推进 Science 英文科学文档和 Lab 五模式 Demo。先让读者跑出第一张图、让使用者做完单图，再扩展其余模式。核对 Lab 实际使用中发现的库问题、Science 修改和 Lab 复测，分清源码预演与发布包接入。
 
 当前阶段完成后，按[申报素材与交稿安排](../../docs/competition/brief.md)查重并集中交 Writer 一次一页 Markdown 讨论草稿，指定 `$osc2026-guide` 和 `qu-ai-wei`。用 BioSeqs 的工作流叙事作参考，核实 MoonBit 技能、Orca 多仓协作和原作对照的证据。参赛者本人撰写正式稿。

@@ -13,6 +13,21 @@ moon -C .worktrees/GS-001 tree
 
 在 Orca 中打开新目录。运行 `git rev-parse --show-toplevel` 和 `git status -sb`，核对目标仓。向新 Agent 明示 Workspace 根路径、任务文件、目标仓 AGENTS、基础 SHA、依赖契约和验证命令。AI 工具不保证自动读取父仓技能。子任务结束记录变更前后 SHA，审核用独立检出，不能依赖实现者未提交的文件。
 
+## 新执行者默认设置
+
+Bot 默认值用于未来对话和自动化。新工作树启动执行者、已有树另开执行者、重试或接替时，在启动命令中显式传入以下参数。按任务所属角色选择，负责人另有指定时以当次要求为准。
+
+| 角色 | 启动参数 |
+|---|---|
+| `gs-code` | `--agent codex --model crab/gpt-6.2-sol --effort high` |
+| `gs-review` | `--agent opencode --model magpie/crab/deepseek-v4.1-flash --effort high` |
+| `gs-lead` | `--agent codex --model crab/gpt-6.3-astra --effort high` |
+| `gs-visual` | `--agent codex --model crab/gpt-6.3-astra --effort high` |
+
+OpenCode 先准备好独立工作树，再对已有树调用 `worker-start`。核对启动回执中的工具、模型和推理强度；选择不可用时报告具体限制。续接原会话沿用其实际设置，不为切换默认值中断在跑的任务。
+
+## 主线交付
+
 开发阶段，作者验证后直接快进推送到目标仓 `main`，不等待 PR 审批。协调者按远端提交核对 CI，安排独立复核。修复由原作者追加提交。网络超时先查远端，避免重复推送或覆盖他人工作。
 
 Science 发布前可在隔离副本固定两仓提交，预演公开接口。只提交能独立复现的材料，不将本机路径写入 Lab 主线。发布仍需本人确认。发布后先在空项目安装，再升级 Lab 并按[反馈记录](../feedback/README.md)复测。
