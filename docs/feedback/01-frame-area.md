@@ -2,7 +2,7 @@
 
 [应用反馈](README.md) · [Lab 首帧任务](../../tasks/active/GS-009.md)
 
-2026-12-21，作者在 [Lab 3a73545](https://github.com/pu-007/gaborsight-lab/tree/3a73545b50529c45b1e2c7ed6fe3a71bc11937a9) 的隔离副本调用 [Science eb4e1d1](https://github.com/pu-007/gaborsight-science/tree/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5)。目标只占屏幕中央的一小块，但 [generate_stimulus](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/render.mbt) 按整帧面积检查上限。调用方目前要自己拼接小帧和背景。本轮是源码预演，独立复核中，尚未计入完成数。
+2026-12-21，作者在 [Lab 3a73545](https://github.com/pu-007/gaborsight-lab/tree/3a73545b50529c45b1e2c7ed6fe3a71bc11937a9) 的隔离副本调用 [Science eb4e1d1](https://github.com/pu-007/gaborsight-science/tree/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5)。目标只占屏幕中央的一小块，但 [generate_stimulus](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/render.mbt) 按整帧面积检查上限。调用方目前要自己拼接小帧和背景。这次源码预演已通过独立复算和读图。新接口仍待 Lab 在同样条件下复测，尚未计入完成数。
 
 ## 复现面积超限
 

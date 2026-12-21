@@ -1,5 +1,7 @@
 # 进度 · 2026-12-21
 
+**12 月 21 日 23:58 北京时间。** [索引证明修复](tasks/active/GS-010.md)已交独立复算。Science 正在实现[局部输出](docs/feedback/01-frame-area.md)，Lab 分开验证[单图试次](tasks/active/GS-012.md)：中途失焦后再答，应该留下两次尝试、一个有效回答。两项均待交付，不计为已接入。
+
 **12 月 21 日 23:24 北京时间。** Science 原作者将 GS-010 证明修复推送到 `1699c242e3352b6cfdbfc3a21ffe0d9c4e8771e9`；远端 `main` 与该 SHA 一致，push CI `50832993399` 成功。作者报告默认整数 frame 18 项、staircase 2 项和 machine frame 19 项非空目标全部通过，旧五项超时消失；双模型的两个越界破坏变体均非零退出并有 1×1 越界见证，四端边界测试各 3/3。辅助引理隔离验证和实包门禁通过。此处为作者报告和主线/CI核对，独立工程复核尚未完成；GS-010 原作者已串行接续局部帧实现，反馈仍为 0/3。
 
 **12 月 21 日 23:11 北京时间。** GS-010 作者在未推送的候选中报告默认模型 frame 18、staircase 2 项及机器整数 frame 19 项原生证明通过，原来五项超时已消失；两个破坏变体非零退出并有 1×1 越界见证。边界白盒四端各 3/3。作者仍在核对辅助引理、实包和交付门禁，当前不能视为主线修复或最终验收。
@@ -26,7 +28,7 @@
 
 | 仓库 | 已有结果 | 尚未交付 |
 |---|---|---|
-| Science | [1f2ce7c](https://github.com/pu-007/gaborsight-science/commit/1f2ce7cd6b9f7f9ec295acfd293d02e5fd321b7d) · [CI 通过](https://github.com/pu-007/gaborsight-science/actions/runs/50812886095)。间距、三下一上计数、四向 E 掩码、显示几何、局部采样、sRGB、Michelson 对比度、[Gabor 单帧图解](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/README.mbt.md)、8 位量化与 Bayer 抖动 | 完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
+| Science | [1699c24](https://github.com/pu-007/gaborsight-science/commit/1699c242e3352b6cfdbfc3a21ffe0d9c4e8771e9) · [CI 通过](https://github.com/pu-007/gaborsight-science/actions/runs/50832993399)。间距、三下一上计数、四向 E 掩码、显示几何、局部采样、sRGB、Michelson 对比度、[Gabor 单帧图解](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/README.mbt.md)、8 位量化与 Bayer 抖动 | 完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
 | Lab | [3a73545](https://github.com/pu-007/gaborsight-lab/commit/3a73545b50529c45b1e2c7ed6fe3a71bc11937a9) · [CI 通过](https://github.com/pu-007/gaborsight-lab/actions/runs/50812325173)。单目标与侧翼预览、[全屏校准图解](https://github.com/pu-007/gaborsight-lab/blob/deb7b03bc81006f3920addb507ea4fb6cd202e9f/docs/training.md#全屏校准图解) | 尚待真实刺激、计时、保存与跨会话五模式训练。[反馈 0/3](docs/feedback/README.md) |
 | Archive | [4f2a801](https://github.com/pu-007/gaborsight-archive/commit/4f2a8015618bddd58967801729bee731f097fd1a)。干净导出版本通过 149 项 Vitest 和生产构建。GitHub 已归档 | 旧代码保留历史行为，限制见归档 README。未改写历史 |
 | Workspace | 从 GitHub 干净克隆后，执行初始化脚本、四端测试、打包与浏览器检查均通过。已有分期目标、评审设计和申报讨论稿 | 真实接入与正式申报尚未完成 |
