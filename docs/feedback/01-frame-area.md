@@ -39,6 +39,18 @@
 
 复核发现原附件未包含 `render.mbt` 中共享几何与编码 helper 的抽离改动；候选代码直接应用到固定提交会缺少 `PreparedWindow` 等定义，不能编译。正式实现需同时提交 helper 重构和局部 API，避免维护两份坐标逻辑。复核报告还记录候选测试计数 83 与实测 82 的一项差异，作者应先核清口径。候选证明未完成端到端机器整数证明，五项既有 `pixel_in_buffer` 超时仍未证。
 
+## 用同一画布对照两个接口
+
+2026-12-22，[Science f400e49](https://github.com/pu-007/gaborsight-science/commit/f400e495eeb1ee9cb1ebe804f6d27242766b6b2f) 新增局部输出。沿用上面的校准和刺激参数，在 Science 根目录运行 `moon test frame --target all --deny-warn`。对照[四像素示例](https://github.com/pu-007/gaborsight-science/blob/f400e495eeb1ee9cb1ebe804f6d27242766b6b2f/frame/README.mbt.md)和[边界测试](https://github.com/pu-007/gaborsight-science/blob/f400e495eeb1ee9cb1ebe804f6d27242766b6b2f/frame/local_frame_test.mbt)：
+
+| 3840×2160 画布上的调用 | 检查的像素数 | 预期结果 |
+|---|---:|---|
+| `generate_stimulus`，2×2 窗口 | 8,294,400 | `PixelLimit`，旧接口仍按整帧计算 |
+| `generate_local_stimulus`，2×2 窗口 | 4 | 四个灰度码均为 218，局部索引为 0 至 3 |
+| `generate_local_stimulus`，2160×2160 窗口 | 4,665,600 | `LocalPixelLimit(4665600, 4194304)`，分别是请求面积和上限 |
+
+局部帧不包含周围的背景。调用方应从画布左上角数到第 1919 列、第 1079 行（零基），原样贴入 2×2 像素。这里用 `Nearest`，背景填 188；改用 Bayer 时要按画布坐标量化背景，不能把窗口左上角当作抖动原点。四个相同的数值不足以看出贴图错位，因此库端先列数值，应用端另用离轴图和错位对照验收。
+
 ## 改进与复测条件
 
-当前反馈仍为 0/3。实现后保留整帧接口与资源限制，并补整幅窗逐位等价和 Int64 最大面积边界测试。Lab 在固定 Science 提交的隔离副本中，用上述两档校准复测中心区域，并用偏离中心窗口、Bayer 全幅相位、同码背景和一像素错位反例验证输出。4K 的 2×2 成功与超限窗口提示须分开核对。只有 Science 改动、Lab 同条件复测和完整证据齐备后才计入反馈；发布包安装、实机尺寸、亮度和显示时序另验。
+当前反馈仍为 0/3。待 Lab 在 `3a73545` 的隔离副本中将 Science 从 `eb4e1d1` 换成 `f400e49`，用上述两档校准复测。核对居中和离轴窗口的实际缓冲、截图、Bayer 全幅相位、移走刺激后的背景恢复，并故意错移一像素。分别记录 4K 局部成功、面积超限和采样不足的提示。发布包安装、实机尺寸、亮度和显示时序另验。
