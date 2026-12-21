@@ -1,5 +1,9 @@
 # 进度 · 2026-12-21
 
+**12 月 21 日 21:51 北京时间。** Lab 在隔离副本里用 Science 生成了第一张校准后的灰度图。作者发现，4K 画布即使只画 2×2 像素的目标，仍会超过整帧上限。现有[居中小帧对照](docs/feedback/01-frame-area.md)只覆盖就近量化。独立复算和读图已安排，应用反馈仍为 0/3。Lab 主线尚未接入 Science。
+
+**12 月 21 日 21:44 北京时间。** [Science 英文首页和五张图版](tasks/active/GS-008.md)已推到主线（`1f2ce7c`），[Lab 预览脚本](tasks/active/GS-009.md)改用本机 HTTP（`3a73545`）。两仓主线 CI 已通过。[旧版对照](tasks/active/GS-011.md)在 Chromium 148 的静止页面上复现了字体诊断报错，无需按键。原记录缺少首帧和报错时间，无法据此判断首帧受影响。新提交的独立复核、Science 首帧接入和联合验证另记。
+
 **12 月 21 日 21:25 北京时间，核对中断前的工作。** 三仓主线仍为 Workspace `d56fd28`、Science `eb4e1d1`、Lab `deb7b03`。英文指南和图版脚本保留在 [Science 原工作树](tasks/active/GS-008.md)，尚未提交。已要求接续 [Lab 首帧预演](tasks/active/GS-009.md)和[索引证明诊断](tasks/active/GS-010.md)。[独立读图](tasks/active/GS-011.md)的续接请求因额度限制排队。上次联验只覆盖已有版本，新一轮验收以实际提交和复测为准。
 
 **12 月 20 日 18:16 北京时间，首帧联调启动。** 从 Workspace `7f68ee8` 和[已验证版本](repositories.tsv)出发，已分派 [Science 英文首页与首帧图版](tasks/active/GS-008.md)、[Lab 校准与首帧预演](tasks/active/GS-009.md)、[机器整数超时诊断](tasks/active/GS-010.md)和[控制台与画面独立对照](tasks/active/GS-011.md)。先核对 5×5 帧的中心灰度码 218，再检查同一张卡片在两种显示比例下分别占 428 和 856 个缓冲像素。新提交和接入结果待验。
@@ -12,8 +16,8 @@
 
 | 仓库 | 已有结果 | 尚未交付 |
 |---|---|---|
-| Science | [eb4e1d1](https://github.com/pu-007/gaborsight-science/commit/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5) · [CI 通过](https://github.com/pu-007/gaborsight-science/actions/runs/50518184534)。间距、三下一上计数、四向 E 掩码、显示几何、局部采样、sRGB、Michelson 对比度、[Gabor 单帧图解](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/README.mbt.md)、8 位量化与 Bayer 抖动 | 完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
-| Lab | [deb7b03](https://github.com/pu-007/gaborsight-lab/commit/deb7b03bc81006f3920addb507ea4fb6cd202e9f) · [CI 通过](https://github.com/pu-007/gaborsight-lab/actions/runs/50520620018)。单目标与侧翼预览、[全屏校准图解](https://github.com/pu-007/gaborsight-lab/blob/deb7b03bc81006f3920addb507ea4fb6cd202e9f/docs/training.md#全屏校准图解) | 尚待真实刺激、计时、保存与跨会话五模式训练。[反馈 0/3](docs/feedback/README.md) |
+| Science | [1f2ce7c](https://github.com/pu-007/gaborsight-science/commit/1f2ce7cd6b9f7f9ec295acfd293d02e5fd321b7d) · [CI 通过](https://github.com/pu-007/gaborsight-science/actions/runs/50812886095)。间距、三下一上计数、四向 E 掩码、显示几何、局部采样、sRGB、Michelson 对比度、[Gabor 单帧图解](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/README.mbt.md)、8 位量化与 Bayer 抖动 | 完整阶梯、观察者、试次引擎、导出及 Mooncakes 发布 |
+| Lab | [3a73545](https://github.com/pu-007/gaborsight-lab/commit/3a73545b50529c45b1e2c7ed6fe3a71bc11937a9) · [CI 通过](https://github.com/pu-007/gaborsight-lab/actions/runs/50812325173)。单目标与侧翼预览、[全屏校准图解](https://github.com/pu-007/gaborsight-lab/blob/deb7b03bc81006f3920addb507ea4fb6cd202e9f/docs/training.md#全屏校准图解) | 尚待真实刺激、计时、保存与跨会话五模式训练。[反馈 0/3](docs/feedback/README.md) |
 | Archive | [4f2a801](https://github.com/pu-007/gaborsight-archive/commit/4f2a8015618bddd58967801729bee731f097fd1a)。干净导出版本通过 149 项 Vitest 和生产构建。GitHub 已归档 | 旧代码保留历史行为，限制见归档 README。未改写历史 |
 | Workspace | 从 GitHub 干净克隆后，执行初始化脚本、四端测试、打包与浏览器检查均通过。已有分期目标、评审设计和申报讨论稿 | 真实接入与正式申报尚未完成 |
 
