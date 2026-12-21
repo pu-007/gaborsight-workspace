@@ -1,5 +1,7 @@
 # 进度 · 2026-12-21
 
+**12 月 21 日 22:32 北京时间。** 固定 Workspace `6c3f46b`、Science `1f2ce7c`、Lab `3a73545` 的独立联合验证运行一次 `bash scripts/verify.sh --browser`，退出码为 0。Science 四端各 78/78，数学整数证明 9 项通过；Lab 8 项测试、82 组校准和 2 组预览通过。该次固定 Workspace 提交不是当时的远端 `main`（起止分别为 `2e1ebab`、`ebffd15`），其 `repositories.tsv` 仍指向更早的 Science/Lab 提交；脚本也不校验清单或远端 SHA。因此这是固定提交组合的本地验证，不等同于验证当时主线清单一致。版本清单记录本次实际验证的 Science 与 Lab SHA。未覆盖发布包接入、Lab 调用 Science、Workspace 文档检查、实机或临床。详见 [GS-009 固定提交联验](tasks/active/GS-009.md#固定提交联合验证)。
+
 **12 月 21 日 22:22 北京时间。** [Science 英文指南和图版](tasks/active/GS-008.md)已通过源码、实包和 GitHub 双语读图复核。[Lab 文档采图修复](tasks/active/GS-009.md)已通过工程与视觉复核。隔离预演中，靠近采样界点的两帧几乎全灰；成功写入画布不足以说明条纹可辨。[局部输出候选](docs/feedback/01-frame-area.md)仍在临时副本中，[索引证明诊断](tasks/active/GS-010.md)已找到可验证的拆解方法。原生机器整数证明、主线联验和 Lab 接入分别跟踪。
 
 **12 月 21 日 21:51 北京时间。** Lab 在隔离副本里用 Science 生成了第一张校准后的灰度图。作者发现，4K 画布即使只画 2×2 像素的目标，仍会超过整帧上限。现有[居中小帧对照](docs/feedback/01-frame-area.md)只覆盖就近量化。独立复算和读图已安排，应用反馈仍为 0/3。Lab 主线尚未接入 Science。
