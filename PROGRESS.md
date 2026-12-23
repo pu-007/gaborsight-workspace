@@ -2,7 +2,9 @@
 
 [任务和待办](tasks/README.md) · [阶段验收](GOALS.md#当前阶段验收) · [申报清单](docs/competition/checklist.md)
 
-**12 月 23 日 15:46（北京时间），本阶段已结束。** 单图源码演示、三仓文档和 [Science 申报参考稿](docs/competition/proposal.md)已完成复核。没有提交报名表或发布软件包。其余四种模式和测量方法只列入[后续规划](GOALS.md#后续规划)，等负责人另行安排。
+**12 月 23 日，申报材料改为两项分别准备。** [Science](docs/competition/science-discussion-draft.md) 和 [Lab](docs/competition/lab-discussion-draft.md) 各有一份非提交草稿，附[填写格式与 Moon ELK 样本](docs/competition/proposal.md)。按 A4、11 磅正文、18 mm 页边距排版，各一页。正式稿须由参赛者本人独立撰写。未报名、未发布。
+
+15:46（北京时间）结束的复核覆盖单图源码演示、三仓文档和[原 Science 单项目稿](https://github.com/pu-007/gaborsight-workspace/blob/983b0d0c8a2325801c79fdc2202f1761c8f54a18/docs/competition/proposal.md)，不包括后续两份草稿。其余四种模式和测量方法只列入[后续规划](GOALS.md#后续规划)。
 
 ## 主线核对与联合验证
 
@@ -36,7 +38,7 @@
 独立读图在 WSL 无头 Chromium 159、1440×900、DPR 1 下离线完成。六条跨仓链接、Science 中英文往返、首图和参考稿入口均已核对。未验证 GitHub 在线渲染、重定向或其他外链可达性。
 
 1. 12 月 23 日 13:01（北京时间），已核 [Science 1c5ae77](https://github.com/pu-007/gaborsight-science/actions/runs/51251706664) 和 [Lab 3c6e4a7](https://github.com/pu-007/gaborsight-lab/actions/runs/51251711306) 的远端主线与同提交 CI。两次提交分别只改 10 份和 5 份 Markdown，未改演示所用代码。三份首页的六条跨仓链接均附简介，Science 保留英文和中文入口。
-2. [申报参考稿](docs/competition/proposal.md)按[原作与重写的差别](docs/competition/brief.md)说明已有结果和预期场景。稿中引用的 Science `a7e2eb6` 是测试基线，`1c5ae77` 是后续文档版。只申报 Science，正式稿由参赛者本人撰写并提交。
+2. [技术素材](docs/competition/brief.md)说明原作与重写的差别。Science `a7e2eb6` 是测试基线，`1c5ae77` 是后续文档版。Lab 的源码演示同样按固定版本核对，不代表已接入正式包。
 3. [发布](docs/engineering/release.md)需另行确认。未核实 Mooncakes 正式安装及 Lab 下游接入。[联合验证基线](repositories.tsv)不随单仓更新自动前移。
 
 [历次任务与复验](tasks/README.md) · [回归与反例](docs/verification/incidents.md) · [整理前的时间线](https://github.com/pu-007/gaborsight-workspace/blob/aa43814a7e17f9080a6ea681609addff5fdbef8f/PROGRESS.md)

@@ -4,11 +4,11 @@
 
 ## 当前阶段验收
 
-**2026-12-23 · 单图演示与申报材料已完成复核。** 本阶段结束，不按[原排期](https://github.com/pu-007/gaborsight-workspace/blob/b24bb88eeff9a2957300604ec50e99264b031fab/GOALS.md)自动启动后续工作。实测版本、结果与例外见[进度](PROGRESS.md)。
+**2026-12-23 · 单图演示与原 Science 参考稿已完成复核。** 本阶段结束，不按[原排期](https://github.com/pu-007/gaborsight-workspace/blob/b24bb88eeff9a2957300604ec50e99264b031fab/GOALS.md)自动启动后续工作。实测版本、结果与例外见[进度](PROGRESS.md)。
 
 - **单图能复算。** 在[固定源码组合](tasks/active/GS-012.md#从练习到分频结果)里，练习不影响正式作答。双会话切换、刷新、实际重启和保存失败重试不串记录、不重复计分。独立核对下载文件，区分用尽计划和没有有效作答。两种情况下都不把末次对比度当阈值。
 - **文档能带读者上手。** 三仓首页各介绍并链接另外两仓。Science 从英文首页切到中文、从源码生成第一张图；Lab 分开说明默认预览、隔离演示与尚未接入的正式包。检查链接、配图、复跑命令及对应提交的 CI。
-- **只准备 Science 申报。** [一页参考稿](docs/competition/proposal.md)说明 TypeScript + Vue 原作、重写原因、许可和三个预期场景。正式稿由参赛者本人撰写，按[当月清单](docs/competition/checklist.md)另行决定报名和提交。完成本轮不代表通过比赛验收。
+- **分别准备 Science 和 Lab。** [两份讨论草稿](docs/competition/README.md)由同一参赛者分别取材：Science 讲可复用的实验方法，Lab 讲从校准到恢复和导出的使用流程。按[当月清单](docs/competition/checklist.md)核实各自承诺，正式稿由本人独立撰写。未报名、未发布。
 
 ## 后续规划
 

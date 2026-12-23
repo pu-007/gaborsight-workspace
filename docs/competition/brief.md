@@ -1,8 +1,8 @@
-# 从一次视觉实验说明 Science 的价值
+# 同一次视觉实验，库和应用各解决什么问题
 
-[阶段验收](../../GOALS.md#当前阶段验收) · [申报清单](checklist.md) · [讨论稿](proposal.md) · [实验场景](../architecture.md)
+[阶段验收](../../GOALS.md#当前阶段验收) · [申报清单](checklist.md) · [两份讨论稿](README.md) · [实验场景](../architecture.md)
 
-本文是技术素材和交稿安排。唯一参赛仓为 [GaborSight Science](https://github.com/pu-007/gaborsight-science)。Lab 展示库怎样被使用，Workspace 保留开发与复核记录，Archive 说明原作来源。
+[Science](https://github.com/pu-007/gaborsight-science) 要回答“给定条件和作答，科学计算应该输出什么”。[Lab](https://github.com/pu-007/gaborsight-lab) 要回答“使用者真的完成了哪些操作，中断后记录还对不对”。两项分别准备，Workspace 和 Archive 不参赛。
 
 ## 为什么从 TypeScript + Vue 中抽出实验方法
 
@@ -33,9 +33,9 @@
 
 ## 交给 Writer 的草稿任务
 
-12 月 23 日，四份文稿均已交回。三仓首页已分别整合，另有[一页参考稿](proposal.md)。以下是交稿范围，后续校正事实复用现稿，不重复派稿。
+12 月 23 日，在[前一轮 Science 单项目稿](https://github.com/pu-007/gaborsight-workspace/blob/983b0d0c8a2325801c79fdc2202f1761c8f54a18/docs/competition/proposal.md)基础上，按[表单和 Moon ELK 样本](proposal.md)分别准备两项。
 
-1. `gs-lead` 对照[阶段验收](../../GOALS.md#当前阶段验收)和固定版本确认已做、在验和计划。先查已有文稿，本轮直接准备材料，不等待五种模式全部完成。
-2. 通过 Orca 向已有的 `bot:Writer` 集中交付四份材料：一页 Markdown 申报讨论稿，以及 Science、Lab、Workspace 各自的根 README。各首页直接链接并简述另两仓。提供本页、当月清单、脱敏后的旧稿要点、已核实的提交与图表、可运行入口、未完成项。未经本人许可不转交个人经历、私聊或本地日志。
-3. 要求 Writer 显式调用 `$osc2026-guide`，按十二月新生态项目及最新表单核对，简体中文用 `qu-ai-wei`。写清一个具体痛点、通用性、已有基础、本期新增、核心功能、测试与文档、原作链接和许可。三个场景各有使用者、输入、操作和输出：对比敏感度测量、侧向掩蔽比较、模拟观察者检验估计偏差。工程方法用一个例子交代，不列工具清单。
-4. Writer 只回稿。`gs-lead` 逐项核事实、示例、范围与来源，标出尚未验证的承诺，保留讨论稿标记。参赛者按[当月要求](checklist.md)本人撰写并提交正式版本。正式发布与报名均不由交稿触发。
+- [Science 草稿](science-discussion-draft.md)：对比敏感度、侧向掩蔽、模拟观察者。把已有的单步规则和计划与尚缺的估计、布局、模拟分开。
+- [Lab 草稿](lab-discussion-draft.md)：校准与练习、中断恢复、两会话下载。以[实际下载和独立复算](../../tasks/active/GS-012.md#下载复算与校准字段)解释两种无阈值结果。仓内工具未逐项核对校准字段，不能宣称任意篡改都能检出。
+- `gs-lead` 集中交 Writer 整理这两份讨论稿，使用 `$osc2026-guide` 核十二月规则，简体中文用 `qu-ai-wei`。只提供脱敏技术素材，保留原作许可和验证边界，不转交个人经历。
+- Writer 只交稿。协调者核对事实和篇幅。正式申报书须由参赛者本人独立撰写并提交，申报与发布分别决定。

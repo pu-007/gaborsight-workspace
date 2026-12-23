@@ -4,7 +4,7 @@
 
 GaborSight 把视觉实验里的三个问题放到一起检验：屏幕上的图案有多大？条纹的亮度怎样变化？答对一次后，下一次该有多难？本仓记录架构、验证方法、问题簿与跨仓决策，这里有两个可以动手试的项目：
 
-- [gaborsight-science](https://github.com/pu-007/gaborsight-science)：用 MoonBit 生成视觉刺激，编排两时段试次，按作答调整难度。它是本次唯一参赛项目。
+- [gaborsight-science](https://github.com/pu-007/gaborsight-science)：用 MoonBit 生成视觉刺激，编排两时段试次，按作答调整难度。
 - [gaborsight-lab](https://github.com/pu-007/gaborsight-lab)：基于 MoonBit 和 Rabbita 的实验性弱视训练 Web 应用，用来检验校准、中断、恢复和导出等环节。
 
 ![相同载频的三组 Gabor 样本，左为竖纹，中为横纹，右为斜纹。下方曲线沿各自中心行读取线性光。](docs/images/gabor.webp)
@@ -87,6 +87,6 @@ python3 -m http.server 4178 --bind 127.0.0.1 --directory gaborsight-lab
 - [当前进度](PROGRESS.md) · [阶段目标](GOALS.md) · [任务与待办](tasks/README.md)
 - [产品需求和设计边界](docs/architecture.md) · [科学模型](https://github.com/pu-007/gaborsight-science/blob/main/docs/methods.md) · [迁移决策](docs/decisions/0001-scope.md)
 - [Agent 入口](AGENTS.md) · [MoonBit 开发方法](docs/moonbit.md) · [Orca 与评审](docs/collaboration.md) · [三轮反馈](docs/feedback/README.md)
-- [12 月申报与验收](docs/competition/checklist.md) · [一页申报参考稿](docs/competition/proposal.md)
+- [12 月申报与验收](docs/competition/checklist.md) · [填写格式与样本](docs/competition/proposal.md) · 非提交草稿：[Science](docs/competition/science-discussion-draft.md) / [Lab](docs/competition/lab-discussion-draft.md)
 
 [MIT](LICENSE)。项目供视觉研究、教学和训练辅助，不能替代专业诊疗，未经临床有效性验证。实验记录与测试只用合成算例。

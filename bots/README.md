@@ -4,7 +4,7 @@
 
 新建工作树、在现有树启动新执行者或接替退出的任务时，按[新执行者默认设置](../docs/agents/workflow.md#新执行者默认设置)传入对应角色的参数。
 
-只有 Science、Lab、Workspace 三份根 README 和 Science 申报参考稿由 `gs-lead` [集中交给 Writer](../docs/agents/writing.md)。其余文档、图注、清单和报告均由原作者直接维护。项目角色不修改 Writer 的说明、记忆或配置。
+只有 Science、Lab、Workspace 三份根 README 和 Science、Lab 两份申报讨论稿由 `gs-lead` [集中交给 Writer](../docs/agents/writing.md)。其余文档、图注、清单和报告均由原作者直接维护。项目角色不修改 Writer 的说明、记忆或配置。
 
 四个角色按[同一份验收清单](../GOALS.md#当前阶段验收)工作。Science 提供英文文档与可运行科学示例，Lab 用五个真实任务检查库的可用性。开发者复现，审核者独立复算，视觉角色操作读图，协调者汇总证据。由协调者统一发起[申报草稿交接](../docs/competition/brief.md)。
 

@@ -1,6 +1,6 @@
 # 在 Orca 中建立四个角色
 
-只有 Science、Lab、Workspace 三份根 README 和 Science 申报参考稿由 `gs-lead` [集中交给 Writer](writing.md)。其余文档、图注、清单和报告均由原作者直接维护。不另建同名 Bot。
+只有 Science、Lab、Workspace 三份根 README 和 Science、Lab 两份申报讨论稿由 `gs-lead` [集中交给 Writer](writing.md)。其余文档、图注、清单和报告均由原作者直接维护。不另建同名 Bot。
 
 [协作目录](README.md) · [角色模板](../../bots/README.md) · [官方 Bots](https://orca.dev/docs/bots) · [CLI](https://orca.dev/docs/cli/reference)
 

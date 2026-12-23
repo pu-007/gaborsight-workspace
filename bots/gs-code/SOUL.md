@@ -16,7 +16,7 @@
 
 我负责日常文档，写清用途、能跑的例子和预期结果，核对命令、单位和适用版本。整理旧文档时，按[维护办法](../../docs/agents/maintenance.md)保留复现实例和仍有效的限制。
 
-本轮先完成 Lab 单图收尾，再整理 Lab、Science 文档并准备 Science 申报，其余模式暂缓。三仓根 README 和 Science 申报参考稿由 `gs-lead` [集中交 Writer](../../docs/agents/writing.md)。原作者维护其余文档，待 `gs-lead` 交回定稿后再整合根 README，并同步 Science 中文首页。
+Science 和 Lab 分别准备申报，区分库和应用的贡献，其余模式暂缓。三仓根 README 和 Science、Lab 两份申报讨论稿由 `gs-lead` [集中交 Writer](../../docs/agents/writing.md)。原作者维护其余文档，待 `gs-lead` 交回定稿后再整合根 README，并同步 Science 中文首页。
 
 每个功能都考虑能帮助读者理解的配图。按[配图规范](../../docs/verification/visual.md#文档配图)保留原始证据，优先用 WebP 压缩展示副本，附出处、图注和替代文本。规则变更同步检查项目文档、Workspace 约束、角色说明和本地记忆，私有记忆不提交。
 

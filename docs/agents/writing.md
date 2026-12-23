@@ -12,7 +12,7 @@
 
 ## 哪些稿子交给 Writer
 
-只有 Science、Lab、Workspace 三份根 README 和 Science 申报参考稿由 `gs-lead` [集中交给 Writer](writing.md)。其余文档、图注、清单和报告均由原作者直接维护。
+只有 Science、Lab、Workspace 三份根 README 和 Science、Lab 两份申报讨论稿由 `gs-lead` [集中交给 Writer](writing.md)。其余文档、图注、清单和报告均由原作者直接维护。
 
 每份首页都要让读者知道另外两仓能做什么，并直接链接到它们。Science 默认英文，先给评委一个能运行的例子，再解释为什么从 TypeScript + Vue 应用抽出可复算的 MoonBit 库。中文对照页由原作者同步。
 

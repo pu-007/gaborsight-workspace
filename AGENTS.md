@@ -33,14 +33,14 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 
 按[新执行者默认设置](docs/agents/workflow.md#新执行者默认设置)启动各角色的工作树任务。核对启动回执中的工具、模型和推理强度。 额度耗尽导致暂停时，[请负责人手动恢复](docs/agents/workflow.md#额度暂停)，不自行重启。
 
-只有 Science、Lab、Workspace 三份根 README 和 Science 申报参考稿由 `gs-lead` [集中交给 Writer](docs/agents/writing.md)。其余文档、图注、清单和报告均由原作者直接维护。三篇首页分别简述并直链另两仓。
+只有 Science、Lab、Workspace 三份根 README 和 Science、Lab 两份申报讨论稿由 `gs-lead` [集中交给 Writer](docs/agents/writing.md)。其余文档、图注、清单和报告均由原作者直接维护。三篇首页分别简述并直链另两仓。
 
 此仓公开。所有记录面向未来的维护者。进入任务先读 [README](README.md)、[进度](PROGRESS.md)、[阶段目标](GOALS.md)、[任务目录](tasks/) 和 [架构](docs/architecture.md)。运行 `scripts/status.sh` 查看子仓分支与本地改动。进入目标仓后重新阅读它自己的 `AGENTS.md`。工具不一定跨 Git 根加载规则，独立 worktree 的任务说明应附上影响该任务的契约和链接。
 
 ## 边界
 
 - Workspace 只管理跨仓决策、研究索引、公开协作方式、阶段目标和验收证据。没有 `moon.mod`。不得将子仓内容或 gitlink 提交到父仓。`repositories.tsv` 记录最近一次联合验证的提交，不追踪每次中间开发。
-- `gaborsight-science` 是唯一申报主体。科学文档、参考公式、测试、示例、CI 和许可要能独立使用。按文献、解析算例与独立复核修正旧行为，严禁把历史输出当作唯一基准。通用库不依赖前端、系统时钟、GUI、数据库或游戏化策略。
+- `gaborsight-science` 与 `gaborsight-lab` [分别准备申报](docs/competition/README.md)，区分通用算法和应用流程。科学文档、参考公式、测试、示例、CI 和许可要能独立使用。按文献、解析算例与独立复核修正旧行为，严禁把历史输出当作唯一基准。通用库不依赖前端、系统时钟、GUI、数据库或游戏化策略。
 - `gaborsight-lab` 是 MoonBit + Rabbita 浏览器应用。开发预演仅在独立副本锁定 Science 提交，不提交本地路径；正式依赖只用已发布包。平台 FFI 需说明边界。[应用反馈](docs/feedback/README.md)追踪 Lab 实际使用中的库问题、Science 改动和 Lab 复测。预演、发布包接入与物理测量分列。
 - `gaborsight-archive` 已归档，仅查历史。禁止修改、重新发布、恢复第三方教程或复制旧代码树。未确认素材不能进任何新仓。
 - 核心科学结论不交给单个 Agent 自证。测试全用合成数据。除本人明确授权的 Workspace README 和申报讨论稿叙述外，公开文档和 CI 不得包含患者隐私、个人病史、私聊、凭据或未授权材料。禁止向模型传递密钥。登录、发布、申报与远端治理按用户授权分开处理。

@@ -42,7 +42,7 @@ Science 发布前可在隔离副本固定两仓提交，预演公开接口。只
 
 ## 规则变更与功能交接
 
-只有 Science、Lab、Workspace 三份根 README 和 Science 申报参考稿由 `gs-lead` [集中交给 Writer](writing.md)。其余文档、图注、清单和报告均由原作者直接维护。复核者检查改稿有没有改变原意。
+只有 Science、Lab、Workspace 三份根 README 和 Science、Lab 两份申报讨论稿由 `gs-lead` [集中交给 Writer](writing.md)。其余文档、图注、清单和报告均由原作者直接维护。复核者检查改稿有没有改变原意。
 
 复杂代码交接时附 [MoonBit 验证记录](../moonbit/proof.md)：说明实际函数、运行时检查、可执行规格、证明目标及反例。证明受限时保留最小诊断和确定性复测命令。复核者检查前提是否成立，图像与浮点另列证据。
 

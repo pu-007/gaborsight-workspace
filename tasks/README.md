@@ -5,7 +5,7 @@
 ## 12 月 23 日收尾和待办
 
 - **单图验证。** 按[练习到分频结果](active/GS-012.md#从练习到分频结果)重建源码演示。[会话切换与重启](active/GS-012.md#双会话与浏览器重启)、[历史导出](active/GS-012.md#历史与导出复算)和[保存重试](active/GS-012.md#保存提示与键盘重试)使用各自的固定版本，不混用测试计数。
-- **文档和申报。** [Science 英文首页](https://github.com/pu-007/gaborsight-science)从首帧上手，[Lab 首页](https://github.com/pu-007/gaborsight-lab)分开介绍默认预览和源码演示，[Workspace 首页](../README.md)说明原作与重写的取舍。只准备 [Science 申报参考稿](../docs/competition/proposal.md)，正式稿由参赛者本人撰写。
+- **文档和申报。** [Science 英文首页](https://github.com/pu-007/gaborsight-science)从首帧上手，[Lab 首页](https://github.com/pu-007/gaborsight-lab)分开介绍默认预览和源码演示，[Workspace 首页](../README.md)说明原作与重写的取舍。已按[样本格式](../docs/competition/proposal.md)整理 [Science 与 Lab 两份讨论草稿](../docs/competition/README.md)，正式稿由参赛者本人独立撰写。
 - **本轮到此为止。** [后续规划](../GOALS.md#后续规划)记录快速调宽后确认不稳定、停止与估计、模拟观察者、多刺激实验、其余四模式、[应用反馈](../docs/feedback/README.md)和正式包接入。未重新安排前不启动。
 
 ## 实现与复验记录
