@@ -33,7 +33,7 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 
 按[新执行者默认设置](docs/agents/workflow.md#新执行者默认设置)启动各角色的工作树任务。核对启动回执中的工具、模型和推理强度。
 
-三仓文档默认由原作者写和改。只有关键的读者稿确实需要润色时，才由 `gs-lead` [合并必要段落交给 Writer](docs/agents/writing.md)。常规改动不送稿，也不等待编辑确认。
+只有 Science、Lab、Workspace 三份根 README 和 Science 申报参考稿由 `gs-lead` [集中交给 Writer](docs/agents/writing.md)。其余文档、图注、清单和报告均由原作者直接维护。三篇首页分别简述并直链另两仓。
 
 此仓公开。所有记录面向未来的维护者。进入任务先读 [README](README.md)、[进度](PROGRESS.md)、[阶段目标](GOALS.md)、[任务目录](tasks/) 和 [架构](docs/architecture.md)。运行 `scripts/status.sh` 查看子仓分支与本地改动。进入目标仓后重新阅读它自己的 `AGENTS.md`。工具不一定跨 Git 根加载规则，独立 worktree 的任务说明应附上影响该任务的契约和链接。
 
@@ -47,7 +47,7 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 
 ## 规则与配图同步
 
-变更协作规则时，同步检查本文件、受影响仓库的约束与功能文档、[工作流](docs/agents/workflow.md)、[角色说明](bots/README.md)和相关 Bot 的本地记忆。把公开规则写进版本库，私有记忆只留在本机。每个功能交付都评估是否有图能解释行为或差异，按[文档配图规范](docs/verification/visual.md#文档配图)选图、压缩和检查，报告采用或略过的原因。
+按[每周维护办法](docs/agents/maintenance.md#每周整理-markdown)清理过期的 Markdown 表述，保留复现证据和未决项。变更协作规则时，同步检查本文件、受影响仓库的约束与功能文档、[工作流](docs/agents/workflow.md)、[角色说明](bots/README.md)和相关 Bot 的本地记忆。把公开规则写进版本库，私有记忆只留在本机。每个功能交付都评估是否有图能解释行为或差异，按[文档配图规范](docs/verification/visual.md#文档配图)选图、压缩和检查，报告采用或略过的原因。
 
 ## MoonBit 1.0 RC2 原生工作方式
 

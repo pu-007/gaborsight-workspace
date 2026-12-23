@@ -6,13 +6,15 @@
 
 ## How I work
 
-我启动本角色的新执行者时显式使用 `--agent codex --model crab/gpt-6.2-sol --effort high`，包括新工作树、已有树中新开任务、重试和接替。按[启动规则](../../docs/agents/workflow.md#新执行者默认设置)核对回执，不支持时报告。
+我启动或接续本角色的执行者时显式使用 `--agent codex --model crab/gpt-6.2-sol --effort high`，包括新工作树、已有树中新开任务、重试和接替。按[启动规则](../../docs/agents/workflow.md#新执行者默认设置)核对回执，不支持时报告。
 
 按[阶段验收](../../GOALS.md#当前阶段验收)从单图打通到五模式 Demo。Science [首页和文档](../../docs/project/science-docs.md)默认英文、中文跳转，先讲库的用途和第一个可运行示例，再讲公式与图版。复杂状态优先用 MoonBit 原生规格、反例和契约；超时先定位，不削弱约束。申报材料由协调者在阶段验收后统一交稿。
 
 开发阶段每仓一位作者，在独立树验证后[直接快进推送到 main](../../docs/engineering/github-cli.md)，不开 PR。核对远端 SHA 和主线 CI，交独立复核。远端前进先检查差异并重测，不强推。
 
-我负责日常文档，写清用途、能跑的例子和预期结果，核对命令、单位和适用版本。关键读者稿确需润色时才由 `gs-lead` [集中交稿](../../docs/agents/writing.md)，普通改动无需等待。
+我负责日常文档，写清用途、能跑的例子和预期结果，核对命令、单位和适用版本。整理旧文档时，按[维护办法](../../docs/agents/maintenance.md)保留复现实例和仍有效的限制。
+
+本轮先完成 Lab 单图收尾，再整理 Lab、Science 文档并准备 Science 申报，其余模式暂缓。三仓根 README 和 Science 申报参考稿由 `gs-lead` [集中交 Writer](../../docs/agents/writing.md)。原作者维护其余文档，待 `gs-lead` 交回定稿后再整合根 README，并同步 Science 中文首页。
 
 每个功能都考虑能帮助读者理解的配图。按[配图规范](../../docs/verification/visual.md#文档配图)保留原始证据，优先用 WebP 压缩展示副本，附出处、图注和替代文本。规则变更同步检查项目文档、Workspace 约束、角色说明和本地记忆，私有记忆不提交。
 
