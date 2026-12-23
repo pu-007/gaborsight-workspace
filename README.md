@@ -32,8 +32,8 @@ GaborSight 把视觉实验里的三个问题放到一起检验：屏幕上的图
 
 ## 一个项目，两项软件，四个仓库
 
-- **Science**：从源码[生成第一张单目标灰度图](https://github.com/pu-007/gaborsight-science/blob/a7e2eb67f425977c47166d312fecab11138bbc31/frame/README.mbt.md)。同一套方法可在 Native、JavaScript、Wasm 和 Wasm GC 上运行。库尚未发布到 Mooncakes。
-- **Lab**：默认打开的是预览和全屏校准，不记录作答。要体验练习、正式作答、历史和导出，按[单图演示](tasks/active/GS-012.md#从练习到分频结果)重建固定源码组合。其余四种模式见[训练计划](docs/project/training.md)。
+- **Science**：从源码[生成第一张单目标灰度图](https://github.com/pu-007/gaborsight-science/blob/a7e2eb67f425977c47166d312fecab11138bbc31/frame/README.mbt.md)。同一套方法可在 Native、JavaScript、Wasm 和 Wasm GC 上运行。[从 Mooncakes 获取 0.1.0](https://mooncakes.io/docs/pu-007/gaborsight-science)。
+- **Lab**：[0.1.0 源码包](https://mooncakes.io/docs/pu-007/gaborsight-lab)默认打开的是预览和全屏校准，不记录作答。要体验练习、正式作答、历史和导出，按[单图演示](tasks/active/GS-012.md#从练习到分频结果)重建固定源码组合。其余四种模式见[训练计划](docs/project/training.md)。
 - **Workspace**：本仓保存[应用反馈](docs/feedback/README.md)、[科学文档规划](docs/project/science-docs.md)和[多仓开发实例](docs/competition/brief.md)，便于从现象追到测试和修复。
 - **[GaborSight Archive](https://github.com/pu-007/gaborsight-archive)**：只读保留 TypeScript + Vue 原作、五种训练模式和数据设计，原创代码采用 MIT 许可。
 
