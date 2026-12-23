@@ -2,7 +2,7 @@
 
 [应用反馈](README.md) · [Lab 首帧任务](../../tasks/active/GS-009.md)
 
-2026-12-21，作者在 [Lab 3a73545](https://github.com/pu-007/gaborsight-lab/tree/3a73545b50529c45b1e2c7ed6fe3a71bc11937a9) 的隔离副本调用 [Science eb4e1d1](https://github.com/pu-007/gaborsight-science/tree/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5)。目标只占屏幕中央的一小块，但 [generate_stimulus](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/render.mbt) 按整帧面积检查上限。调用方目前要自己拼接小帧和背景。这次源码预演已通过独立复算和读图。新接口的应用复测见下文。
+2026-12-21，作者在 [Lab 3a73545](https://github.com/pu-007/gaborsight-lab/tree/3a73545b50529c45b1e2c7ed6fe3a71bc11937a9) 的隔离副本调用 [Science eb4e1d1](https://github.com/pu-007/gaborsight-science/tree/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5)。目标只占屏幕中央的一小块，但 [generate_stimulus](https://github.com/pu-007/gaborsight-science/blob/eb4e1d139105bd9a44e5cb1c2fec2a01187f93f5/frame/render.mbt) 按整帧面积检查上限。在该版本中，调用方要自己拼接小帧和背景。这次源码预演已通过独立复算和读图。新接口的应用复测见下文。
 
 ## 复现面积超限
 
@@ -27,7 +27,7 @@
 
 正常组在两档密度下的中心码均为 218。将贴图平移一个缓冲像素，5 px/mm 和 10 px/mm 下分别有 4,340 和 12,896 个码值不同。1440×900 正常组中，Chromium 148 返回对称双峰，160 返回一个峰，线性样本的峰距均为 23 格，灰度码的峰距均为 24 格。比较时应注明输入数据和峰距，不能仅按返回的峰数判定图像有差异。
 
-这次复算只覆盖居中、就近量化的小帧拼接。尚未用后面的局部输出候选复测 Lab。
+早期复算只覆盖居中、就近量化的小帧拼接。后来用局部输出接口重跑的结果见[应用侧复测](#应用侧复测)。
 
 ## 局部输出候选
 
@@ -37,7 +37,7 @@
 
 同日独立工程复核在私有副本中重建候选并通过四端测试。独立反算确认合法整幅裁切逐位一致、离轴 Bayer 与全幅相位一致，错移原点可检出；Int64 面积和错误边界也符合设计。结论为可实施，无阻断项。
 
-复核发现原附件未包含 `render.mbt` 中共享几何与编码 helper 的抽离改动；候选代码直接应用到固定提交会缺少 `PreparedWindow` 等定义，不能编译。正式实现需同时提交 helper 重构和局部 API，避免维护两份坐标逻辑。复核报告还记录候选测试计数 83 与实测 82 的一项差异，作者应先核清口径。候选证明未完成端到端机器整数证明，五项既有 `pixel_in_buffer` 超时仍未证。
+候选附件漏了 `PreparedWindow` 等共享定义，单独应用不能编译；报告称 83 项测试，复核实测 82 项。复现请用下文的完整提交，不沿用候选计数。旧版 `pixel_in_buffer` 的五项超时已在 [GS-010](../../tasks/active/GS-010.md#独立复审结果) 单独解决，证明范围不包括端到端渲染。
 
 ## 用同一画布对照两个接口
 
