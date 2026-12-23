@@ -31,7 +31,7 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 
 项目内设四个技术角色。`gs-lead` 持有父仓进度，`gs-code` 只写一个分支，`gs-review` 独立验证，`gs-visual` 实际操作和看图。角色介绍见 [bots](bots/README.md)。Orca 角色创建、Agent 自己的审查结论、CI 和 GitHub 的批准是不同状态，不可互相代签。
 
-按[新执行者默认设置](docs/agents/workflow.md#新执行者默认设置)启动各角色的工作树任务。核对启动回执中的工具、模型和推理强度。
+按[新执行者默认设置](docs/agents/workflow.md#新执行者默认设置)启动各角色的工作树任务。核对启动回执中的工具、模型和推理强度。 额度耗尽导致暂停时，[请负责人手动恢复](docs/agents/workflow.md#额度暂停)，不自行重启。
 
 只有 Science、Lab、Workspace 三份根 README 和 Science 申报参考稿由 `gs-lead` [集中交给 Writer](docs/agents/writing.md)。其余文档、图注、清单和报告均由原作者直接维护。三篇首页分别简述并直链另两仓。
 
