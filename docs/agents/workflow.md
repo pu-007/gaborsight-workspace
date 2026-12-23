@@ -40,6 +40,10 @@ Science 发布前可在隔离副本固定两仓提交，预演公开接口。只
 
 下一轮首次交接时，Science 作者先同步子仓 `AGENTS.md` 的英文默认、中文跳转和关键稿按需送审规则；Lab 作者核对五模式范围与发布依赖，隔离预演不改变主线依赖。子仓规则更新随对应任务按提交复核。
 
+## 发布交接
+
+主线推送、Mooncakes 发布、应用接入分别验收。项目作者维护各仓 `scripts/release.mbtx` 和 `AGENTS.md`；交回模块名、版本、完整 SHA、CI、实包清单及离线反例。审核者不触发上传。协调者按[固定脚本](../engineering/release.md#固定脚本)逐仓记录授权范围和结果。
+
 ## 规则变更与功能交接
 
 只有 Science、Lab、Workspace 三份根 README 和 Science、Lab 两份申报讨论稿由 `gs-lead` [集中交给 Writer](writing.md)。其余文档、图注、清单和报告均由原作者直接维护。复核者检查改稿有没有改变原意。

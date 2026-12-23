@@ -45,6 +45,12 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 - `gaborsight-archive` 已归档，仅查历史。禁止修改、重新发布、恢复第三方教程或复制旧代码树。未确认素材不能进任何新仓。
 - 核心科学结论不交给单个 Agent 自证。测试全用合成数据。除本人明确授权的 Workspace README 和申报讨论稿叙述外，公开文档和 CI 不得包含患者隐私、个人病史、私聊、凭据或未授权材料。禁止向模型传递密钥。登录、发布、申报与远端治理按用户授权分开处理。
 
+## Mooncakes 发布
+
+进入要发布的独立仓库根目录，按该仓 `AGENT.md`（指向 `AGENTS.md`）和[发布手册](docs/engineering/release.md#固定脚本)执行 `moonx scripts/release.mbtx check`。Workspace 没有可发布模块，不从父仓批量上传。只核对已发版本用 `moonx scripts/release.mbtx verify 0.1.0`。
+
+`dry-run` 会把候选包送到服务端。正式发布需要本人对该仓、版本和提交的明确授权；先核对包内容、完整 SHA、远端 main、同提交 CI 与登录身份。超时或结果不明时只查版本和下载内容，不自动重发。两个包独立记录，Lab 接入 Science、部署站点和赛事报名都需另行安排。
+
 ## 规则与配图同步
 
 按[每周维护办法](docs/agents/maintenance.md#每周整理-markdown)清理过期的 Markdown 表述，保留复现证据和未决项。变更协作规则时，同步检查本文件、受影响仓库的约束与功能文档、[工作流](docs/agents/workflow.md)、[角色说明](bots/README.md)和相关 Bot 的本地记忆。把公开规则写进版本库，私有记忆只留在本机。每个功能交付都评估是否有图能解释行为或差异，按[文档配图规范](docs/verification/visual.md#文档配图)选图、压缩和检查，报告采用或略过的原因。

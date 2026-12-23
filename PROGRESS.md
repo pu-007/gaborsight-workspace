@@ -10,6 +10,8 @@
 
 12 月 23 日 16:28（北京时间），[Science](https://mooncakes.io/docs/pu-007/gaborsight-science) 与 [Lab](https://mooncakes.io/docs/pu-007/gaborsight-lab) 的 `0.1.0` 均已发布到 Mooncakes。新模块分别下载，144 和 54 个文件与首发源码逐一相符。Science 导入后可运行间距示例；Lab 下载后独立构建预览，不等于已经接入 Science 发布包。[首发证据](docs/engineering/release.md#首次发布) · [章程自查](docs/competition/checklist.md#12-月-23-日自查) · [待办](GOALS.md#后续规划)。
 
+17:10（北京时间）核对两仓[固定发布脚本与主线 CI](docs/engineering/release.md#固定脚本)：Science `cc72a08`、Lab `096a769` 通过。发布脚本独立离线核对无阻断；两仓分别用脚本回查了已发版本，没有重新上传。Science 同步处理了 [RC3 严格检查告警](docs/engineering/ci.md)。此次分仓验证，保留下方首发联验基线。
+
 ## 主线核对与联合验证
 
 12 月 23 日 15:57（北京时间），三个开发仓的 7 个 Git 工作树均无各自远端 `main` 之外的提交。Science 和 Lab 的本地主目录分别快进 22 和 29 个提交。两棵复核树保留原版本，Archive 只读。

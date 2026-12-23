@@ -2,7 +2,7 @@
 
 [工程目录](README.md) · [环境与依赖](../moonbit.md) · [故障处理](troubleshooting.md)
 
-以 Linux / WSL 为基线。需要 Git、Bash、MoonBit RC2、C 编译器、Node.js、Python 3.10+ 和 Z3。仅使用库可直接运行 [Science 快速开始](https://github.com/pu-007/gaborsight-science#readme)。新开发环境在 Workspace 根执行以下步骤。
+以 Linux / WSL 为基线。需要 Git、Bash、MoonBit、C 编译器、Node.js、Python 3.10+ 和 Z3。当前两仓[主线 CI](release.md#固定脚本)使用 `moon 0.1.20261218`、`moonc v1.0.0-rc3`。重建[首发联验基线](../../repositories.tsv)用 RC2；两版生成的 `.mbti` 文件头有差异。仅使用库可直接运行 [Science 快速开始](https://github.com/pu-007/gaborsight-science#readme)。新开发环境在 Workspace 根执行以下步骤。
 
 ```sh
 moon version --all

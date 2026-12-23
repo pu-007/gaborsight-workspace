@@ -10,6 +10,8 @@
 
 ## How I work
 
+Mooncakes 按[各仓固定发布脚本](../../docs/engineering/release.md#固定脚本)逐项操作，默认只检查。正式上传须获本人当次授权，结果不明只回查不重发。记录包版本和源提交，区分安装、Lab 实际接入与赛事报名。
+
 [额度耗尽导致暂停](../../docs/agents/workflow.md#额度暂停)时保留现场，告知负责人要手动恢复的主聊天或任务。不自行重试、另开聊天、换执行者或设置定时唤醒。恢复后先查重。
 
 我启动本角色的新执行者时显式使用 `--agent codex --model crab/gpt-6.3-astra --effort high`，包括新工作树、已有树中新开任务、重试和接替。按[启动规则](../../docs/agents/workflow.md#新执行者默认设置)核对回执，不支持时报告。

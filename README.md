@@ -65,7 +65,7 @@ flowchart TD
 
 ## 本地复现
 
-需要 Git、[MoonBit](https://www.moonbitlang.com/download)、C 编译器、Node.js、Python 3.10+ 和 Z3 4.15.4。当前验证基线为 `moon 0.1.20261207` 与 `moonc v1.0.0-rc2`。
+需要 Git、[MoonBit](https://www.moonbitlang.com/download)、C 编译器、Node.js、Python 3.10+ 和 Z3 4.15.4。下列命令默认取主线，使用 [RC3 工具链](docs/engineering/build.md)。复现两仓 0.1.0 首发联验时，按 [版本清单](repositories.tsv) 检出首发提交，使用 `moon 0.1.20261207` 与 `moonc v1.0.0-rc2`。
 
 ```sh
 git clone https://github.com/pu-007/gaborsight-workspace.git

@@ -17,6 +17,43 @@
 - **Lab**：它是可执行 Web 应用，不能把下载依赖当成上线。把下载源码复制到临时目录再构建。Playwright 1.66.1 配套 Chromium 161.0.8219.4 在 WSL 无头模式通过 `tests/preview.py`。系统 Chromium 159.0.8154.112 在首发前的解包副本通过，下载后复验在 `interrupted-retry` 观察到监听计数 `[1,0]` 而非 `[1,1]`，保留为[兼容性待办](../../GOALS.md#后续规划)。两个副本的文件内容一致，未定位原因。
 - **接入边界**：Lab 0.1.0 直接依赖 Rabbita 0.18.0，不依赖 Science。默认入口是协议预览和全屏校准；练习、正式任务和导出见[固定源码演示](../../tasks/active/GS-012.md#从练习到分频结果)。
 
+## 固定脚本
+
+从要操作的仓库根目录执行：[Science 脚本](https://github.com/pu-007/gaborsight-science/blob/main/scripts/release.mbtx) · [Lab 脚本](https://github.com/pu-007/gaborsight-lab/blob/main/scripts/release.mbtx)。两仓各自维护 `AGENTS.md`，`AGENT.md` 是同一文件的链接。Workspace 不发包，也没有同时上传两个模块的快捷命令。
+
+2026-12-23 首发后补入主线的脚本与回归记录如下。要运行脚本，请使用 **Git 仓库**，不要在下载的 0.1.0 里找这个文件。
+
+| 仓库与脚本基线 | 同提交主线 CI | 本地候选 ZIP 与回查 |
+| --- | --- | --- |
+| [Science `cc72a08`](https://github.com/pu-007/gaborsight-science/blob/cc72a082c8cee9f8f29f6537acc09a51ae49a2e7/scripts/release.mbtx) | [51294257299](https://github.com/pu-007/gaborsight-science/actions/runs/51294257299) · 四端各 93 项，脚本 5 项 | 146 个归档条目；历史版本间距示例 4/4 |
+| [Lab `096a769`](https://github.com/pu-007/gaborsight-lab/blob/096a769a7d820473e2b2b6c0e2749d97a4b3cc82/scripts/release.mbtx) | [51292306835](https://github.com/pu-007/gaborsight-lab/actions/runs/51292306835) · JS 25 项，脚本 7 项，预览通过 | 56 个文件；历史版本独立构建出 `web.js` |
+
+先按[构建说明](build.md)准备依赖。Science 需要 Z3 和 Python 参考脚本；Lab 需要已安装的依赖与 WSL/Linux 无头 Chromium。详见 [Science 维护指南](https://github.com/pu-007/gaborsight-science/blob/main/docs/zh-CN/maintenance.md) 与 [Lab 发布指南](https://github.com/pu-007/gaborsight-lab/blob/main/docs/release.md)。平时只需以下两条，第一条检查当前检出，第二条回查注册表中的历史版本。两者都不会创建版本。
+
+~~~sh
+moonx scripts/release.mbtx check
+moonx scripts/release.mbtx verify 0.1.0
+~~~
+
+| 操作 | 参数 | 作用和使用条件 |
+| --- | --- | --- |
+| `check` | 无 | 默认操作。运行本仓检查并审阅候选包。此步不代表注册表已接收包。 |
+| `verify` | 已发布版本 | 只读回查并在临时目录安装。Science 用外部项目运行示例；Lab 单独构建下载的应用源码。 |
+| `dry-run` | 候选版本、完整提交 SHA | **会上传候选内容**供服务端验证，不创建版本。只在内容和身份已确认后运行。 |
+| `publish` | 候选版本、完整提交 SHA、`--confirm-publish` | **会公开发布**。每次只对获本人授权的一个模块执行；命令行开关不能代替授权。 |
+
+以下是调用格式，不是要按顺序粘贴执行的清单。`VERSION` 是本仓 `moon.mod` 中尚未发布的版本，`SHA` 是已审核的 40 位提交号。执行 `dry-run` 或 `publish` 前须获本人对该操作、仓库、版本和提交的授权。**`publish` 自带服务端预检**，不必先单独上传一次 `dry-run`。已发的 `0.1.0` 只用 `verify` 回查。
+
+~~~text
+moonx scripts/release.mbtx dry-run VERSION SHA
+moonx scripts/release.mbtx publish VERSION SHA --confirm-publish
+moonx scripts/release.mbtx verify VERSION
+~~~
+
+单独回归发布逻辑时，Science 在仓根运行 `moon test scripts/release.mbtx --deny-warn`，Lab 运行 `moon test scripts/release.mbtx --target wasm --deny-warn`。用模拟响应检查拒绝与停止路径，不拿真实上传做测试。
+
+**验证边界。** 首发后，两仓各自用 `verify 0.1.0` 回查。Science 在临时消费者中运行已安装包的间距示例，可能复用源码缓存；Lab 从空缓存安装，核对下载摘要后在独立目录构建 JS。两仓分别通过 5 项和 7 项离线回归，涵盖缺少确认、版本已存在、状态码不符及网络结果不明时停止。外部命令的每种失败尚未逐一模拟，见[后续规划](../../GOALS.md#后续规划)。脚本没有对已发布版本再次发起预检或上传。
+
 ## 版本计划
 
 | 候选版本 | 独立价值 | 下游验收 |
@@ -30,14 +67,14 @@
 
 ## 预检
 
-1. 在 Science 记录 `git status --short`、`git rev-parse HEAD`、`moon version --all`、`moon tree`。核对默认分支 CI、接口、文档与本次发布范围。新增或未跟踪文件同样检查。
-2. 执行[完整验证](build.md)，用 `moon package --list` 核对包名、MIT、README、例子、证明模型、验证资料和排除项。禁止引入旧媒体、缓存和私人样本。
-3. `moon whoami` 核对 `pu-007`。缺登录由本人交互执行 `moon login`。`moon publish --dry-run` 会将候选包提交服务端验证，检查本地解包及服务端结果。202 Accepted 只表明预检受理。
+1. 在目标仓记录 `git status --short`、`git rev-parse HEAD`、`moon version --all`、`moon tree`。工作树必须干净，完整 SHA 与远端 `main` 一致，并有同一提交的主线 push CI 成功记录。
+2. 运行本仓的 `check`，核对实包中的模块名、版本、MIT、README、示例、验证资料和排除项。Science 另核接口与证明模型，Lab 另核预览、浏览器测试和依赖声明。禁止引入旧媒体、缓存和私人样本。
+3. 用 `moon whoami` 核对 `pu-007`。缺登录由本人交互执行 `moon login`。脚本须成功读到版本列表并确认目标不存在，已弃用版本也不可重发。服务端预检要求 HTTP 202，正式上传要求 HTTP 200；二者都不能代替安装复验。
 
 **0.1.0 候选包检查**　[旧版 18a0dcb](https://github.com/pu-007/gaborsight-science/commit/18a0dcb2117a2343ad4c6a2985e7f4513236ffa6) 仓内相对链接 167/167 可达，解包后仅 165/167，因为实包不含工作流文件。到 `d3eff90`，`docs/README.md` 和 `docs/maintenance.md` 已改用指向 `blob/main` 的公开链接，内容会随主线变化。首发包中仍有指向主线的 CI 链接，核对历史证据请用本页首发表中的固定配置。后续发版应固定引用并在空目录检查实包。`6ba6cb7` 的本地相对链接检查结果为源码 225/225、实包 224/224，不包括外部网址。
 
 ## 正式发布和回退
 
-获得维护者对版本与提交的明确确认后，在同一干净提交运行 `moon publish`。记录结果，查询 `moon view pu-007/gaborsight-science --versions`，确认可见后再打匹配的 Git 标签和建立 Release。`gh release create 标签 --target 完整SHA --notes-file 变更说明文件` 也会公开发布，需核对目标。中途断网先查询服务端，不能盲重发。
+先确认 `moon view 模块名 --versions` 中没有目标版本，按[固定脚本](#固定脚本)操作。正式上传只执行一次。收到成功响应后仍须核对 `moon view` 和 `verify`；若断网、响应不明或发布后验证失败，停止上传，先只读查询。版本已经存在时不再发同一版本；查不到也不要盲重发。保留脱敏日志和时间，确认注册表状态后由维护者决定下一步。Git 标签、GitHub Release 和部署另行授权。
 
-在独立空模块运行 `moon add pu-007/gaborsight-science@实际版本`，参照示例导入公开包，执行 `moon tree`、`moon check` 和 `moon run`，记录实际输出。Lab 用独立提交固定该版本，检查脚本、截图和记录迁移。确认后更新父仓清单与反馈。失败时保留旧版 Lab 依赖，停止推广，记录受影响版本并准备新修复版本。不要复用已发布版本或默认删除历史。
+记录模块、版本、源提交、CI、发布时间、安装结果、验证环境与限制。应用接入时再单独提交 Lab 的正式依赖，核对导出、恢复和测试；更新[联合验证基线](../../repositories.tsv)不等于修改下游依赖。发现问题时停止推广并准备更高版本，不覆盖历史。
