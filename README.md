@@ -2,7 +2,10 @@
 
 [现在能运行什么](PROGRESS.md) · [开发路线](GOALS.md) · [文档地图](docs/README.md) · [新 Agent 从这里开始](AGENTS.md) · [贡献指南](CONTRIBUTING.md)
 
-GaborSight 把视觉实验中的三个问题放到一起检验。屏幕上的图案有多大？条纹的亮度怎样变化？答对一次后，下一次该有多难？[Science](https://github.com/pu-007/gaborsight-science) 提供可复算的方法，[Lab](https://github.com/pu-007/gaborsight-lab) 展示浏览器里的任务流程，本仓记录两者如何验证和接入。
+GaborSight 把视觉实验里的三个问题放到一起检验：屏幕上的图案有多大？条纹的亮度怎样变化？答对一次后，下一次该有多难？本仓记录架构、验证方法、问题簿与跨仓决策，这里有两个可以动手试的项目：
+
+- [gaborsight-science](https://github.com/pu-007/gaborsight-science)：用 MoonBit 生成视觉刺激，编排两时段试次，按作答调整难度。它是本次唯一参赛项目。
+- [gaborsight-lab](https://github.com/pu-007/gaborsight-lab)：基于 MoonBit 和 Rabbita 的实验性弱视训练 Web 应用，用来检验校准、中断、恢复和导出等环节。
 
 ![相同载频的三组 Gabor 样本，左为竖纹，中为横纹，右为斜纹。下方曲线沿各自中心行读取线性光。](docs/images/gabor.webp)
 
@@ -10,28 +13,29 @@ GaborSight 把视觉实验中的三个问题放到一起检验。屏幕上的图
 
 ## 为什么把实验方法单独做成库
 
-我左眼弱视。最初是想自己做视觉训练，发现相关软件价格不低，就开始查资料，试着用浏览器写一个。后来有了第一版 GaborSight。屏幕上闪两次，判断哪一次出现了条纹。看起来只要画个图、记个按键，写下去却发现，哪怕只想比较昨天和今天的结果，也得先知道两次到底看到了什么。
+我左眼弱视。最初是想自己做视觉训练，发现相关软件价格不低，就开始查资料，用 TypeScript + Vue 写了第一版 GaborSight。屏幕上闪两次，判断哪一次出现了条纹。看起来只要画个图、记个按键，写下去却发现，哪怕只想比较昨天和今天的结果，也得先知道两次到底看到了什么。
 
-举个例子。同一张图换了屏幕，像素数没变，眼睛看到的大小可能已经变了。再比如论文里写侧翼间距是三个波长。光栅每度六个周期，三个波长就是 0.5°。如果把它读成三个高斯包络标准差，取 σ = 0.7°，间距就变成了 2.1°。只看画面，两边仍然各有一团条纹，很难知道是哪一步出了问题。
+**同样填一个 3，画出来的间距可能差四倍多。** 论文里说侧翼距中心三个波长。光栅每度六个周期，三个波长就是 0.5°。如果把它读成三个高斯包络标准差，取 σ = 0.7°，间距就变成了 2.1°。只看画面，两边仍然各有一团条纹。[把两种间距标在同一根坐标轴上](docs/project/README.md#三个波长和三个标准差)，差别才明显。
 
-我在旧代码里还碰到一个更容易复现的例子。按原先的设计，每连续答对三次，对比度就降一次。连对六次应该降两次，程序却降了四次。第三次答对后计数器没清零，旧测试恰好只检查到第三次。
+在初版里，很多实验参数都是 TypeScript 的 `number`。给数字起一个类型别名，编译后并不会自动检查从 JSON 读来的单位。TypeScript 也能用带标签的联合类型和运行时校验解决这个问题。重写时，我让调用者在传参时就选定单位：[Science 的 `Spacing`](https://github.com/pu-007/gaborsight-science/blob/a7e2eb67f425977c47166d312fecab11138bbc31/spacing.mbt) 分开表示角度、波长倍数和标准差倍数，换算时再检查所需的频率或 σ。这样就能在画图前单独核算间距。
 
-现在可以在 [Science 的黑盒测试](https://github.com/pu-007/gaborsight-science/blob/main/staircase/rule_test.mbt)里重放这六次回答，也可以读[形式化契约](https://github.com/pu-007/gaborsight-science/blob/main/docs/proof.md)，看程序对每种输入应该怎么走。把错误重新放进临时副本，运行测试会指出第四、第五次多降了两次。这样的例子正是我决定把实验方法单独做成库的原因。
+**只测到第三次答对，正好看不出错误。** 按三下一上规则，每连对三次，对比度就降一次。[旧版计数器](https://github.com/pu-007/gaborsight-archive/blob/4f2a8015618bddd58967801729bee731f097fd1a/src/core/staircase.ts#L74)到三次后没有清零，以后每次答对都满足“至少三次”。[原来的三连对测试](https://github.com/pu-007/gaborsight-archive/blob/4f2a8015618bddd58967801729bee731f097fd1a/tests/unit/staircase.spec.ts#L33)能通过，直到第四次答对，程序才多降了一次对比度。
+
+| 连续答对 | 第 1 次 | 第 2 次 | 第 3 次 | 第 4 次 | 第 5 次 | 第 6 次 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 初版动作 | 保持 | 保持 | 降低 | **降低** | **降低** | 降低 |
+| 规则要求 | 保持 | 保持 | 降低 | 保持 | 保持 | 降低 |
+
+新版 Lab 仍在浏览器里运行。变化在于，判断下一题该有多难，不必先打开页面。Science 用 MoonBit 枚举表示零次、一次、两次连对，逐一匹配应答后返回的新状态和动作。第三次答对时，降低对比度和归零是同一次转移。[黑盒测试](https://github.com/pu-007/gaborsight-science/blob/a7e2eb67f425977c47166d312fecab11138bbc31/staircase/rule_test.mbt)重放六次回答，[`moon prove` 与 Z3](https://github.com/pu-007/gaborsight-science/blob/a7e2eb67f425977c47166d312fecab11138bbc31/docs/proof.md)检查单步实现是否符合契约，以及六步组合的结果。
+
+但计数正确，不能说明屏幕呈现正确。例如线性光强度 0.5 直接乘 255 取整会得到 128，按 sRGB 编码后却是 188。屏幕上都是灰色，截图本身说不清哪一个符合约定。我们用独立公式逐像素核对，再到 Lab 中实际操作，检查按键、失焦和保存。即使这些都通过，也不能据此判断显示器的实际亮度或训练效果。把这些问题拆开，已有实验界面的开发者就能只拿走需要的计算方法。
 
 ## 一个项目，两项软件，四个仓库
 
-| 从哪里开始 | 它承担什么 | 当前能看到什么 |
-|---|---|---|
-| [GaborSight Science](https://github.com/pu-007/gaborsight-science) | 面向视觉心理物理研究的 MoonBit 库，也是 12 月唯一参赛主体 | 屏幕视角与采样检查、线性光、Gabor 采样、四向 E 掩码和带证明的三下一上计数 |
-| [GaborSight Lab](https://github.com/pu-007/gaborsight-lab) | 用 MoonBit 和 Rabbita 开发的实验性弱视训练应用 | 可切换单图和侧翼示意图，交换时段。当前不计时、不采集作答 |
-| [GaborSight Archive](https://github.com/pu-007/gaborsight-archive) | 本人原来的 Vue 和 TypeScript 应用 | 五种训练模式、数据设计、旧行为和方法局限，已只读归档 |
-| [GaborSight Workspace](https://github.com/pu-007/gaborsight-workspace) | 本仓记录架构、开发方法、任务、证据与跨仓决策 | 可复现的构建入口、角色模板、问题簿和审查流程 |
-
-Science 已能从源码[生成一张单目标 Gabor 灰度图](https://github.com/pu-007/gaborsight-science/blob/6ba6cb7cce5685acb8ab9277780dc7fea4b28caf/frame/README.mbt.md)，也能单独换算间距、检查局部采样或计算单点线性光。想知道同一数字怎样因单位不同改变画面，参见[侧翼间距图解](docs/project/README.md#三个波长和三个标准差)。Science 尚未正式发布，Lab 还没接入发布包。多刺激布局和完整的自适应测量仍在开发。
-
-本阶段要做出能从校准走到结果的[五模式 Demo](docs/project/training.md)：单图、三图、清晰图像、移图和拥挤。先打通单图，再复用呈现、作答、保存与恢复流程。隔天打开程序，使用者能接着做，还能回查每次刺激、作答和无效原因。
-
-当前 Lab 能预览和全屏校准，Science 尚未发布。开发中用隔离副本预演，正式接入使用 Mooncakes 包。[三轮反馈](docs/feedback/README.md)记录 Lab 使用时碰到了什么困难、Science 怎样改、改后是否解决。[英文科学库文档规划](docs/project/science-docs.md)和[多仓开发实例](docs/competition/brief.md)说明如何复现和核对结果。
+- **Science**：从源码[生成第一张单目标灰度图](https://github.com/pu-007/gaborsight-science/blob/a7e2eb67f425977c47166d312fecab11138bbc31/frame/README.mbt.md)。同一套方法可在 Native、JavaScript、Wasm 和 Wasm GC 上运行。库尚未发布到 Mooncakes。
+- **Lab**：默认打开的是预览和全屏校准，不记录作答。要体验练习、正式作答、历史和导出，按[单图演示](tasks/active/GS-012.md#从练习到分频结果)重建固定源码组合。其余四种模式见[训练计划](docs/project/training.md)。
+- **Workspace**：本仓保存[应用反馈](docs/feedback/README.md)、[科学文档规划](docs/project/science-docs.md)和[多仓开发实例](docs/competition/brief.md)，便于从现象追到测试和修复。
+- **[GaborSight Archive](https://github.com/pu-007/gaborsight-archive)**：只读保留 TypeScript + Vue 原作、五种训练模式和数据设计，原创代码采用 MIT 许可。
 
 ## 这个工作区也用来试验 AI 协作
 
@@ -47,17 +51,17 @@ flowchart TD
   D --> E{独立复核通过吗？}
   E -->|未通过| F[保留失败反例]
   F --> B
-  E -->|通过| G[合并并记录版本]
+  E -->|通过| G[记录提交与结论]
   G --> H[Lab 接入复测]
   H --> I[补回归与规范]
   I --> A
-  I --> J[列出清理建议]
-  J --> K[本人确认后再清理]
+  I --> J[整理过期说明]
+  J --> K[保留反例和复跑入口]
 ```
 
-[四个角色模板](bots/README.md)分别负责协调、实现、独立复核和多模态视觉审查，按任务选用。模板可供 Orca 使用，创建角色仍需在 Orca 确认。公开记录保留方法、样本和判断依据。长期维护时，旧分支、重复说明与失效基线先进入清理建议，确认无需保留后再处理。
+[四个角色模板](bots/README.md)分别负责协调、实现、独立复核和多模态视觉审查，按任务选用。[每周整理文档](docs/agents/maintenance.md#每周整理-markdown)，保留结论、失败反例和固定版本。删除旧分支、工作树或原始证据仍需本人确认。
 
-我们希望第一次接触项目的读者能照着示例做一遍，知道图中该看哪里，也能分清哪些结果只在模拟环境里验证过。[写作指南](docs/agents/writing.md)用一个校准例子说明怎么写清这些区别。
+第一次接触项目的读者可以照着示例做一遍，知道图中该看哪里，也能分清哪些结果只在模拟环境里验证过。[写作指南](docs/agents/writing.md)用一个校准例子说明怎么写清这些区别。
 
 ## 本地复现
 
@@ -80,9 +84,9 @@ python3 -m http.server 4178 --bind 127.0.0.1 --directory gaborsight-lab
 
 ## 文档导航
 
-- [当前进度](PROGRESS.md) · [阶段目标](GOALS.md) · [第一项任务](tasks/active/GS-001.md)
+- [当前进度](PROGRESS.md) · [阶段目标](GOALS.md) · [任务与待办](tasks/README.md)
 - [产品需求和设计边界](docs/architecture.md) · [科学模型](https://github.com/pu-007/gaborsight-science/blob/main/docs/methods.md) · [迁移决策](docs/decisions/0001-scope.md)
 - [Agent 入口](AGENTS.md) · [MoonBit 开发方法](docs/moonbit.md) · [Orca 与评审](docs/collaboration.md) · [三轮反馈](docs/feedback/README.md)
-- [12 月申报与验收](docs/competition/checklist.md) · [一页申报书草稿](docs/competition/proposal.md)
+- [12 月申报与验收](docs/competition/checklist.md) · [一页申报参考稿](docs/competition/proposal.md)
 
-[MIT](LICENSE)。项目供视觉研究、教学和训练辅助，不能替代专业诊疗。实验记录与测试只用合成算例。
+[MIT](LICENSE)。项目供视觉研究、教学和训练辅助，不能替代专业诊疗，未经临床有效性验证。实验记录与测试只用合成算例。
