@@ -2,7 +2,7 @@
 
 [任务和待办](tasks/README.md) · [阶段验收](GOALS.md#当前阶段验收) · [申报清单](docs/competition/checklist.md)
 
-**本轮范围：单图演示、三仓文档与申报材料。** 只有 [Science](https://github.com/pu-007/gaborsight-science) 申报。Lab 提供实际使用证据，Workspace 记录复现办法。其他开发已转入[后续规划](GOALS.md#后续规划)。
+**12 月 23 日 15:46（北京时间），本阶段已结束。** 单图源码演示、三仓文档和 [Science 申报参考稿](docs/competition/proposal.md)已完成复核。没有提交报名表或发布软件包。其余四种模式和测量方法只列入[后续规划](GOALS.md#后续规划)，等负责人另行安排。
 
 ## 现在能运行什么
 
@@ -25,8 +25,12 @@
 
 ## 文档交付与边界
 
+独立工程复核未发现阻碍读者复现的问题。比对的是两仓文档增量和 Workspace `b24bb88` 的首页与参考稿；这两份文件到 `0c0c2f3` 未变。首图说明与既有结果一致：七个场景共 42,461 个灰度值匹配，5×5 示例中心为 218、背景为 188。此次核对沿用实验记录，未重跑实验。
+
+独立读图在 WSL 无头 Chromium 159、1440×900、DPR 1 下离线完成。六条跨仓链接、Science 中英文往返、首图和参考稿入口均已核对。未验证 GitHub 在线渲染、重定向或其他外链可达性。
+
 1. 12 月 23 日 13:01（北京时间），已核 [Science 1c5ae77](https://github.com/pu-007/gaborsight-science/actions/runs/51251706664) 和 [Lab 3c6e4a7](https://github.com/pu-007/gaborsight-lab/actions/runs/51251711306) 的远端主线与同提交 CI。两次提交分别只改 10 份和 5 份 Markdown，未改演示所用代码。三份首页的六条跨仓链接均附简介，Science 保留英文和中文入口。
-2. [申报参考稿](docs/competition/proposal.md)按[原作与重写的差别](docs/competition/brief.md)说明已有结果和预期场景。参考稿不等于正式申报，须由参赛者本人撰写并提交正式稿。
+2. [申报参考稿](docs/competition/proposal.md)按[原作与重写的差别](docs/competition/brief.md)说明已有结果和预期场景。稿中引用的 Science `a7e2eb6` 是测试基线，`1c5ae77` 是后续文档版。只申报 Science，正式稿由参赛者本人撰写并提交。
 3. [发布](docs/engineering/release.md)需另行确认。未核实 Mooncakes 正式安装及 Lab 下游接入。[联合验证基线](repositories.tsv)不随单仓更新自动前移。
 
 [历次任务与复验](tasks/README.md) · [回归与反例](docs/verification/incidents.md) · [整理前的时间线](https://github.com/pu-007/gaborsight-workspace/blob/aa43814a7e17f9080a6ea681609addff5fdbef8f/PROGRESS.md)
