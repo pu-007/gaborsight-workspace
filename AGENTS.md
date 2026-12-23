@@ -27,7 +27,7 @@
 
 开发阶段，Workspace、Science 和 Lab 各仓由一位作者在独立工作树验证后[直接快进推送到 main](docs/engineering/github-cli.md)，不开 PR、不等待人工审批。按远端提交号核对主线 CI 和独立复核结果。主线有新提交时先核对差异、重测，不强推。Archive 只读。
 
-Science 统一刺激定义、心理物理测量、实验与验证，子包应能独立使用。[Science 首页和文档](docs/project/science-docs.md)默认英文，提供中文入口，随功能交付示例和可重建图版。Lab 当前可预览和校准，本阶段完成[五模式 Demo](docs/project/training.md)。用[阶段验收](GOALS.md#当前阶段验收)区分已交付与计划。
+Science 统一刺激定义、心理物理测量、实验与验证，子包应能独立使用。[Science 首页和文档](docs/project/science-docs.md)默认英文，提供中文入口，随功能交付示例和可重建图版。Lab 默认可预览和校准，本轮收尾单图源码演示与文档，后续再做[五模式 Demo](docs/project/training.md)。用[阶段验收](GOALS.md#当前阶段验收)区分已交付与计划。
 
 项目内设四个技术角色。`gs-lead` 持有父仓进度，`gs-code` 只写一个分支，`gs-review` 独立验证，`gs-visual` 实际操作和看图。角色介绍见 [bots](bots/README.md)。Orca 角色创建、Agent 自己的审查结论、CI 和 GitHub 的批准是不同状态，不可互相代签。
 

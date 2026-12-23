@@ -2,7 +2,7 @@
 
 [任务和待办](tasks/README.md) · [阶段验收](GOALS.md#当前阶段验收) · [申报清单](docs/competition/checklist.md)
 
-**12:29 北京时间。** 先收尾单图流程，再完善三个仓库的文档。只有 [Science](https://github.com/pu-007/gaborsight-science) 申报。Lab 提供实际使用证据，Workspace 记录如何复现。其余四种模式暂缓。
+**本轮范围：单图演示、三仓文档与申报材料。** 只有 [Science](https://github.com/pu-007/gaborsight-science) 申报。Lab 提供实际使用证据，Workspace 记录复现办法。其他开发已转入[后续规划](GOALS.md#后续规划)。
 
 ## 现在能运行什么
 
@@ -22,10 +22,10 @@
 - [会话导航与重启](tasks/active/GS-012.md#双会话与浏览器重启)：在 Lab `4707aca`，双向键鼠切换由 8 次均被拦截变为 8 次均到达目标。刷新与进程重启的中断原因按实际保存顺序区分。
 - [应用反馈](docs/feedback/01-frame-area.md#独立重跑) **1/3**：4K 画布只需 2×2 个像素时，Science 已支持按局部窗口输出，Lab 同条件复测通过。Lab 自身的链接和焦点问题不计入库反馈。
 
-## 下一步与阻塞
+## 文档交付与边界
 
-1. 导航与[键盘重试](tasks/active/GS-012.md#保存提示与键盘重试)已通过视觉操作，待工程复核。新演示须独立核对练习不计入正式结果、重启恢复、按频率复算和全无效记录。
-2. 三仓首页分别介绍另两仓。[申报参考稿](docs/competition/proposal.md)按[原作与重写的差别](docs/competition/brief.md)说明已有结果和预期场景，正式稿由参赛者本人撰写。
+1. 12 月 23 日 13:01（北京时间），已核 [Science 1c5ae77](https://github.com/pu-007/gaborsight-science/actions/runs/51251706664) 和 [Lab 3c6e4a7](https://github.com/pu-007/gaborsight-lab/actions/runs/51251711306) 的远端主线与同提交 CI。两次提交分别只改 10 份和 5 份 Markdown，未改演示所用代码。三份首页的六条跨仓链接均附简介，Science 保留英文和中文入口。
+2. [申报参考稿](docs/competition/proposal.md)按[原作与重写的差别](docs/competition/brief.md)说明已有结果和预期场景。参考稿不等于正式申报，须由参赛者本人撰写并提交正式稿。
 3. [发布](docs/engineering/release.md)需另行确认。未核实 Mooncakes 正式安装及 Lab 下游接入。[联合验证基线](repositories.tsv)不随单仓更新自动前移。
 
 [历次任务与复验](tasks/README.md) · [回归与反例](docs/verification/incidents.md) · [整理前的时间线](https://github.com/pu-007/gaborsight-workspace/blob/aa43814a7e17f9080a6ea681609addff5fdbef8f/PROGRESS.md)

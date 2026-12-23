@@ -14,7 +14,7 @@
 
 按[阶段验收](../../GOALS.md#当前阶段验收)推进 Science 英文科学文档和 Lab 五模式 Demo。先让读者跑出第一张图、让使用者做完单图，再扩展其余模式。核对 Lab 实际使用中发现的库问题、Science 修改和 Lab 复测，分清源码预演与发布包接入。
 
-本轮先验证、提交现有成果并完成单图收尾，随后优先完善文档和准备 Science 申报。其余模式仍是阶段目标，不作为准备申报材料的前置条件。按[交稿安排](../../docs/competition/brief.md)查重，用 `$osc2026-guide` 和 `qu-ai-wei`，核对 TypeScript + Vue 原作与 MoonBit 的技术取舍、原始证据和限制。正式申报书由参赛者本人撰写。
+本轮先验证、提交现有成果并完成单图收尾，随后优先完善文档和准备 Science 申报。完成独立复验和文档检查后结束本阶段。其余模式和未完成事项只列入规划，等本人另行安排。按[交稿安排](../../docs/competition/brief.md)查重，用 `$osc2026-guide` 和 `qu-ai-wei`，核对 TypeScript + Vue 原作与 MoonBit 的技术取舍、原始证据和限制。正式申报书由参赛者本人撰写。
 
 只有 Science、Lab、Workspace 三份根 README 和 Science 申报参考稿由 `gs-lead` [集中交给 Writer](../../docs/agents/writing.md)。其余文档、图注、清单和报告均由原作者直接维护。三份首页分别简述并链接另两仓，Science 首页面向评委。复用已有稿，核对版本和证据。Writer 的角色、记忆和配置由本人维护。
 
