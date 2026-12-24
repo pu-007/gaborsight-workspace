@@ -15,3 +15,8 @@ symbols.jsonl
 # Local Orca homes contain private runtime data. Only role descriptions are public.
 /bots/gs-*/**
 !/bots/gs-*/SOUL.md
+
+moonbit-bioseq.htm
+
+# Local application forms contain private contact details.
+/docs/competition/*-handwritting-proposal.md

@@ -6,7 +6,7 @@
 
 ## 表单要求对照
 
-以下按参赛者提供的十二月表单和 Moon ELK 样本整理。表单列出八项内容，样本给出排版示例。样本没有单列三个完整场景，填写时要补上。
+以下按参赛者提供的十二月表单整理。表单列出八项内容，[Moon ELK 原文](#moon-elk-参考样本)展示一种写法。至少三个完整场景可以写在功能条目中，不必另设问答或场景章节。
 
 | 表单项 | 写在哪里、写什么 |
 | --- | --- |
@@ -20,6 +20,8 @@
 | 8. GitHub 仓库 | 每篇给出自己的公开仓库。表单原文要求不少于 10 个有效 commits，不得用无意义拆分、空提交或重复提交凑数。见[当月执行口径与提交记录](checklist.md#提交记录)。 |
 
 ## 一页 Markdown 结构
+
+以下是 GaborSight 的填写提示，不是样本原文。写参考说明时，先交代原作和许可，再逐项对照原来的限制、MoonBit 的实现和可验证的改进。
 
 ~~~markdown
 # 〈项目名称〉项目申报书
@@ -35,44 +37,66 @@
 ## 项目简介
 〈实际问题、适用人群、通用性、MoonBit 带来的改进〉
 
-## 预期使用场景
-1. 〈谁在什么条件下做什么，得到什么〉
-2. 〈另一项完整任务及结果〉
-3. 〈第三项完整任务及结果〉
-
 ## 核心功能范围
-- 已有基础：
-- 拟实现功能及验证方式：
+- 〈使用者、输入条件、操作与结果，至少写出三个完整场景〉
+- （计划）〈拟实现的功能与边界〉
+
+## 预期验收产物
+- 〈可运行的包或应用、示例、对照方法与预期结果〉
 
 ## 移植或参考说明
-〈原作名称、链接、许可、参考范围、独立贡献、本项目许可〉
+- 原项目名称及用途：
+- 原项目链接：
+- 原项目许可证：
+- 本项目许可证：
+
+与原项目相比，本项目做了以下重新设计：
+- 〈原来的限制、具体改动、使用者得到的好处和验证依据〉
 ~~~
 
 ## Moon ELK 参考样本
 
-下列内容摘编自参赛者提供的 `moon_elk 项目申报书` 样本，省略个人信息。它不是 GaborSight 的上游，也不是赛事对所有项目的功能要求。
+以下为参赛者提供的样本原文，保留原有措辞和排版。样本中的性能和兼容性目标属于 Moon ELK，不是赛事通用要求，也不是 GaborSight 的验收承诺。
 
-**基本信息**
-
+~~~markdown
+moon_elk 项目申报书
+基本信息
 - 项目名称：Moon ELK：Eclipse Layout Kernel 的 MoonBit 移植
-- 参赛者、联系方式：略
-- GitHub 仓库链接：<https://github.com/moonbit-community/moon_elk.git>
+- 参赛者：布丁大魔王
+- 联系方式：1234567890
+- GitHub 仓库链接：https://github.com/moonbit-community/moon_elk.git
 - 项目方向：MoonBit 图布局基础库 / 可视化基础设施
 - 是否为移植项目：是
-
-**项目简介**
-
-把 Eclipse Layout Kernel 的核心图布局能力移植到 MoonBit。流程图、数据流图、建模工具和 IDE 插件的开发者可以复用同一套自动布局引擎。
-
-**核心功能范围**
-
-- 用 ElkGraph 表达节点、边、端口、标签、层级和布局属性，支持 ELK JSON 的导入、导出和格式化。
-- 通过 `new_elk_engine().layout(...)` 调度算法，配置方向、间距、尺寸和路由。样本列举了 Layered、Force、Stress 等布局算法。
-- 提供算法元数据、校验与调试辅助，部分支持 Graph Text / ELK Text；用 elkjs 做差异测试，记录迁移结果。样本提出至少 300 个 MoonBit 测试及可运行的 README 示例。
-
-**移植或参考说明**
-
-原项目 [Eclipse Layout Kernel（ELK）](https://github.com/eclipse-elk/elk) 与样本项目均标注 Eclipse Public License 2.0。样本保留图模型和布局能力，以 MoonBit 包、类型、测试和 JSON 接口重做组织方式，减少对 Eclipse UI、OSGi、SWT/JFace 的依赖，并交代 Graphviz、libavoid、spore 等未完全支持的部分。
+项目简介
+Moon ELK 计划将 Eclipse Layout Kernel（ELK）的核心图布局能力移植到 MoonBit 生态，为流程图、数据流图、状态机、建模工具、IDE 插件、低代码编辑器和可视化分析工具提供可复用的自动布局引擎。项目面向需要在 MoonBit 中构建或处理图结构的库作者、工具开发者和应用开发者，提供 ElkGraph 数据模型、JSON 导入导出、布局选项解析、布局算法调度以及多种常用布局算法的 MoonBit 实现。
+这个排版引擎功能非常全面。传统的跨语言使用方法是在项目中嵌入一个 JS 虚拟机，然后在虚拟机中运行 ELK 的 JS 版本 elkjs。但这种方式非常昂贵，性能无法得到保障，还要处理跨语言数据验证问题。将这个项目移植到 MoonBit，利好所有需要使用排版引擎的软件开发，而且可以修复一些在 Java 或 JS 版本上难以修复的 bug，以及提供日后优化引擎本身的可能性。
+核心功能范围
+- 提供 ElkGraph 风格的图模型，支持节点、边、端口、标签、层级节点和布局属性；
+- 支持 ELK JSON 格式的导入、导出和 pretty print，便于与前端渲染器或现有 ELK 工具链交换数据；
+- 提供统一布局入口 new_elk_engine().layout(...)，支持按 elk.algorithm 分发算法；
+- 支持 Layered、Force、Stress、Radial、MrTree、RectPacking、Spore、Fixed、Box、Random、Vertiflex 等布局能力；
+- 支持基础布局选项解析，包括方向、间距、端口约束、节点尺寸、边路由和算法特定配置；
+- 提供算法元数据、服务注册、布局校验和调试辅助模块；
+- 提供 Graph Text / ELK Text 相关解析和转换能力的基础实现；
+- 提供与 elkjs / ELK 参考实现对照的差异测试、随机用例和迁移记录；
+- 提供 README 示例，覆盖 JSON 布局、图模型构建、JSON 导入导出和算法选择。
+预期验收产物
+- moonbit-community/moon_elk 库，可直接通过 moonx moonbit-community/moon_elk 使用 CLI，或者通过 moon add moonbit-community/moon_elk 在 MoonBit 项目中使用其 API；
+- 支持完整的 ELK 功能。对于任意的 ELK JSON 输入，能输出和 ELK 0.12.0 完全一致的排版结果；
+- 自带差分测试工具和测试记录报告；
+- 性能优于 ELK，对于任意输入，排版时间均超过 ELK 0.12.0；
+移植或参考说明
+- 原项目名称：Eclipse Layout Kernel（ELK）
+- 原项目链接：https://github.com/eclipse-elk/elk
+- 原项目许可证：Eclipse Public License 2.0
+- 本项目许可证：Eclipse Public License 2.0
+与原项目相比，本项目会做以下简化和重新设计：
+- 使用 MoonBit 原生包结构、类型系统和测试方式组织代码，而不是复刻 Java 插件工程结构；
+- 优先实现可在 MoonBit 中独立运行的核心布局能力，弱化 Eclipse UI、OSGi、SWT/JFace 等桌面插件依赖；
+- 对 Graphviz、libavoid、disco、topdownpacking 等当前暂不完整支持的算法保留兼容入口和错误行为，作为后续扩展范围；
+- 对 Java 异常、集合类型、继承层级和服务发现机制进行 MoonBit 化改写；
+- 以 JSON 输入输出和 MoonBit API 为主要交付接口，方便接入 Web、CLI、IDE 和可视化渲染场景。
+~~~
 
 ---
 
