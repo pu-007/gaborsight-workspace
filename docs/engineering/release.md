@@ -56,14 +56,14 @@ moonx scripts/release.mbtx verify VERSION
 
 ## 版本计划
 
-下表保留首发时的候选拆分。Lab Git 构建已用 Science 0.1.0 复验单图与 4K。Science 的三图布局现为源码能力，待按三图联调及其他下游需求确定候选发布内容和版本。[当前接包与复验](../../tasks/active/GS-014.md#lab-接包与单图复验)。
+下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`；Lab 主线仍依赖 `0.1.0`，正式依赖接入与其余模式按[阶段目标](../../GOALS.md#后续规划)推进。[当前接包与复验](../../tasks/active/GS-014.md#lab-接包与单图复验)。
 
 | 候选版本 | 独立价值 | 下游验收 |
 |---|---|---|
 | 0.1.0（已发布） | 显示几何、对比度、基础刺激生成、阶梯单步与两时段计划 | Lab 0.1.0 提供首发预览。接包后的单图从 Lab Git 构建运行 |
-| 0.2.0 | 阶梯、随机化、观察者、单目标实验 | 呈现、输入、失焦 |
-| 0.3.0 | 条件控制、侧翼、对比度与偏移、视标阵列、恢复和导出 | 五种模式逐一验证，断点前后一致、数据复算 |
-| 0.4.0 或后续 | 汇总验证与接口整理 | 用新环境从发布包复现 |
+| 0.2.0（已发布） | 多目标布局、局部布局与对比度配对 | Lab 接入后以注册表依赖运行三图与清晰图像，覆盖旧历史与失败恢复 |
+| 0.3.0 或后续 | 阶梯会话与阈值估计、条件控制、侧翼、对比度与偏移、视标阵列、恢复和导出 | 反馈 02/03 闭环、五模式逐一验证，断点前后一致、数据复算 |
+| 后续 | 汇总验证与接口整理 | 用新环境从发布包复现 |
 
 `moon.mod` 中的版本是开发目标。每次升级独立决定是否需要更高版本。补丁用于兼容修复，0.x 的不兼容修改至少提高次版本并附迁移步骤。参数物理含义改变也算行为变化。数据格式和协议单独带版本。
 
@@ -80,3 +80,18 @@ moonx scripts/release.mbtx verify VERSION
 先确认 `moon view 模块名 --versions` 中没有目标版本，按[固定脚本](#固定脚本)操作。正式上传只执行一次。收到成功响应后仍须核对 `moon view` 和 `verify`；若断网、响应不明或发布后验证失败，停止上传，先只读查询。版本已经存在时不再发同一版本；查不到也不要盲重发。保留脱敏日志和时间，确认注册表状态后由维护者决定下一步。Git 标签、GitHub Release 和部署另行授权。
 
 记录模块、版本、源提交、CI、发布时间、安装结果、验证环境与限制。应用接入时再单独提交 Lab 的正式依赖，核对导出、恢复和测试；更新[联合验证基线](../../repositories.tsv)不等于修改下游依赖。发现问题时停止推广并准备更高版本，不覆盖历史。
+
+## Science 0.2.0 发布 · 2026-12-29
+
+| 项 | 记录 |
+| --- | --- |
+| 模块与版本 | [`pu-007/gaborsight-science@0.2.0`](https://mooncakes.io/docs/pu-007/gaborsight-science@0.2.0) |
+| 源提交与 CI | [f2a2544f77ebb99cfb21debd5b038f1bfaa41a6a](https://github.com/pu-007/gaborsight-science/tree/f2a2544f77ebb99cfb21debd5b038f1bfaa41a6a) · [52346547076](https://github.com/pu-007/gaborsight-science/actions/runs/52346547076) |
+| 发布时间 | 2026-12-29 01:38（北京时间；注册表 `created_at` 为 2026-12-28T17:38:15Z） |
+| 注册表摘要 | 166 个文件，SHA-256 `303d302d0f223dbb4fcb281a8a37b4fec3660b8e5371053ef3f9a33703cde689`，MIT，未弃用；版本列表含 0.1.0 与 0.2.0 |
+| 环境 | WSL Arch Linux，隔离 MoonBit RC3（`moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`）与 Z3 4.15.4；`HOME=/home/pu` 保留 `pu-007` 登录，gh 与 `moon whoami` 身份一致 |
+
+- 授权后先执行 `dry-run 0.2.0 f2a2544…`，输出 `Mooncakes preflight returned HTTP 202 Accepted.`；随后执行 `publish 0.2.0 f2a2544… --confirm-publish`，预检 202、正式响应 200、回查校验值与候选一致，脚本在临时消费者中安装并运行间距示例（4 行最大绝对误差 7.4e-17 度）。
+- 发布后独立只读核对：`moon view pu-007/gaborsight-science --versions --json` 列出 0.2.0；`moon view …@0.2.0 --json` 的 checksum 与上述一致、`license=MIT`、`yanked=false`。新临时消费者执行 `moon add pu-007/gaborsight-science@0.2.0`、`moon tree --json` 解析为 registry 0.2.0，`.mooncakes` 下 166 个文件一致。
+- 候选 ZIP 在两个平台字节数不同（Windows `moon package` 468,745 字节，RC3 Linux 472,833 字节），服务端回查摘要与 RC3 Linux 候选一致；这是平台打包差异，未改内容清单。
+- 本次未创建 Git 标签、GitHub Release 或部署站点；Lab 正式依赖仍为 0.1.0，接入 0.2.0 需在 Lab 单独提交并验证。
