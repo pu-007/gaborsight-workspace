@@ -14,7 +14,7 @@
 - Science 三图与配对能力已有主线源码。Lab 联合候选通过独立工程复核，视觉发现停止会话后历史焦点在首屏外，修复和复验阻断合入。[候选证据](tasks/active/GS-014.md#三模式候选与-windows-迁移)。
 - Windows 原生分支 `continue/lab-focus` 提交 `76f97a1` 已修复停止后历史焦点不可见，五模式两档与键盘历史/下载、返回隔离、普通单图及组合验收复算通过；已通过独立工程与视觉复核（无阻断），待与恢复验收分支一起合入。[复测记录](tasks/active/GS-014.md)。
 - 恢复验收分支 `work/lab-recovery` 提交 `0404b84` 补齐五模式失败/恢复浏览器流程与两槽下载复算，Windows 原生与 WSL 复跑通过，并通过独立工程复核（无阻断）；已快进推送 Lab `main` 到 `0404b84`，同提交 CI [52332548603](https://github.com/pu-007/gaborsight-lab/actions/runs/52332548603) 成功。[复核与恢复验收](tasks/active/GS-014.md#独立复核恢复验收与-science-020-候选)。
-- Science `0.2.0` 候选经独立复核修正文档后为 `f2a2544`（版本提升、布局与 ContrastPair、三图图注 0° 方向/相位、版本与测试数一致）；已快进推送 Science `main`，同提交 CI [52346547076](https://github.com/pu-007/gaborsight-science/actions/runs/52346547076) 成功；候选 ZIP 468,745 字节、SHA-256 `f61e7fe7…4137`，四端各 104/104；dry-run/publish 待负责人当次授权及完整发布门禁确认。[候选记录](tasks/active/GS-014.md#science-020-本地候选与三图图注)。
+- Science `0.2.0` 候选经独立复核修正文档后为 `f2a2544`（版本提升、布局与 ContrastPair、三图图注 0° 方向/相位、版本与测试数一致）；已快进推送 Science `main`，同提交 CI [52346547076](https://github.com/pu-007/gaborsight-science/actions/runs/52346547076) 成功；候选 ZIP 468,745 字节、SHA-256 `f61e7fe7…4137`，四端各 104/104；本地完整 `release.mbtx check`（WSL RC3 + Z3）已通过，dry-run/publish 待负责人对仓库、操作、版本与完整 SHA 的当次授权。[候选记录](tasks/active/GS-014.md#science-020-本地候选与三图图注)。
 - 反馈 02：Science 分支 `work/science-estimate` 提交 `bf70549` 与 `f858bc6` 已实现几何阶梯会话、显式停止原因与阈值估计，独立复核通过（非阻断边缘问题已修补），四端各 116/116 与独立 Python 复算通过；未推送，Lab 同条件 2 cpd/4 cpd 复测与满足估计条件的合成会话待做。[反馈记录](tasks/active/GS-014.md#反馈-02-阶梯会话与阈值估计)。
 
 ## 后续规划
