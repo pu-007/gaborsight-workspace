@@ -6,14 +6,20 @@
 
 负责人于 12 月 24 日确认十二月申报已完成，12 月 28 日亲自确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。两项的通知细节、赛事终验和奖励状态待确认。[申报与验收清单](docs/competition/checklist.md)。
 
-## 多模式阶段进展
+## MoonBit 365 交接 · 12 月 28 日
 
-- Lab `dc345df` 的 Git 构建已接入 Mooncakes 上的 Science `0.1.0`。后续 `1a09fca` 修订校准重入的监听断言和首帧 Enter 焦点交接。两版主线 CI 均通过。修订版 27 项 JS 测试通过，独立复核覆盖两档宽屏的下载复算、288 个校准反例和 4K 局部帧。Mooncakes 上的 Lab 首发版仍提供预览。[接包复验与命令](tasks/active/GS-014.md#lab-接包与单图复验)。
-- Science `db05214` 已在主线提供三图布局与刺激，主线 CI 与独立读图通过。布局 API 可用固定源码重建，已发 Science `0.1.0` 提供单图所需接口。Science 独立工程复核与 Lab 三图浏览器联调在途。[三图源码复验](tasks/active/GS-014.md#science-三图源码与读图)。
-- 应用反馈仍为 1/3。第二轮已在正式接包后复现估计缺口，等待 Science 修订及 Lab 复测。第三轮从三图联调采集恢复与导出证据。[后续规划](GOALS.md#后续规划) · [反馈记录](docs/feedback/README.md)。
+后续规划交给 MoonBit 365。先解决三模式合入阻断，随后推进正式依赖与测量、五模式与剩余验收。[接手提示词](docs/moonbit365-handoff.md) · [阶段证据](tasks/active/GS-014.md#三模式候选与-windows-迁移) · [后续规划](GOALS.md#后续规划)
+
+- Lab `4968899` 主线 CI 通过。普通构建解析 Science 0.1.0，正式单图与 4K 已在修订版 `1a09fca` 完成独立复验。Lab 已发布的 0.1.0 对应首发预览版。[主线 CI](https://github.com/pu-007/gaborsight-lab/actions/runs/52270236456) · [接包复验](tasks/active/GS-014.md#lab-接包与单图复验)
+- Science `a7fe4328` 主线 CI 通过。三图布局及清晰图像配对能力已有源码和独立对照。Lab 联合候选锁定 `c1694687`。[主线 CI](https://github.com/pu-007/gaborsight-science/actions/runs/52276755819) · [源码证据](tasks/active/GS-014.md#三模式候选与-windows-迁移)
+- Lab 联合候选 `f22578c4` 独立工程复核通过。独立视觉在三模式停止会话后发现历史焦点落在首屏外，阻断合入。`f59a3693` 校准宽度冲突增量通过独立复核，十例中七例独立复跑、三例沿用作者证据。三模式仍需合入验收及真实发布包接入。
+- 应用反馈 1/3。第二轮在正式接包后复现估计缺口，待 Science 修订及 Lab 同条件复测。第三轮已有多模式调用和恢复、导出证据，待完成反馈闭环。[应用反馈](docs/feedback/README.md)
+
+## Windows 原生迁移准备 · 12 月 28 日
+
+MoonBit 365 后续开发限定 Windows 原生 PowerShell、Git for Windows 与 MoonBit 工具链，目标为 `%USERPROFILE%\gabor-sight-workspace`。WSL 源目录和各仓原树、候选分支保留原处。使用 Git for Windows 2.56.1 准备独立仓库并恢复原候选分支。Windows PowerShell 5.1 可用，原生 MoonBit 版本为 RC3。两仓原生严格检查通过，Lab 先刷新隔离注册表索引。跨环境浏览器调度和 MoonBit 365 实际启动待核。[Windows 交接说明](docs/moonbit365-handoff.md#windows-原生开发环境) · [候选与阻断](tasks/active/GS-014.md#三模式候选与-windows-迁移)
 
 ## 12 月 23 日验证记录
-
 申报材料于 12 月 23 日改为两项分别准备。[Science](docs/competition/science-discussion-draft.md) 和 [Lab](docs/competition/lab-discussion-draft.md) 各有一份非提交草稿，附[填写格式与 Moon ELK 样本](docs/competition/proposal.md)。当时尚未报名。草稿按 A4、11 磅正文、18 mm 页边距排版，各一页，正式稿由参赛者本人独立撰写。
 
 15:46（北京时间）结束的复核覆盖单图源码演示、三仓文档和[原 Science 单项目稿](https://github.com/pu-007/gaborsight-workspace/blob/983b0d0c8a2325801c79fdc2202f1761c8f54a18/docs/competition/proposal.md)，不包括后续两份草稿。其余四种模式和测量方法只列入[后续规划](GOALS.md#后续规划)。
@@ -35,7 +41,7 @@
 | 入口 | 已核实的结果 | 限制 |
 | --- | --- | --- |
 | [Lab 单图训练](https://github.com/pu-007/gaborsight-lab/blob/1a09fcaf66540d7d7bb4d7c23921eb2a83b00aa8/README.md#单图训练) | Git 构建后从首页进入，走完校准、练习、正式作答、恢复、历史及 JSON/CSV 下载 | 四题计划结束时记录末次对比度；阈值为空并附原因 |
-| [Science 三图示例](https://github.com/pu-007/gaborsight-science/blob/db05214ff70e81e715b5ec2ae1057fed5aa64835/docs/zh-CN/triplet.md) | 从固定源码生成两时段灰度帧，核对侧翼位置、中心的出现时段和 4K 局部输出 | Lab 的作答、恢复与导出仍待联调 |
+| [Science 三图示例](https://github.com/pu-007/gaborsight-science/blob/db05214ff70e81e715b5ec2ae1057fed5aa64835/docs/zh-CN/triplet.md) | 从固定源码生成两时段灰度帧，核对侧翼位置、中心的出现时段和 4K 局部输出 | 源码候选已联调，停止后焦点可见性待修复 |
 
 ## 12 月 23 日单图源码演示
 
@@ -56,6 +62,6 @@
 
 1. 12 月 23 日 13:01（北京时间），已核 [Science 1c5ae77](https://github.com/pu-007/gaborsight-science/actions/runs/51251706664) 和 [Lab 3c6e4a7](https://github.com/pu-007/gaborsight-lab/actions/runs/51251711306) 的远端主线与同提交 CI。两次提交分别只改 10 份和 5 份 Markdown，未改演示所用代码。三份首页的六条跨仓链接均附简介，Science 保留英文和中文入口。
 2. [技术素材](docs/competition/brief.md)说明原作与重写的差别。Science `a7e2eb6` 是测试基线，`1c5ae77` 是后续文档版。Lab 的源码演示同样按固定版本核对，不代表已接入正式包。
-3. [联合验证基线](repositories.tsv)保留首发联验提交。Lab 接包所验证的组合为 `1a09fca` × Science 已发 `0.1.0`，三图主线组合待联调。[固定版本与验证范围](tasks/active/GS-014.md#lab-接包与单图复验)。
+3. [联合验证基线](repositories.tsv)保留首发联验提交。Lab 接包所验证的组合为 `1a09fca` × Science 已发 `0.1.0`，三模式候选待完成合入验收。[固定版本与验证范围](tasks/active/GS-014.md#lab-接包与单图复验)。
 
 [历次任务与复验](tasks/README.md) · [回归与反例](docs/verification/incidents.md) · [整理前的时间线](https://github.com/pu-007/gaborsight-workspace/blob/aa43814a7e17f9080a6ea681609addff5fdbef8f/PROGRESS.md)

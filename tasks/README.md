@@ -4,7 +4,7 @@
 
 ## 当前队列
 
-[GS-014 多模式阶段](active/GS-014.md)记录 Lab 接入 Science 0.1.0 后的单图与 4K 复验，以及 Science 三图源码与独立读图。Science 独立工程复核和 Lab 三图浏览器联调在途。[阶段计划](../GOALS.md#后续规划)。
+[GS-014 多模式阶段](active/GS-014.md#三模式候选与-windows-迁移)记录 Lab 正式接包单图、三模式候选和视觉合入阻断。后续交给 Windows 原生 MoonBit 365。[接手提示词](../docs/moonbit365-handoff.md#windows-原生开发环境) · [阶段计划](../GOALS.md#后续规划)。
 
 ## 12 月 23 日历史入口
 
