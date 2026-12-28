@@ -30,3 +30,5 @@
 | I-22 | [历史导出](../../tasks/active/GS-012.md#历史与导出复算)早期草稿重复拼接快照，用末次校准覆盖旧尝试 | `d334fd3` 按尝试保存当时的条件 | 比对 500 mm 中断、550 mm 重试、600 mm 独立会话的原始下载，检查去重、单位和归属 |
 | I-23 | 导航复验首次把三个归档输出到源树 | 已核归档版本并移回私有目录，两源树首尾干净 | `git -C` 会改变相对路径基准。输出用私有目录绝对路径，解包前核落点、提交和工作树状态 |
 | I-24 | [GS-014](../../tasks/active/GS-014.md) 的 `f22578c4` 与 `f59a3693` 在 1440×900、1920×1080 全屏停止后焦点落在 `#trial-history`，按钮在首屏外（顶边 1004.78–1127.20，`scrollY` 0 或 7） | Lab `76f97a1` 聚焦已存在的结果或 `#trial-history` 并 `scrollIntoView({block:'nearest'})`，加 `scroll-margin-block`；五模式两档停止后焦点可见，键盘可进历史并下载，返回不改记录 | `tests/clear_demo.py` 停止处检查 `:focus-visible` 与含 6 px 余量的视口矩形；测试不注入滚动，保留真实按键和滚动路径 |
+
+| I-25 | 12 月 28 日 WSL 复跑恢复验收与 Science 全后端检查时，Playwright 报 `Download.save_as: canceled`，gcc 临时文件报 `设备上没有空间` | 检查发现 WSL `/tmp` tmpfs 7.7G 被其他会话的临时目录占满（100%）。未删除他人文件；改用 `TMPDIR=/var/tmp/gs-tmp-20261228` 后，同一构建的 `clear_demo.py --combined`、两槽复算及 Science `moon test --target all` 全部通过 | 浏览器与编译前先看 `df -h /tmp`；出现下载取消或 C 编译器空间错误时先查挂载空间，再判断产品行为 |
