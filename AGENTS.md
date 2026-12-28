@@ -27,20 +27,20 @@
 
 开发阶段，Workspace、Science 和 Lab 各仓由一位作者在独立工作树验证后[直接快进推送到 main](docs/engineering/github-cli.md)，不开 PR、不等待人工审批。按远端提交号核对主线 CI 和独立复核结果。主线有新提交时先核对差异、重测，不强推。Archive 只读。
 
-Science 统一刺激定义、心理物理测量、实验与验证，子包应能独立使用。[Science 首页和文档](docs/project/science-docs.md)默认英文，提供中文入口，随功能交付示例和可重建图版。Lab 默认可预览和校准，本轮收尾单图源码演示与文档，后续再做[五模式 Demo](docs/project/training.md)。用[阶段验收](GOALS.md#当前阶段验收)区分已交付与计划。
+Science 统一刺激定义、心理物理测量、实验与验证，子包应能独立使用。[Science 首页和文档](docs/project/science-docs.md)默认英文，提供中文入口，随功能交付示例和可重建图版。Lab 默认可预览和校准，单图源码演示已复核。正式接包和[五模式 Demo](docs/project/training.md)按[阶段目标](GOALS.md)的依赖另行安排。
 
-项目内设四个技术角色。`gs-lead` 持有父仓进度，`gs-code` 只写一个分支，`gs-review` 独立验证，`gs-visual` 实际操作和看图。角色介绍见 [bots](bots/README.md)。Orca 角色创建、Agent 自己的审查结论、CI 和 GitHub 的批准是不同状态，不可互相代签。
+`gs-lead` 是 GaborSight 唯一常驻协调者，维护 Workspace 进度，直接用 Orca `worker-start` 分派任务，用 `send` 续接已有执行者。按需安排 code、review、visual。每棵树只由一人写入，review 在独立工作树只读复核，visual 实际操作并提交读图证据。独立复核、CI 和 GitHub 批准分别记录。见 [Bot 与分工](bots/README.md)。
 
-按[新执行者默认设置](docs/agents/workflow.md#新执行者默认设置)启动各角色的工作树任务。核对启动回执中的工具、模型和推理强度。 额度耗尽导致暂停时，[请负责人手动恢复](docs/agents/workflow.md#额度暂停)，不自行重启。
+启动前核对[指定模型](docs/agents/workflow.md#新执行者默认设置)、目标工作树与单一写入者，启动后核对回执。额度耗尽时保留现场，[请负责人手动恢复](docs/agents/workflow.md#额度暂停)。自动任务也遵守同一恢复规则。
 
-只有 Science、Lab、Workspace 三份根 README 和 Science、Lab 两份申报讨论稿由 `gs-lead` [集中交给 Writer](docs/agents/writing.md)。其余文档、图注、清单和报告均由原作者直接维护。三篇首页分别简述并直链另两仓。
+原作者维护文档、图注、清单和报告。需要协助时由 `gs-lead` 按[写作指南](docs/agents/writing.md)直接派工。三篇首页分别简述并直链另两仓。
 
 此仓公开。所有记录面向未来的维护者。进入任务先读 [README](README.md)、[进度](PROGRESS.md)、[阶段目标](GOALS.md)、[任务目录](tasks/) 和 [架构](docs/architecture.md)。运行 `scripts/status.sh` 查看子仓分支与本地改动。进入目标仓后重新阅读它自己的 `AGENTS.md`。工具不一定跨 Git 根加载规则，独立 worktree 的任务说明应附上影响该任务的契约和链接。
 
 ## 边界
 
 - Workspace 只管理跨仓决策、研究索引、公开协作方式、阶段目标和验收证据。没有 `moon.mod`。不得将子仓内容或 gitlink 提交到父仓。`repositories.tsv` 记录最近一次联合验证的提交，不追踪每次中间开发。
-- `gaborsight-science` 与 `gaborsight-lab` [分别准备申报](docs/competition/README.md)，区分通用算法和应用流程。科学文档、参考公式、测试、示例、CI 和许可要能独立使用。按文献、解析算例与独立复核修正旧行为，严禁把历史输出当作唯一基准。通用库不依赖前端、系统时钟、GUI、数据库或游戏化策略。
+- `gaborsight-science` 与 `gaborsight-lab` [分别申报](docs/competition/README.md)，区分通用算法和应用流程。科学文档、参考公式、测试、示例、CI 和许可要能独立使用。按文献、解析算例与独立复核修正旧行为，严禁把历史输出当作唯一基准。通用库不依赖前端、系统时钟、GUI、数据库或游戏化策略。
 - `gaborsight-lab` 是 MoonBit + Rabbita 浏览器应用。开发预演仅在独立副本锁定 Science 提交，不提交本地路径；正式依赖只用已发布包。平台 FFI 需说明边界。[应用反馈](docs/feedback/README.md)追踪 Lab 实际使用中的库问题、Science 改动和 Lab 复测。预演、发布包接入与物理测量分列。
 - `gaborsight-archive` 已归档，仅查历史。禁止修改、重新发布、恢复第三方教程或复制旧代码树。未确认素材不能进任何新仓。
 - 核心科学结论不交给单个 Agent 自证。测试全用合成数据。除本人明确授权的 Workspace README 和申报讨论稿叙述外，公开文档和 CI 不得包含患者隐私、个人病史、私聊、凭据或未授权材料。禁止向模型传递密钥。登录、发布、申报与远端治理按用户授权分开处理。
@@ -53,7 +53,7 @@ Science 统一刺激定义、心理物理测量、实验与验证，子包应能
 
 ## 规则与配图同步
 
-按[每周维护办法](docs/agents/maintenance.md#每周整理-markdown)清理过期的 Markdown 表述，保留复现证据和未决项。变更协作规则时，同步检查本文件、受影响仓库的约束与功能文档、[工作流](docs/agents/workflow.md)、[角色说明](bots/README.md)和相关 Bot 的本地记忆。把公开规则写进版本库，私有记忆只留在本机。每个功能交付都评估是否有图能解释行为或差异，按[文档配图规范](docs/verification/visual.md#文档配图)选图、压缩和检查，报告采用或略过的原因。
+按[每周维护办法](docs/agents/maintenance.md#每周整理-markdown)清理过期的 Markdown 表述，保留复现证据和未决项。变更协作规则时，同步检查本文件、受影响仓库的约束与功能文档、[工作流](docs/agents/workflow.md)、[角色说明](bots/README.md)、`gs-lead` 的职责与本地记忆。把公开规则写进版本库，私有记忆只留在本机。每个功能交付都评估是否有图能解释行为或差异，按[文档配图规范](docs/verification/visual.md#文档配图)选图、压缩和检查，报告采用或略过的原因。
 
 ## MoonBit 1.0 RC2 原生工作方式
 

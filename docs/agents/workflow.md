@@ -2,29 +2,23 @@
 
 [协作目录](README.md) · [主线推送](../engineering/github-cli.md) · [进度](../../PROGRESS.md)
 
-协调者先从 `scripts/status.sh` 和清单核对当前分支，记录需求、验收判据、独立参考、可写路径与依赖版本。一个任务一位写入者，多个任务共享公开类型、`moon.mod`、同一 `moon.pkg` 或导出协议时串行修改。父仓忽略子仓，复制 Workspace worktree 不会带上活动源码。
+## 直接分派
 
-```sh
-git -C gaborsight-science fetch origin main
-git -C gaborsight-science worktree list
-git -C gaborsight-science worktree add -b feat/GS-001 ../.worktrees/GS-001 origin/main
-moon -C .worktrees/GS-001 tree
-```
+`gs-lead` 是唯一常驻协调者，直接用 Orca `worker-start` 发起任务。对同一工作的已有执行者，用 `send --to dispatch:<dispatch_id>` 交接或续跑。先查关联事项、现有执行者和工作树，确认各树只有一个写入者。共享公开类型、`moon.mod`、`moon.pkg` 或导出协议时串行修改。
 
-在 Orca 中打开新目录。运行 `git rev-parse --show-toplevel` 和 `git status -sb`，核对目标仓。向新 Agent 明示 Workspace 根路径、任务文件、目标仓 AGENTS、基础 SHA、依赖契约和验证命令。AI 工具不保证自动读取父仓技能。子任务结束记录变更前后 SHA，审核用独立检出，不能依赖实现者未提交的文件。
+启动前运行 `scripts/status.sh`，对照 `git worktree list` 与 `orca worktree ps`。核对目标仓、分支、HEAD、未提交改动和可写路径。任务说明包含 Workspace 根路径、目标仓 `AGENTS.md`、适用技能、依赖版本、输入、验收条件和验证命令。Workspace 的工作树只包含父仓内容，子仓任务要明确指定目标仓的树。
+
+`orca orchestration worker-start --task <task_id> --worktree <selector>` 可在指定树上开启已建任务，临时任务用 `--spec-file` 提供任务说明，并追加下表对应的启动参数。新的独立代码工作树可由 `worker-start` 创建，指定目标仓和基础分支。review 使用与作者隔离的已有工作树，对固定提交只读复算，临时产物放在隔离目录。交回记录包含实际检出的 SHA 和复跑命令。
 
 ## 新执行者默认设置
 
-Bot 默认值用于未来对话和自动化。新工作树启动执行者、已有树另开执行者、重试或接替时，在启动命令中显式传入以下参数。按任务所属角色选择，负责人另有指定时以当次要求为准。
+| 分工 | 启动参数 | 核对重点 |
+| --- | --- | --- |
+| code | `--agent codex --model sevenai/gpt-6.2-sol --effort high` | 单一写入者，在分配路径先固定最小反例。 |
+| review | `--agent opencode --model magpie/seven-ds/deepseek-v4.1-flash --effort high` | 用已有独立树，只读复核，先独立推导预期。 |
+| visual | `--agent codex --model sevenai-6-3astra/gpt-6.3-astra --effort high` | 核对读图能力，交回实际操作和像素观察。 |
 
-| 角色 | 启动参数 |
-|---|---|
-| `gs-code` | `--agent codex --model crab/gpt-6.2-sol --effort high` |
-| `gs-review` | `--agent opencode --model magpie/crab/deepseek-v4.1-flash --effort high` |
-| `gs-lead` | `--agent codex --model crab/gpt-6.3-astra --effort high` |
-| `gs-visual` | `--agent codex --model crab/gpt-6.3-astra --effort high` |
-
-OpenCode 先准备好独立工作树，再对已有树调用 `worker-start`。核对启动回执中的工具、模型和推理强度；选择不可用时报告具体限制。续接原会话沿用其实际设置，不为切换默认值中断在跑的任务。
+启动前在执行主机用 `orca agent models --agent <agent>` 查询模型，已有树可加 `--worktree <selector>`。新建、接替或获准重试时显式指定 agent、model、effort，按回执核对实际配置与工作树。配置缺失或不符时报告具体限制，等待负责人决定。续接原会话沿用其实际配置。
 
 ## 额度暂停
 
@@ -38,7 +32,7 @@ OpenCode 先准备好独立工作树，再对已有树调用 `worker-start`。�
 
 Science 发布前可在隔离副本固定两仓提交，预演公开接口。只提交能独立复现的材料，不将本机路径写入 Lab 主线。发布仍需本人确认。发布后先在空项目安装，再升级 Lab 并按[反馈记录](../feedback/README.md)复测。
 
-下一轮首次交接时，Science 作者先同步子仓 `AGENTS.md` 的英文默认、中文跳转和关键稿按需送审规则；Lab 作者核对五模式范围与发布依赖，隔离预演不改变主线依赖。子仓规则更新随对应任务按提交复核。
+涉及子仓约束时按仓安排同步。Science 文档保留英文默认和中文入口，Lab 的五模式范围与发布依赖按实际验收进展更新。
 
 ## 发布交接
 
@@ -46,11 +40,11 @@ Science 发布前可在隔离副本固定两仓提交，预演公开接口。只
 
 ## 规则变更与功能交接
 
-只有 Science、Lab、Workspace 三份根 README 和 Science、Lab 两份申报讨论稿由 `gs-lead` [集中交给 Writer](writing.md)。其余文档、图注、清单和报告均由原作者直接维护。复核者检查改稿有没有改变原意。
+原作者维护公开文档和图注。需要协助时由 `gs-lead` [直接安排改稿与复核](writing.md)，复核者检查改稿后的原意、版本和证据。
 
 复杂代码交接时附 [MoonBit 验证记录](../moonbit/proof.md)：说明实际函数、运行时检查、可执行规格、证明目标及反例。证明受限时保留最小诊断和确定性复测命令。复核者检查前提是否成立，图像与浮点另列证据。
 
-- 每次改规则，先标明影响哪些仓库与角色。同步 Workspace 的 `AGENTS.md`、对应专题和受影响项目文档，检查 [Bot 说明及各角色 SOUL.md](../../bots/README.md)。相关 Bot 各自在本地更新长期记忆，交接时只说明同步状态，不上传记忆内容。复核时查找仍在引用旧规则的入口。
+- 每次改规则，先标明影响哪些仓库与角色。同步 Workspace 的 `AGENTS.md`、对应专题和受影响项目文档，检查 [Bot 说明与 gs-lead 的职责](../../bots/README.md)。本地记忆由负责人维护，交接只说明同步状态。复核时查找仍在引用旧规则的入口。
 - 功能交付说明选图理由，采用时附源文件、提交、尺寸、压缩前后字节数和读图结论。没有合适素材时说明缺口。后续功能变更要核对相关 README 和功能页。详见[选图与压缩](../verification/visual.md#文档配图)。
 
-交接示例：`GS-001 · science@<SHA> · 几何包 · 90° 解析用例通过 · 离轴采样待验证 · 下一步由 gs-review 复算`。状态变化时更新任务，协调者同步摘要。没有运行证据的步骤写“未验证”。
+交接示例：`GS-001 · science@<SHA> · 几何包 · 90° 解析用例通过 · 离轴采样待验证 · 下一步由 review worker 复算`。状态变化时更新任务，协调者同步摘要。没有运行证据的步骤写“未验证”。

@@ -1,8 +1,16 @@
-# 进度 · 2026-12-23
+# 进度 · 2026-12-28
 
 [任务和待办](tasks/README.md) · [阶段验收](GOALS.md#当前阶段验收) · [申报清单](docs/competition/checklist.md)
 
-**12 月 23 日，申报材料改为两项分别准备。** [Science](docs/competition/science-discussion-draft.md) 和 [Lab](docs/competition/lab-discussion-draft.md) 各有一份非提交草稿，附[填写格式与 Moon ELK 样本](docs/competition/proposal.md)。按 A4、11 磅正文、18 mm 页边距排版，各一页。正式稿须由参赛者本人独立撰写。均未报名。
+`gs-lead` 现为唯一常驻协调者，直接按任务分派 Orca worker。[分派规则](docs/agents/workflow.md) · [阶段交接](docs/agents/maintenance.md#12-月-28-日阶段交接)。
+
+负责人于 12 月 24 日确认十二月申报已完成，初审和验收结果尚未确认。Science 和 Lab 的 Mooncakes `0.1.0` 均已发布。12 月 28 日核对两仓远端主线：Science `58ce209`、Lab `21268a5` 各包含一项 12 月 24 日的首页更新。随后 Science 同步了直接派工规则，Lab 现行规范已兼容。联合验证基线仍以下方记录为准。[Science 规范提交](https://github.com/pu-007/gaborsight-science/commit/0b9924071357c73d8d44bb3274f80f2dfb5fb084)。
+
+Lab 当前清单只声明 Rabbita，正式接入 Science 发布包仍待实施及复验。先安排正式接包与单图复验，再安排测量方法和其余模式，顺序见[后续规划](GOALS.md#后续规划)。
+
+## 12 月 23 日验证记录
+
+申报材料于 12 月 23 日改为两项分别准备。[Science](docs/competition/science-discussion-draft.md) 和 [Lab](docs/competition/lab-discussion-draft.md) 各有一份非提交草稿，附[填写格式与 Moon ELK 样本](docs/competition/proposal.md)。当时尚未报名。草稿按 A4、11 磅正文、18 mm 页边距排版，各一页，正式稿由参赛者本人独立撰写。
 
 15:46（北京时间）结束的复核覆盖单图源码演示、三仓文档和[原 Science 单项目稿](https://github.com/pu-007/gaborsight-workspace/blob/983b0d0c8a2325801c79fdc2202f1761c8f54a18/docs/competition/proposal.md)，不包括后续两份草稿。其余四种模式和测量方法只列入[后续规划](GOALS.md#后续规划)。
 

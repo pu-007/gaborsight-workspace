@@ -4,7 +4,9 @@
 
 [12 月报名表](https://bxup9uklfcb.feishu.cn/share/base/form/shrcnWUMlgpbwHaXgzV7HmNhNhg) · [章程](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd) · [12 月执行规则记录](https://github.com/Milky2018/osc2026-guide/blob/a8ce738b2832647ba5c34dbf9cda078d4d9ffab3/references/2026-09-12-hackathon-research.md) · [格式与样本](proposal.md)
 
-采用 12 月 11 日核对的当月执行口径。通用章程的组队、项目数、自动参与评优及旧金额有不同表述，提交时按当月表单与主办方最新答复复核。12 月个人参赛，最多申报 3 项，激励每人最多计 1 项。报名和验收均截至 **2026-12-31 23:59 北京时间**。拟分别申报 [Science](https://github.com/pu-007/gaborsight-science) 与 [Lab](https://github.com/pu-007/gaborsight-lab)。每份只填对应的公开 GitHub 仓库，不要求 Gitlink。
+采用 12 月 11 日核对的当月执行口径。通用章程的组队、项目数、自动参与评优及旧金额有不同表述，提交时按当月表单与主办方最新答复复核。12 月个人参赛，最多申报 3 项，激励每人最多计 1 项。报名和验收均截至 **2026-12-31 23:59 北京时间**。12 月 23 日按 [Science](https://github.com/pu-007/gaborsight-science) 与 [Lab](https://github.com/pu-007/gaborsight-lab) 两项分别准备。每份只填对应的公开 GitHub 仓库，不要求 Gitlink。
+
+12 月 24 日，负责人确认申报已完成，初审和验收结果尚未确认。以下保留提交前自查和证据，勾选记录对应 12 月 23 日。
 
 ## 12 月 23 日自查
 
@@ -32,7 +34,7 @@
 
 ## 提交前由本人核对
 
-- [ ] 按[交稿安排](brief.md)分别核对每份讨论稿中的至少三种场景、TypeScript + Vue 原作、MoonBit 重写范围与实验证据；逐个检查三个首页之间的六条链接及介绍。
+- [ ] 按[申报素材](brief.md)分别核对每份讨论稿中的至少三种场景、TypeScript + Vue 原作、MoonBit 重写范围与实验证据；逐个检查三个首页之间的六条链接及介绍。
 - [ ] 每项由本人独立写一页以内的 Markdown，不使用 AI 编写，逐项区分已复现的成果和计划。清楚说明痛点、三种完整场景、通用性、技术取舍、实现范围、测试文档、交付目标与本项仓库链接。讨论稿不能冒充本人定稿。联系方式仅填表单。
 - [ ] 如实区分已有基础和本期贡献。据作者说明，原作未作为 MoonBit 作品申报，原基准没有根许可证，归档时原创代码采用 MIT。交代重写范围和排除资产。新项目最终认定由主办方决定。
 - [x] 12 月 23 日首发前以 `moon search <关键词> --limit 5` 核对：`psychophysics`、`amblyopia`、`visual acuity` 无结果，`staircase` 仅见 SSH 项目。`gabor` 包括 [图像滤波](https://mooncakes.io/docs/walkzzz/image.process) 和 [信号变换](https://mooncakes.io/docs/hwlxmm/dsp)，`vision training` 也返回机器学习项目。在这些结果中未见覆盖相同实验流程的成熟项目，不据此宣称绝对首创。
