@@ -7,7 +7,7 @@
 | [Science 讨论草稿](science-discussion-draft.md) | 写实验脚本或已有显示程序的开发者 | 不依赖界面的视觉刺激、计量和试次规则。给一组参数和应答，检查像素与下一步状态。 |
 | [Lab 讨论草稿](lab-discussion-draft.md) | 练习者、组织实验和核对记录的人 | 可操作的校准、练习、恢复与历史下载。中断后能否继续同一题、会不会多记一次，由应用负责。 |
 
-两个项目共用品牌，分别填写自己的 GitHub 链接。Lab 已通过隔离源码演示验证对 Science 的调用，发布包接入仍待实施。库的计算和证明归入 Science 的成果。Workspace 记录过程，Archive 供核对原作。
+两个项目共用品牌，分别填写自己的 GitHub 链接。Lab 主线已接入 Science 发布包并复验单图。库的计算和证明归入 Science 的成果。Workspace 记录过程，Archive 供核对原作。[接包证据](../../tasks/active/GS-014.md#lab-接包与单图复验)。
 
 负责人于 12 月 24 日确认申报已完成，12 月 28 日确认 GaborSight 项目初审通过。两项的通知细节、赛事终验和奖励状态待确认。[当前进度](../../PROGRESS.md)。
 

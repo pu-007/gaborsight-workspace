@@ -6,9 +6,11 @@
 
 负责人于 12 月 24 日确认十二月申报已完成，12 月 28 日亲自确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。两项的通知细节、赛事终验和奖励状态待确认。[申报与验收清单](docs/competition/checklist.md)。
 
-Science 和 Lab 的 Mooncakes `0.1.0` 均已发布。12 月 28 日制定计划时，固定核对了 [Science `0b99240`](https://github.com/pu-007/gaborsight-science/commit/0b9924071357c73d8d44bb3274f80f2dfb5fb084) 和 [Lab `21268a5`](https://github.com/pu-007/gaborsight-lab/commit/21268a5d77cd5134c77cf6be3e0f4cadd141e6a5) 的主线内容。该版 Lab 清单只声明 Rabbita。下方保留首发和固定源码联验记录。
+## 多模式阶段进展
 
-首轮并行安排 Lab 接入 Science `0.1.0` 并复验单图、4K 局部输出，以及 Science 补三图布局与刺激。之后在 Lab 联调三图，再按依赖扩展模式和测量能力。应用反馈仍为 1/3。[阶段计划](GOALS.md#后续规划) · [基线与首项检查](tasks/active/GS-014.md)。
+- Lab `dc345df` 的 Git 构建已接入 Mooncakes 上的 Science `0.1.0`。后续 `1a09fca` 修订校准重入的监听断言和首帧 Enter 焦点交接。两版主线 CI 均通过。修订版 27 项 JS 测试通过，独立复核覆盖两档宽屏的下载复算、288 个校准反例和 4K 局部帧。Mooncakes 上的 Lab 首发版仍提供预览。[接包复验与命令](tasks/active/GS-014.md#lab-接包与单图复验)。
+- Science `db05214` 已在主线提供三图布局与刺激，主线 CI 与独立读图通过。布局 API 可用固定源码重建，已发 Science `0.1.0` 提供单图所需接口。Science 独立工程复核与 Lab 三图浏览器联调在途。[三图源码复验](tasks/active/GS-014.md#science-三图源码与读图)。
+- 应用反馈仍为 1/3。第二轮已在正式接包后复现估计缺口，等待 Science 修订及 Lab 复测。第三轮从三图联调采集恢复与导出证据。[后续规划](GOALS.md#后续规划) · [反馈记录](docs/feedback/README.md)。
 
 ## 12 月 23 日验证记录
 
@@ -28,17 +30,16 @@ Science 和 Lab 的 Mooncakes `0.1.0` 均已发布。12 月 28 日制定计划�
 
 运行 `scripts/verify.sh` 通过，已更新[联合验证基线](repositories.tsv)。Science `1c5ae77` 四端各通过 93 项测试，证明目标共 22 个（帧索引 18、阶梯 2、两时段计划 2）。Lab `3c6e4a7` 通过 25 项 JS 测试。这次分别构建和验证两仓，未重跑浏览器；单图联调仍以原固定版本为准。
 
-## 现在能运行什么
+## 可运行入口
 
 | 入口 | 已核实的结果 | 限制 |
 | --- | --- | --- |
-| [Science a7e2eb6](https://github.com/pu-007/gaborsight-science/actions/runs/51145236326) | 四个后端各 93 项测试通过。可生成单目标灰度图、在 4K 画布上输出局部窗口、[重放同一题](tasks/active/GS-013.md#何时提交一次应答)并检查有效作答只推进一次 | 尚无完整阈值估计或模拟观察者流程 |
-| [Lab c02fb9a](https://github.com/pu-007/gaborsight-lab/actions/runs/51246424329) 默认入口 | 可交换两个时段的预览图，进入全屏校准，确认卡宽与视距 | 预览不计时、不收集作答 |
-| [此前的源码联调](tasks/active/GS-012.md) | 固定 Science `1c4b910`，分版验证四题阶梯、重启后重试、两会话历史和 JSON/CSV 实际下载 | 不是发布包接入。四题结束时的 0.4 是对比度，不是阈值；未验实机光度和发光时序 |
+| [Lab 单图训练](https://github.com/pu-007/gaborsight-lab/blob/1a09fcaf66540d7d7bb4d7c23921eb2a83b00aa8/README.md#单图训练) | Git 构建后从首页进入，走完校准、练习、正式作答、恢复、历史及 JSON/CSV 下载 | 四题计划结束时记录末次对比度；阈值为空并附原因 |
+| [Science 三图示例](https://github.com/pu-007/gaborsight-science/blob/db05214ff70e81e715b5ec2ae1057fed5aa64835/docs/zh-CN/triplet.md) | 从固定源码生成两时段灰度帧，核对侧翼位置、中心的出现时段和 4K 局部输出 | Lab 的作答、恢复与导出仍待联调 |
 
-## 新增单图演示
+## 12 月 23 日单图源码演示
 
-[Lab `c02fb9a` × Science `a7e2eb6`](tasks/active/GS-012.md#从练习到分频结果) 可从两个 Git 仓库重建。[两档桌面操作](tasks/active/GS-012.md#桌面操作与下载)与[独立下载复算](tasks/active/GS-012.md#下载复算与校准字段)通过。2 cpd 用尽四题，没有可用的阈值估计器；4 cpd 主动结束，没有有效作答。两组均不报告阈值。仓内复算工具仍会漏检部分校准字段改动，已列入规划。
+[Lab `c02fb9a` × Science `a7e2eb6`](tasks/active/GS-012.md#从练习到分频结果) 可从两个 Git 仓库重建。[两档桌面操作](tasks/active/GS-012.md#桌面操作与下载)与[独立下载复算](tasks/active/GS-012.md#下载复算与校准字段)通过。2 cpd 用尽四题，没有可用的阈值估计器；4 cpd 主动结束，没有有效作答。两组均不报告阈值。当时仓内复算工具会漏检部分校准字段改动，后续覆盖见[接包复验](tasks/active/GS-014.md#lab-接包与单图复验)。
 
 ## 最近的复验
 
@@ -55,6 +56,6 @@ Science 和 Lab 的 Mooncakes `0.1.0` 均已发布。12 月 28 日制定计划�
 
 1. 12 月 23 日 13:01（北京时间），已核 [Science 1c5ae77](https://github.com/pu-007/gaborsight-science/actions/runs/51251706664) 和 [Lab 3c6e4a7](https://github.com/pu-007/gaborsight-lab/actions/runs/51251711306) 的远端主线与同提交 CI。两次提交分别只改 10 份和 5 份 Markdown，未改演示所用代码。三份首页的六条跨仓链接均附简介，Science 保留英文和中文入口。
 2. [技术素材](docs/competition/brief.md)说明原作与重写的差别。Science `a7e2eb6` 是测试基线，`1c5ae77` 是后续文档版。Lab 的源码演示同样按固定版本核对，不代表已接入正式包。
-3. 首发完成后，Lab 的正式依赖接入仍待验证。[联合验证基线](repositories.tsv)不随单仓更新自动前移。
+3. [联合验证基线](repositories.tsv)保留首发联验提交。Lab 接包所验证的组合为 `1a09fca` × Science 已发 `0.1.0`，三图主线组合待联调。[固定版本与验证范围](tasks/active/GS-014.md#lab-接包与单图复验)。
 
 [历次任务与复验](tasks/README.md) · [回归与反例](docs/verification/incidents.md) · [整理前的时间线](https://github.com/pu-007/gaborsight-workspace/blob/aa43814a7e17f9080a6ea681609addff5fdbef8f/PROGRESS.md)

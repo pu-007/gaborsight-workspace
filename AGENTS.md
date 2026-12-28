@@ -27,7 +27,7 @@
 
 开发阶段，Workspace、Science 和 Lab 各仓由一位作者在独立工作树验证后[直接快进推送到 main](docs/engineering/github-cli.md)，不开 PR、不等待人工审批。按远端提交号核对主线 CI 和独立复核结果。主线有新提交时先核对差异、重测，不强推。Archive 只读。
 
-Science 统一刺激定义、心理物理测量、实验与验证，子包应能独立使用。[Science 首页和文档](docs/project/science-docs.md)默认英文，提供中文入口，随功能交付示例和可重建图版。Lab 默认可预览和校准，单图源码演示已复核。正式接包和[五模式 Demo](docs/project/training.md)按[阶段目标](GOALS.md)的依赖另行安排。
+Science 统一刺激定义、心理物理测量、实验与验证，子包应能独立使用。[Science 首页和文档](docs/project/science-docs.md)默认英文，提供中文入口，随功能交付示例和可重建图版。Lab 可预览和校准，单图接包与其余模式的状态见[阶段目标](GOALS.md)和[五模式验收](docs/project/training.md)。
 
 `gs-lead` 是 GaborSight 唯一常驻协调者，维护 Workspace 进度，直接用 Orca `worker-start` 分派任务，用 `send` 续接已有执行者。按需安排 code、review、visual。每棵树只由一人写入，review 在独立工作树只读复核，visual 实际操作并提交读图证据。独立复核、CI 和 GitHub 批准分别记录。见 [Bot 与分工](bots/README.md)。
 
