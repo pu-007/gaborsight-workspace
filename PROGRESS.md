@@ -4,9 +4,11 @@
 
 `gs-lead` 现为唯一常驻协调者，直接按任务分派 Orca worker。[分派规则](docs/agents/workflow.md) · [阶段交接](docs/agents/maintenance.md#12-月-28-日阶段交接)。
 
-负责人于 12 月 24 日确认十二月申报已完成，初审和验收结果尚未确认。Science 和 Lab 的 Mooncakes `0.1.0` 均已发布。12 月 28 日核对两仓远端主线：Science `58ce209`、Lab `21268a5` 各包含一项 12 月 24 日的首页更新。随后 Science 同步了直接派工规则，Lab 现行规范已兼容。联合验证基线仍以下方记录为准。[Science 规范提交](https://github.com/pu-007/gaborsight-science/commit/0b9924071357c73d8d44bb3274f80f2dfb5fb084)。
+负责人于 12 月 24 日确认十二月申报已完成，12 月 28 日亲自确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。两项的通知细节、赛事终验和奖励状态待确认。[申报与验收清单](docs/competition/checklist.md)。
 
-Lab 当前清单只声明 Rabbita，正式接入 Science 发布包仍待实施及复验。先安排正式接包与单图复验，再安排测量方法和其余模式，顺序见[后续规划](GOALS.md#后续规划)。
+Science 和 Lab 的 Mooncakes `0.1.0` 均已发布。12 月 28 日制定计划时，固定核对了 [Science `0b99240`](https://github.com/pu-007/gaborsight-science/commit/0b9924071357c73d8d44bb3274f80f2dfb5fb084) 和 [Lab `21268a5`](https://github.com/pu-007/gaborsight-lab/commit/21268a5d77cd5134c77cf6be3e0f4cadd141e6a5) 的主线内容。该版 Lab 清单只声明 Rabbita。下方保留首发和固定源码联验记录。
+
+首轮并行安排 Lab 接入 Science `0.1.0` 并复验单图、4K 局部输出，以及 Science 补三图布局与刺激。之后在 Lab 联调三图，再按依赖扩展模式和测量能力。应用反馈仍为 1/3。[阶段计划](GOALS.md#后续规划) · [基线与首项检查](tasks/active/GS-014.md)。
 
 ## 12 月 23 日验证记录
 
