@@ -57,6 +57,13 @@ Windows 原生 MoonBit 365 负责后续主开发，WSL Orca 用独立工作树�
 - 核对验收，读 [Science 验收矩阵](docs/competition/acceptance-matrix-science.md)、[Lab 验收矩阵](docs/competition/acceptance-matrix-lab.md)和[应用反馈](docs/feedback/README.md)。
 - 查设计与原始记录，读[文档地图](docs/README.md)和[只读 Archive](https://github.com/pu-007/gaborsight-archive)。
 
+## 故事与专题
+
+- [项目演进](docs/story/evolution.md)：从 TypeScript + Vue 到独立 Science 与 Lab 的十个阶段。
+- [工程案例](docs/cases/README.md)：最小反例、旧测试为何没发现、修复、防回归与仍存限制。
+- [协作方式](docs/collaboration.md)与[MoonBit 与 AI 原生开发](docs/moonbit/ai-native.md)：多 Agent、多工作树、官方 Skills 与跨平台验证。
+- [评审证据导航](docs/competition/evidence-navigation.md)：按四项评审维度和十分钟路径查找入口。
+
 ## English
 
 [Science](https://github.com/pu-007/gaborsight-science) is a standalone MoonBit library for visual psychophysics, with stimulus generation, simulated observers, and threshold estimation. [Lab](https://github.com/pu-007/gaborsight-lab) is the Rabbita browser application for five training modes, calibration, session recovery, and local history export. Both packages are published at 0.5.0. The 0.6.0 source candidates include full adaptive protocols for the Lab three-target and clear-image modes, alongside their four-trial demos. Longitudinal trends are planned.

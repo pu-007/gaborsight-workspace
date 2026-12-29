@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="660" viewBox="0 0 720 660" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">从失败样本到回归验证的流程</title>
+  <desc id="desc">观察与最小复现、区分缺陷或复核排除、失败样例转测试、修复与独立复算、防回归与持续维护。</desc>
+  <rect width="720" height="660" fill="#ffffff"/>
+  <text x="32" y="34" font-size="20" font-weight="700" fill="#111827">从失败样本到回归验证</text>
+  <text x="32" y="56" font-size="13" fill="#4b5563">区分已修复缺陷、设计限制与复核后排除的疑点；没有可复跑证据的步骤只记为未验证。</text>
+
+  <rect x="40" y="76" width="640" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="58" y="102" font-size="15" font-weight="700" fill="#111827">① 观察与最小复现</text>
+  <text x="58" y="124" font-size="13" fill="#374151">记录日期、版本、环境、输入、预期与实际；缩到最小触发条件并保存原始证据</text>
+
+  <line x1="360" y1="142" x2="360" y2="158" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,154 368,154 360,165" fill="#94a3b8"/>
+
+  <rect x="40" y="166" width="640" height="82" rx="10" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="58" y="192" font-size="15" font-weight="700" fill="#111827">② 判定：缺陷、设计限制，还是复核后排除</text>
+  <text x="58" y="214" font-size="13" fill="#374151">缺陷：实现与规格/不变量不符；设计限制：方案本身的测量或能力边界；</text>
+  <text x="58" y="235" font-size="13" fill="#374151">复核排除：原疑点经推导为合理状态或文档歧义 → 澄清定义与测试，不虚构修复</text>
+
+  <line x1="360" y1="248" x2="360" y2="264" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,260 368,260 360,271" fill="#94a3b8"/>
+
+  <rect x="40" y="272" width="640" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="58" y="298" font-size="15" font-weight="700" fill="#111827">③ 先写会失败的测试或反例</text>
+  <text x="58" y="320" font-size="13" fill="#374151">黑盒边界、非法输入、负对照与精确参考；记录旧版本失败、错误类型与未覆盖前提</text>
+
+  <line x1="360" y1="338" x2="360" y2="354" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,350 368,350 360,361" fill="#94a3b8"/>
+
+  <rect x="40" y="362" width="640" height="70" rx="10" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="58" y="388" font-size="15" font-weight="700" fill="#111827">④ 修复与独立复算</text>
+  <text x="58" y="410" font-size="13" fill="#374151">作者最小修改；独立复核在隔离树固定 SHA 复跑；数值、证明与浏览器证据分开判断</text>
+
+  <line x1="360" y1="432" x2="360" y2="448" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,444 368,444 360,455" fill="#94a3b8"/>
+
+  <rect x="40" y="456" width="640" height="74" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="58" y="482" font-size="15" font-weight="700" fill="#111827">⑤ 防回归、留证与交付</text>
+  <text x="58" y="504" font-size="13" fill="#374151">把最小样例加入窄测试、CI、证明契约或视觉断言；记录命令、SHA、结果与仍存限制</text>
+  <text x="58" y="521" font-size="12" fill="#6b7280">删除旧证据或改变规则前先确认替代入口与负责人批准</text>
+
+  <path d="M 40 500 L 20 500 L 20 109 L 40 109" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="36,102 46,109 36,116" fill="#94a3b8"/>
+  <text x="16" y="300" font-size="11" fill="#6b7280" text-anchor="middle" transform="rotate(-90 16 300)">同类问题复发时重开记录并补规则或自动化</text>
+
+  <text x="40" y="584" font-size="12" fill="#4b5563">例：阶梯连对计数、空间单位、校准字段一致性、导出单字段负例、benchmark 字段校验、历史 epoch 语义澄清。</text>
+  <text x="40" y="606" font-size="12" fill="#4b5563">每个案例的实际输入、根因、回归入口和剩余限制见工程案例集；完整规则见问题簿与独立审查规范。</text>
+  <text x="40" y="630" font-size="12" fill="#6b7280">流程不保证没有新缺陷；它保证失败不被静默跳过、不把未验证写成通过。</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="610" viewBox="0 0 720 610" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">多 Agent 分工与检查边界</title>
+  <desc id="desc">负责人、实现、独立工程复核、浏览器视觉复核、数值独立复算、跨仓依赖验收六类职责及各自产出。</desc>
+  <rect width="720" height="610" fill="#ffffff"/>
+  <text x="32" y="34" font-size="20" font-weight="700" fill="#111827">多 Agent 分工与检查边界</text>
+  <text x="32" y="56" font-size="13" fill="#4b5563">任务说明只带必要上下文：目标、范围、输入、预期、版本与复跑命令；实现者不自审。</text>
+
+  <rect x="30" y="74" width="660" height="66" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <rect x="30" y="74" width="8" height="66" rx="4" fill="#6b7280"/>
+  <text x="54" y="99" font-size="15" font-weight="700" fill="#111827">负责人 · 任务拆分与主线核对</text>
+  <text x="54" y="120" font-size="13" fill="#374151">固定基线 SHA、划分工作树与唯一写入者、安排独立复核、汇总未验项与风险</text>
+  <text x="670" y="99" font-size="11" fill="#6b7280" text-anchor="end">产出：任务边界、交付记录</text>
+
+  <rect x="30" y="150" width="660" height="66" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="30" y="150" width="8" height="66" rx="4" fill="#0072b2"/>
+  <text x="54" y="175" font-size="15" font-weight="700" fill="#111827">实现者 · 窄范围修改</text>
+  <text x="54" y="196" font-size="13" fill="#374151">先写最小失败样例或可执行规格，再做最小修复；提交差异、命令、反例与未验项</text>
+  <text x="670" y="175" font-size="11" fill="#6b7280" text-anchor="end">产出：提交 SHA、测试结果</text>
+
+  <rect x="30" y="226" width="660" height="66" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <rect x="30" y="226" width="8" height="66" rx="4" fill="#009e73"/>
+  <text x="54" y="251" font-size="15" font-weight="700" fill="#111827">独立工程复核 · 固定提交只读复算</text>
+  <text x="54" y="272" font-size="13" fill="#374151">先按规格推导预期，再读实现；在隔离树执行测试、证明与负对照，不修改作者树</text>
+  <text x="670" y="251" font-size="11" fill="#6b7280" text-anchor="end">产出：通过/需修改/未验证</text>
+
+  <rect x="30" y="302" width="660" height="66" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <rect x="30" y="302" width="8" height="66" rx="4" fill="#d55e00"/>
+  <text x="54" y="327" font-size="15" font-weight="700" fill="#111827">浏览器视觉复核 · 无头实际操作与读图</text>
+  <text x="54" y="348" font-size="13" fill="#374151">在 WSL/Linux 无头 Chromium 中真实按键、点击、下载；原尺寸打开截图并记录焦点/视口</text>
+  <text x="670" y="327" font-size="11" fill="#6b7280" text-anchor="end">产出：截图、事件、图像结论</text>
+
+  <rect x="30" y="378" width="660" height="66" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="30" y="378" width="8" height="66" rx="4" fill="#0072b2"/>
+  <text x="54" y="403" font-size="15" font-weight="700" fill="#111827">数值独立复算 · 独立实现路径</text>
+  <text x="54" y="424" font-size="13" fill="#374151">用 Python 标准库或精确分数重算几何、光度、阈值与导出字段；先定容差和负例</text>
+  <text x="670" y="403" font-size="11" fill="#6b7280" text-anchor="end">产出：误差、反例、独立结论</text>
+
+  <rect x="30" y="454" width="660" height="66" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <rect x="30" y="454" width="8" height="66" rx="4" fill="#7c3aed"/>
+  <text x="54" y="479" font-size="15" font-weight="700" fill="#111827">跨仓依赖验收 · 发布包与下游</text>
+  <text x="54" y="500" font-size="13" fill="#374151">干净检出解析 Mooncakes 包，核对版本、摘要与包清单；空消费者安装并复验旧记录</text>
+  <text x="670" y="479" font-size="11" fill="#6b7280" text-anchor="end">产出：安装与构建证据</text>
+
+  <text x="32" y="552" font-size="12" fill="#4b5563">明确边界让确定性较强的检查（格式、链接、固定命令复跑）可独立分派；复杂设计、数值与视觉判断需由对应能力承担。</text>
+  <text x="32" y="572" font-size="12" fill="#6b7280">本项目未测量成本节省比例，也不据此比较模型优劣；本地配置、账号和会话细节不进入公开文档。</text>
+</svg>
