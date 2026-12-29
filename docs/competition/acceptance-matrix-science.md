@@ -77,7 +77,7 @@
 - **提交**：`284b576c13068450c96239e372fb14b1d5f79c07`。
 - **复现命令**：`moon test --target js --deny-warn`、`moon test --target all --deny-warn`（Linux WSL/CI）；Windows 在 `vcvars64.bat` 环境执行 `moon build --target native`、`moon test --target native --deny-warn`、`moon run examples/generate_stimulus --target native | python validation/frame.py`；`moonx validation/prove.mbtx`（Linux/WSL）；`for t in native js wasm wasm-gc; do moon run examples/benchmark --target $t | python3 validation/benchmark.py; done`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-science/actions>。
-- **仍存问题**：`moon prove` 在 Windows 原生工具链上于目标开始前报 harness 异常 `Unix.Unix_error(Unix.EINVAL, "mkdir", "\\\\?")`（报告 `result=harness_error`、0 目标；换短目标目录同样），证明仍只能在 Linux/WSL 与 CI 运行；新增对比敏感度未加入独立 Python 对照（仅平凡倒数）。此前因无 MSVC 未运行 Windows native、未重测三端 benchmark 的记录已由本轮实测取代。
+- **仍存问题**：证明按设计在 Linux/WSL 与 CI 运行（2026-12-29 WSL RC3 `moonx validation/prove.mbtx` 22 目标通过）；Windows 原生 `moon prove` 在当前工具链上于目标开始前报 harness 异常 `Unix.Unix_error(Unix.EINVAL, "mkdir", "\\\\?")`（报告 `result=harness_error`、0 目标；换短目标目录同样），不作为 Windows 验收要求。新增对比敏感度未加入独立 Python 对照（仅平凡倒数）。此前因无 MSVC 未运行 Windows native、未重测三端 benchmark 的记录已由本轮实测取代。
 - **解决办法**：Windows native 已安装 MSVC（Visual Studio Build Tools 2026 / MSVC `14.52.37025` / Windows SDK `10.0.26100.0`）复跑通过；`moon prove` 等待工具链修复或继续在 Linux/WSL/CI 执行；在 CI 同提交核对四端。
 - **验收条件**：目标平台上 `moon test --target all --deny-warn` 与证明、Python 复算全部通过并留下记录。
 

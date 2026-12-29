@@ -14,7 +14,7 @@
 
 在 Science 根用 `moonbit-proof`。先确认目标包的 `moon.pkg` 有 `proof_enabled = true`，`z3 --version` 能找到求解器。使用 `uv tool install z3-solver==4.15.4.0` 或在虚拟环境用 pip 安装相同版本。缺失求解器时编译仍可能通过。
 
-Windows 原生（2026-12-29，MSVC `14.52.37025`，Z3 `4.15.4`）：`moon test --target native --deny-warn` 已通过，但 `moon prove` 在 `moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9` 上对每个包都在开始目标前报 harness 异常 `Unix.Unix_error(Unix.EINVAL, "mkdir", "\\\\?")`，报告 `result=harness_error`、0 目标；改用相对短目标目录（`--target-dir p1`）结果相同。证明结果仍只来自 Linux/WSL 与 CI。
+Windows 原生（2026-12-29，MSVC `14.52.37025`，Z3 `4.15.4`）：`moon test --target native --deny-warn` 已通过，但 `moon prove` 在 `moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9` 上对每个包都在开始目标前报 harness 异常 `Unix.Unix_error(Unix.EINVAL, "mkdir", "\\\\?")`，报告 `result=harness_error`、0 目标；改用相对短目标目录（`--target-dir p1`）结果相同。证明结果仍只来自 Linux/WSL 与 CI；形式化证明不要求 Windows 原生提供，Windows 上的构建与运行测试不依赖它。2026-12-29 在 WSL RC3（`moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`，Z3 4.15.4）复跑 `moonx validation/prove.mbtx`：frame 18 + staircase 2 + two_interval 2 = 22 目标通过。
 
 ```sh
 moon check staircase --deny-warn
