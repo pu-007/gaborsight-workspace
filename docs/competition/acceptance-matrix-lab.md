@@ -4,6 +4,8 @@
 
 核对日期：2026-12-29。上一轮独立验收基线为 `6a0af3a53544777565f03f71097143f8ec5e6a0e`（0.5.0 已发布）；本轮主线提交 `7f79b5ec87d79484625a5f257cc7ad316442d492` 修复单图/移图题量说明并由协议配置统一生成说明，新增三图与清晰图像完整自适应实验模式（与四题演示隔离）；后续 `c31eab0` / `d6de0f9f3047cf93292082915211d1dbbbfbb128` 把完整模式两档视口无头流程、实际下载、独立复算、篡改拒绝与截图纳入仓库脚本和 CI。此后 P0 修复提交 `3d923a58f32c97084dcc6354e58cfda80b2c5ad0`（同提交 CI [52532320831](https://github.com/pu-007/gaborsight-lab/actions/runs/52532320831) 成功）补齐完整导出字段、单字段负例、未校准阶段与校准批次语义；P1 提交 `55641036995fc7511dfeb637483b71d7754e5d2c` 与 `17271d44d1eca7e8c30133022195ef3247182ad2`（当前 HEAD，同提交 CI [52538611280](https://github.com/pu-007/gaborsight-lab/actions/runs/52538611280) 成功）扩展到四完整模式两档视口、中断/零有效/最大有效/重复按键边界和禁用控件视觉区分。`moon.mod` 版本为未发布的 `0.6.0` 候选。已发布最新版本仍为 Mooncakes `0.5.0`。以下每条区分「当前状态 / 证据 / 提交 / 复现命令 / 公开链接 / 仍存问题 / 解决办法 / 验收条件」。
 
+**P2 集成更新（2026-12-29，当前状态）。** Lab `main` 由 4 个 P2 分支（实验配置、长期历史中心、本地备份恢复、P2 质量矩阵）加集成修复更新到 `a7c861e5abd56699b3a636c6a0e132dc7e7817a9`。当前 0.6.0 候选：JS 测试 93/93，WSL 无头 Chromium 质量组 a11y/smoke/config/backup/tabs（`--expect-fixed`）/integration(A–E)/history/visual/resilience/cross-mode 全部通过，`clear_demo.py --combined` 三视口通过（旧单图夹具块由 CI 执行），文档本地链接 12 文件/157 条缺失 0。本轮修复跨标签覆盖/回滚/复活、自定义配置历史/备份身份、390×844 缓冲不足提示、焦点/禁用控件对比度等，并加入质量 CI（`quality.yml`：快速门禁、跨标签、集成、config/history/backup 模块与手动 full）。首次推送后修复 `tests/single-demo.mbtx` 对新增配置摘要 details/窄屏 512 提示的兼容（`de82929`）、`tests/triplet-browser.mbtx` 对异步停止保存和 360 窄屏 512 提示的兼容（`f31dece`），以及 `adopt_saved_trial` 在异步保存成功后再起算首帧请求时间、避免锁等待挤占帧延迟上限（`a7c861e`），均保持旧构建兼容；最终同提交 CI：[Lab 52584560658](https://github.com/pu-007/gaborsight-lab/actions/runs/52584560658) 与 [Lab quality 52584560305](https://github.com/pu-007/gaborsight-lab/actions/runs/52584560305) 均成功。仍未发布 0.6.0，未运行 release check/dry-run/publish；Lab 主线仍依赖注册表 Science 0.5.0。以下较早条目保留历史记录，与本节不一致处以本节为准。
+
 ## 阶段三九项标准
 
 ### 1. 以 MoonBit 为主要实现语言
@@ -33,7 +35,7 @@
 - **提交**：`17271d44d1eca7e8c30133022195ef3247182ad2`。
 - **复现命令**：`moon test --target js --deny-warn`（62 项）、`moon build --target js`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-lab/blob/main/docs/training.md>。
-- **仍存问题**：本轮完善了完整模式导出校验、未校准阶段、重复按键与四条完整协议边界；多会话筛选/日期筛选/趋势图/阶梯轨迹/JSON 导入/备份恢复仍未实现，长期报告仍需区分不可比协议；对比敏感度展示因依赖仍为已发布 0.5.0 而仅完成评估记录，未调用候选 API。
+- **仍存问题**：本轮完善了完整模式导出校验、未校准阶段、重复按键与四条完整协议边界；多会话筛选/日期筛选/趋势图/阶梯轨迹/JSON 导入/备份恢复已在 0.6.0 候选集成（历史中心 + 备份 v1）；长期报告仍需区分不可比协议；对比敏感度展示因依赖仍为已发布 0.5.0 而仅完成评估记录，未调用候选 API。
 - **解决办法**：在下一阶段扩展本地历史模型与导出复算，并为每种模式补真实截图、图注与重建步骤。
 - **验收条件**：声明的模式、状态和导出均可复现；未实现能力明确标为规划。
 
@@ -50,12 +52,12 @@
 
 ### 5. 持续集成覆盖检查、构建和测试
 
-- **状态**：满足基础要求，完整模式浏览器步骤待加入 CI。
+- **状态**：满足，质量矩阵门禁已入 CI。
 - **证据**：`.github/workflows/ci.yml` 包含 `moon fmt --check`、脚本格式检查、`moon check --deny-warn`、`moon build`、`moon test --deny-warn`、released Science 归档来源核验、`tests/preview.py`、单图/移图/拥挤/旧版本/三图/清晰图像浏览器回归与复算、证据清单与发布脚本测试。本轮两提交 push CI 均成功：[7f79b5e](https://github.com/pu-007/gaborsight-lab/actions/runs/52484692079) 与 [c31eab0](https://github.com/pu-007/gaborsight-lab/actions/runs/52488113517)（含新的完整模式浏览器、下载复算与篡改拒绝步骤）。
 - **提交**：`17271d44d1eca7e8c30133022195ef3247182ad2`。
 - **复现命令**：见 workflow；本地对应 `moon fmt --check && moon check --deny-warn && moon build && moon test --deny-warn` 与 WSL `python3 tests/preview.py`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-lab/blob/main/.github/workflows/ci.yml>。
-- **仍存问题**：CI 已包含四模式两档视口正常路径与单字段负例、四模式 1440×900 零有效/中断恢复/最大有效/重复按键边界；仍缺文档链接检查与跨标签并发测试。
+- **仍存问题**：CI 已包含四模式两档视口、边界、旧记录兼容、独立复算和备份参考检查；新增 `quality.yml` 覆盖快速门禁、跨标签（`--expect-fixed`）、A–E 集成、config/history/backup 模块浏览器回归；Lab 文档本地链接 12 文件/157 条缺失 0。
 - **解决办法**：在 Lab CI 增加文档链接检查；跨标签并发需要 storage 锁/冲突策略后再补双页测试。
 - **验收条件**：CI 覆盖格式、检查、构建、测试、浏览器回归、复算和文档检查，且无跳过步骤被当成通过。
 
@@ -75,10 +77,11 @@
 - **状态**：基本满足，仍有未覆盖矩阵。
 - **证据**：Windows 原生 JS `moon test --deny-warn` 62/62 通过（原 49 + 协议文案 3 + 完整模式 5 + P0/P1 新增 5）；WSL 隔离无头 Chromium 通过 `tests/preview.py`（预览与校准）和本轮完整模式 smoke（同源入口文本、校准、练习不落盘、首次正式作答写入 `gabor-sight:clear:full:v1:a:registry:<SHA>` 与 `gabor-sight:triplet_flanker_spacing_2ifc_full_v1:v1:a:registry:<SHA>`、阶梯配置与刺激条件字段）。此前版本新增 `tests/full_modes.py` 在两模式、两档视口（1440×900 DPR 1 与 1920×1080 DPR 2）中完成 7 次合成作答至 2 次反转停止、退出全屏、实际下载 JSON/CSV、独立 Python 重算阶梯/阈值/\(log10_sd\)/单位/校准与 CSV 行，并拒绝阈值与估计原因篡改；截图（1440×900 DPR 1，`docs/images/full-*.webp`）已由本地实际查看。既有单图/移图/拥挤/三图/清晰图像演示浏览器与复算基线保留在 CI；Lab CI [52488113517](https://github.com/pu-007/gaborsight-lab/actions/runs/52488113517)（c31eab0）与 [52492592752](https://github.com/pu-007/gaborsight-lab/actions/runs/52492592752)（d6de0f9，完整模式两档视口）均成功。
 - **P0/P1 增补证据（2026-12-29）**：JS 62/62；WSL 无头 Chromium 通过 `tests/full_modes.py`（四完整模式 × 1440×900 DPR 1 / 1920×1080 DPR 2，含未校准阶段、导出禁用与提示、独立字段/CSV 复算、JSON 与 CSV 单字段负例）和 `tests/full_mode_edges.py`（四模式 1440×900：退出全屏中断→重试同计划→再次中断→停止零有效导出；连续 12 次正确→`ValidTrialLimit`/`insufficient_reversals`/空阈值；同一应答连按两次只提交一次）。实际查看未校准入口与反转不足结果截图，确认阶段标签、探索性说明、禁用导出控件与历史列表可见；P0 提交 CI [52532320831](https://github.com/pu-007/gaborsight-lab/actions/runs/52532320831) 成功，P1/CSS 提交 CI [52538611280](https://github.com/pu-007/gaborsight-lab/actions/runs/52538611280) 成功。
-- **提交**：`17271d44d1eca7e8c30133022195ef3247182ad2`。
-- **复现命令**：`moon test --target js --deny-warn`；WSL `tests/preview.py`、`tests/full_modes.py <root> <dest> [--stamp ...]`、`tests/full_mode_edges.py <root> <dest> [--stamp ...]`；CI 中的 `tests/single-demo.mbtx`、`tests/modes-browser.mbtx`、`tests/triplet-browser.mbtx`、`tests/clear_demo.py` 等。
+- **P2 集成后（2026-12-29）**：`moon test --target js --deny-warn` 93/93（含配置/历史/备份契约与跨标签协调新增测试）；WSL 质量组全部通过（a11y、smoke、config、backup、tabs、integration A–E、history、visual、resilience、cross-mode），`clear_demo.py --combined` 三视口通过；`full_modes.py`、`full_mode_edges.py`、`preview.py` 复跑通过。实体设备、真实读屏与实体显示器多窗口焦点仍未验证；无头截图为合成数据。
+- **提交**：`a7c861e5abd56699b3a636c6a0e132dc7e7817a9`。
+- **复现命令**：`moon test --target js --deny-warn`；WSL `tests/quality_all.py <root> <dest> --stamp <stamp> --groups all`、`tests/clear_demo.py <root> <dest> --combined --stamp <stamp>`、`tests/preview.py`、`tests/full_modes.py <root> <dest> [--stamp ...]`、`tests/full_mode_edges.py <root> <dest> [--stamp ...]`；CI 中的 `tests/single-demo.mbtx`、`tests/modes-browser.mbtx`、`tests/triplet-browser.mbtx` 等。
 - **公开链接**：<https://github.com/pu-007/gaborsight-lab/blob/main/docs/testing.md>。
-- **仍存问题**：演示五模式的同源切换/槽隔离/失焦/超时/存储失败/旧版迁移/键盘焦点已有组合脚本；四个完整模式的正常反转（两档视口）与零有效/中断恢复/最大有效/重复按键（1440×900）已自动化，但跨标签并发仍未验证；读屏与实体设备亮度/视距/发光时间未验证。
+- **仍存问题**：演示五模式的同源切换/槽隔离/失焦/超时/存储失败/旧版迁移/键盘焦点已有组合脚本；四个完整模式的正常反转（两档视口）与零有效/中断恢复/最大有效/重复按键（1440×900）已自动化，跨标签并发已在 Linux 无头 Chromium 回归（含 `--expect-fixed` 与 A–E 集成）；真实屏幕阅读器、实体设备亮度/视距/发光时间和实体显示器多窗口焦点仍未验证。
 - **解决办法**：扩展组合脚本覆盖两档视口与其余故障场景并保存证据清单；未覆盖条件继续标为未验证。
 - **验收条件**：核心故障矩阵都有可复跑测试与最小失败样本记录，不把未验证写成通过。
 
@@ -86,7 +89,7 @@
 
 - **状态**：已发布 0.5.0；0.6.0 候选待授权。
 - **证据**：`pu-007/gaborsight-lab@0.5.0` 已发布（100 文件，SHA-256 `657243c7…`）；本轮 main 版本 `0.6.0` 尚未发布，未执行 dry-run/publish。0.5.0 包依赖 Science 0.5.0，不含本轮完整实验模式。
-- **提交**：已发布源 `6a0af3a`；候选 `17271d4`。
+- **提交**：已发布源 `6a0af3a`；候选 `a7c861e`（未发布，未运行 release check/dry-run/publish）。
 - **复现命令**：`moonx scripts/release.mbtx verify 0.5.0`；发布前 `moonx scripts/release.mbtx check`（需授权后）。
 - **公开链接**：<https://mooncakes.io/docs/pu-007/gaborsight-lab>。
 - **仍存问题**：候选包尚未发布，公开安装包不包含本轮新增模式；发布前需核对包内容、依赖仍为已发布 Science 0.5.0 与完整 SHA。
@@ -108,7 +111,7 @@
 ### 工程深度与实现强度（25 分）
 
 - **已有证据**：五模式和独立方向协议均有完整会话状态机、校准、练习隔离、失败恢复、重放校验、本地历史和 JSON/CSV 导出；三图和清晰图像完整自适应测量与演示协议分离；P0/P1 补齐四模式导出字段独立复算与单字段负例、未校准/中断恢复/零有效/最大有效/重复按键边界，且实际读图确认阶段标签与禁用控件。
-- **缺口与计划**：长期历史筛选/趋势图、JSON 导入、跨会话可比性提示、UI 精修尚未完成；按真实用户流程补本地数据模型与可复算导出。
+- **缺口与计划**：配置预设/快照、历史筛选/详情/阶梯轨迹/趋势、导入只读、备份 v1 与跨标签协调已在 0.6.0 候选集成；真实纵向训练数据、外部导入格式扩展、无障碍人工复核与 UI 精修仍在后续。
 
 ### 技术贡献与攻关（25 分）
 
@@ -124,7 +127,7 @@
 ### 开发与验证能力（25 分）
 
 - **已有证据**：由独立复核发现的题量文案、未校准「会话进行中」、完整导出字段校验不足与校准批次语义出发，逐项复现并建立可复跑正例/单字段负例（`tests/full_mode_reference.py`）、状态机用例和浏览器边界脚本；CI 覆盖格式、严格检查、构建、62 项测试、浏览器回归与复算，保留旧演示兼容。
-- **缺口与计划**：四完整模式无头流程、下载复算与边界矩阵已入 CI；仍缺文档链接检查、跨标签并发验证、读屏与实机环境；Windows native 不适用（Lab 只支持 JS）。
+- **缺口与计划**：完整模式无头流程、下载复算、边界、配置/历史/备份、跨标签与 A–E 集成回归已入 CI；文档本地链接检查已建立；真实读屏与实机环境仍缺；Windows native 不适用（Lab 只支持 JS）。
 
 ## 仍待负责人确认
 

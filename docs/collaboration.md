@@ -62,7 +62,7 @@ MoonBit 官方 Skills 的具体职责、类型/错误/测试对协作的作用�
 
 - **Windows 原生 MoonBit 365**：Git for Windows 与原生 MoonBit 工具链，负责后续主开发；Science 的 native 构建与测试在 MSVC x64 开发环境执行（先核对 `cl.exe`、`link.exe`），并运行四端测试、示例与 benchmark。
 - **WSL / Linux**：在无显示、隔离上下文的无头 Chromium 中操作和读图；`moon prove` 与 Z3 在 Linux 上运行；Lab 仅支持 JS 目标，浏览器验收固定使用 Linux 可执行文件。
-- **Linux CI**：Workspace 检查脚本语法、Skills 幂等和 Markdown 相对链接；Science 检查格式、严格编译、四端测试、接口差异、证明、独立复算、打包与发布脚本回归；Lab 检查 JS 测试、浏览器回归、下载复算与旧记录兼容。CI 不覆盖的实机屏幕、亮度、读屏与跨标签并发继续标为未验证。
+- **Linux CI**：Workspace 检查脚本语法、Skills 幂等和 Markdown 相对链接；Science 检查格式、严格编译、四端测试、接口差异、证明、独立复算、打包与发布脚本回归；Lab 检查 JS 测试、浏览器回归、下载复算与旧记录兼容。Lab 质量工作流已在 Linux 无头 Chromium 中运行跨标签并发、集成验收、实验配置、历史中心和备份恢复回归；实机屏幕、亮度、读屏和实体显示器上的多窗口焦点/键盘操作继续按未验证记录。
 - **发布包与源码预演分开**：源码组合可在独立副本锁定两个提交预演；正式交付必须核对 Mooncakes 发布、空消费者安装与下游实际构建，不把预演写成已安装。
 
 ## 从失败样本到回归

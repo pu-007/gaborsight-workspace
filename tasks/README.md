@@ -4,7 +4,7 @@
 
 ## 当前队列
 
-[GS-014 多模式阶段](active/GS-014.md#三模式候选与-windows-迁移)记录 Lab 正式接包单图、三模式候选和视觉合入阻断。后续交给 Windows 原生 MoonBit 365。[接手提示词](../docs/moonbit365-handoff.md#windows-原生开发环境) · [阶段计划](../GOALS.md#后续规划)。
+[GS-014 多模式阶段](active/GS-014.md#三模式候选与-windows-迁移)记录 Lab 正式接包单图、三模式候选和视觉合入阻断。2026-12-29 的 [P2 集成与联合验收](active/GS-014.md#p2-集成与联合验收) 记录配置/历史/备份/质量分支合并、跨标签与自定义配置修复、三仓最终提交与验证边界。后续交给 Windows 原生 MoonBit 365。[接手提示词](../docs/moonbit365-handoff.md#windows-原生开发环境) · [阶段计划](../GOALS.md#后续规划)。
 
 ## 12 月 23 日历史入口
 

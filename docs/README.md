@@ -6,7 +6,8 @@
 |---|---|---|
 | 当前状态与下一阶段 | [阶段状态](../GOALS.md#当前阶段验收) · [后续规划](../GOALS.md#后续规划) | [单图源码复验](../tasks/active/GS-012.md#从练习到分频结果) · [应用反馈](feedback/README.md) · [申报记录](competition/README.md) |
 | 准备申报素材 | [BioSeqs 参考、MoonBit 与 Orca 工程实例](competition/brief.md) | [十二月规则](competition/checklist.md) |
-| 准备赛事验收 | [Science 验收矩阵](competition/acceptance-matrix-science.md) · [Lab 验收矩阵](competition/acceptance-matrix-lab.md) | 2026-12-29 续作 |
+| 准备赛事验收 | [Science 验收矩阵](competition/acceptance-matrix-science.md) · [Lab 验收矩阵](competition/acceptance-matrix-lab.md) | 2026-12-29 P2 集成 |
+| P2 跨模块集成与验收 | [任务记录 P2 集成与联合验收](../tasks/active/GS-014.md#p2-集成与联合验收) · [Lab 配置](https://github.com/pu-007/gaborsight-lab/blob/main/docs/experiment-configuration.md) · [历史中心](https://github.com/pu-007/gaborsight-lab/blob/main/docs/history.md) · [备份恢复](https://github.com/pu-007/gaborsight-lab/blob/main/docs/backup-and-restore.md) | [P2 质量矩阵](https://github.com/pu-007/gaborsight-lab/blob/main/docs/quality-matrix.md) · [进度](../PROGRESS.md#p2-分支集成与联合验收--12-月-29-日) |
 | 刚接触项目，为什么四个仓库 | [条纹、间距与术语图解](project/README.md) → [范围决策](decisions/README.md) | [版本清单](../repositories.tsv) |
 | 想理解项目为什么这样演进 | [项目演进](story/evolution.md) → [工程案例](cases/README.md) | [评审证据导航](competition/evidence-navigation.md) |
 | 用 MoonBit / AI Agent 协作开发 | [官方 Skills 与 AI 原生开发](moonbit/ai-native.md) → [协作方式](collaboration.md) | [官方技能安装](moonbit/skills.md) |

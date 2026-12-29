@@ -22,11 +22,11 @@ Lab 早期的单图演示答完四题，能回看逐次对比度，却没有可�
 
 ## 已经可以使用的功能
 
-- **Science** 可生成刺激、模拟会话、拟合心理测量曲线，并在 Native、JS、Wasm 和 Wasm GC 上运行。[英文文档](https://github.com/pu-007/gaborsight-science/blob/main/docs/README.md) · [中文文档](https://github.com/pu-007/gaborsight-science/tree/main/docs/zh-CN)
-- **Lab** 可做全屏校准、练习和正式作答，恢复中断的会话，在当前浏览器回看历史并下载 JSON/CSV。三图和清晰图像的完整自适应协议在主线候选中各有独立入口，四题演示仍使用原协议。拥挤方向识别是拥挤模式下的独立协议。[Lab 首页](https://github.com/pu-007/gaborsight-lab#readme) · [协议与操作](https://github.com/pu-007/gaborsight-lab/blob/main/docs/training.md)
+- **Science** 可生成刺激、模拟会话、拟合心理测量曲线，并在 Native、JS、Wasm 和 Wasm GC 上运行；提供四端帧生成 benchmark、内存测量与独立 NumPy 审计，并附带两个可独立构建的消费者示例（项目提供，不是第三方采用）。[英文文档](https://github.com/pu-007/gaborsight-science/blob/main/docs/README.md) · [中文文档](https://github.com/pu-007/gaborsight-science/tree/main/docs/zh-CN) · [独立消费者](https://github.com/pu-007/gaborsight-science/blob/main/docs/independent-consumers.md)
+- **Lab** 可做全屏校准、练习和正式作答，恢复中断的会话，在当前浏览器回看历史并下载 JSON/CSV；三图和清晰图像的完整自适应协议与四题演示各有独立入口，拥挤方向识别是独立协议。本轮集成加入实验配置预设与不可变 `config_snapshot`、历史中心（筛选、单次详情与阶梯轨迹、多次趋势与条件对照、长期归档和导入只读记录）、本地备份 v1（导出、预览、导入、隔离与回滚），以及跨标签保存冲突保护。[Lab 首页](https://github.com/pu-007/gaborsight-lab#readme) · [协议与操作](https://github.com/pu-007/gaborsight-lab/blob/main/docs/training.md) · [历史中心](https://github.com/pu-007/gaborsight-lab/blob/main/docs/history.md) · [备份与恢复](https://github.com/pu-007/gaborsight-lab/blob/main/docs/backup-and-restore.md)
 - **发布与源码**分别核对。两仓 Mooncakes 最新均为 0.5.0，两仓主线为 0.6.0 候选，Lab 主线仍依赖 Science 0.5.0。复验以清单中的提交与对应 CI 为准。[Science 包](https://mooncakes.io/docs/pu-007/gaborsight-science@0.5.0) · [Lab 包](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.5.0) · [复验基线](repositories.tsv) · [发布记录](docs/engineering/release.md)
 
-接下来补齐跨模式故障复验。长期历史筛选、趋势与 JSON 导入仍在规划。要比较不同日期的阈值，需要知道协议、算法版本、单位和校准条件是否一致。软件回归使用合成输入，实际亮度、发光时序和临床有效性仍待验证。项目供研究、教学和训练辅助，不能替代专业诊疗。[当前进度和证据](PROGRESS.md) · [阶段目标与历史安排](GOALS.md)
+本轮完成了实验配置、历史中心、本地备份与跨标签协调的跨模块集成：Lab 的 93 项 JS 测试、五个集成验收场景（配置→实验→历史、多次实验趋势、备份恢复、跨标签恢复、旧版本兼容）以及质量矩阵中的跨模式、故障恢复、跨标签、可访问性、多视口和模块浏览器回归均在 WSL 无头 Chromium 中复跑通过；Science 在 WSL RC3 下四端各 139 项测试、22 个证明目标、独立帧审计、benchmark 与独立消费者检查通过。跨标签回归为同一 Linux 无头 Chromium 的并发上下文，不等同实体显示器上的多窗口人工验证；真实亮度、发光时序、读屏和临床有效性仍待验证。软件回归使用合成输入，项目供研究、教学和训练辅助，不能替代专业诊疗。[当前进度和证据](PROGRESS.md) · [阶段目标与历史安排](GOALS.md)
 
 ## 本地复现
 
@@ -66,8 +66,8 @@ Windows 原生 MoonBit 365 负责后续主开发，WSL Orca 用独立工作树�
 
 ## English
 
-[Science](https://github.com/pu-007/gaborsight-science) is a standalone MoonBit library for visual psychophysics, with stimulus generation, simulated observers, and threshold estimation. [Lab](https://github.com/pu-007/gaborsight-lab) is the Rabbita browser application for five training modes, calibration, session recovery, and local history export. Both packages are published at 0.5.0. The 0.6.0 source candidates include full adaptive protocols for the Lab three-target and clear-image modes, alongside their four-trial demos. Longitudinal trends are planned.
+[Science](https://github.com/pu-007/gaborsight-science) is a standalone MoonBit library for visual psychophysics, with stimulus generation, simulated observers, and threshold estimation. [Lab](https://github.com/pu-007/gaborsight-lab) is the Rabbita browser application for five training modes, calibration, session recovery, experiment configuration, a local history center with trends and read-only imports, backup/restore, and JSON/CSV export. Both packages are published at 0.5.0. The 0.6.0 source candidates include full adaptive protocols for the Lab three-target and clear-image modes alongside their four-trial demos, plus cross-tab save conflict protection.
 
-Run the fixed-seed [psychometric example](https://github.com/pu-007/gaborsight-science/blob/main/docs/examples.md) or [build Lab locally](https://github.com/pu-007/gaborsight-lab/blob/main/README.md#本地运行). The [verification baselines](repositories.tsv) and [progress log](PROGRESS.md) identify the commits and recorded checks. The software evidence uses synthetic responses. Display luminance, emission timing, and clinical effectiveness remain unverified.
+Run the fixed-seed [psychometric example](https://github.com/pu-007/gaborsight-science/blob/main/docs/examples.md) or [build Lab locally](https://github.com/pu-007/gaborsight-lab/blob/main/README.md#本地运行). The [verification baselines](repositories.tsv) and [progress log](PROGRESS.md) identify the commits and recorded checks. The software evidence uses synthetic responses. Display luminance, emission timing, screen-reader use, physical multi-window focus, and clinical effectiveness remain unverified.
 
 [MIT](LICENSE)
