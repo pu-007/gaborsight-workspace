@@ -56,13 +56,14 @@ moonx scripts/release.mbtx verify VERSION
 
 ## 版本计划
 
-下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`；Lab 主线仍依赖 `0.1.0`，正式依赖接入与其余模式按[阶段目标](../../GOALS.md#后续规划)推进。[当前接包与复验](../../tasks/active/GS-014.md#lab-接包与单图复验)。
+下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`，Lab `b53ca07` 已接入并在同提交 CI 中通过五模式浏览器回归；Science `0.3.0` 已发布确定性阶梯会话与阈值估计，Lab `77917bc` 已接入并通过反馈 02 复测与同提交 CI，待发布 Lab `0.3.0`。后续模式按[阶段目标](../../GOALS.md#后续规划)推进。[当前接包与复验](../../tasks/active/GS-014.md#lab-接包与单图复验)。
 
 | 候选版本 | 独立价值 | 下游验收 |
 |---|---|---|
 | 0.1.0（已发布） | 显示几何、对比度、基础刺激生成、阶梯单步与两时段计划 | Lab 0.1.0 提供首发预览。接包后的单图从 Lab Git 构建运行 |
-| 0.2.0（已发布） | 多目标布局、局部布局与对比度配对 | Lab 接入后以注册表依赖运行三图与清晰图像，覆盖旧历史与失败恢复 |
-| 0.3.0 或后续 | 阶梯会话与阈值估计、条件控制、侧翼、对比度与偏移、视标阵列、恢复和导出 | 反馈 02/03 闭环、五模式逐一验证，断点前后一致、数据复算 |
+| 0.2.0（已发布） | 多目标布局、局部布局与对比度配对 | Lab `b53ca07` 接入后以注册表依赖运行单图、三图与清晰图像，覆盖旧历史与失败恢复 |
+| 0.3.0（已发布） | 确定性几何阶梯会话、显式停止原因与阈值估计 | Lab `77917bc` 单图阈值路径接入，反馈 02 同条件 2/4 cpd 复测与合成估计会话通过；Lab 0.3.0 待发布 |
+| 0.4.0 或后续 | 条件控制、移图、拥挤、恢复和导出扩展 | 反馈 02/03 闭环、五模式逐一验证，断点前后一致、数据复算 |
 | 后续 | 汇总验证与接口整理 | 用新环境从发布包复现 |
 
 `moon.mod` 中的版本是开发目标。每次升级独立决定是否需要更高版本。补丁用于兼容修复，0.x 的不兼容修改至少提高次版本并附迁移步骤。参数物理含义改变也算行为变化。数据格式和协议单独带版本。
@@ -95,3 +96,18 @@ moonx scripts/release.mbtx verify VERSION
 - 发布后独立只读核对：`moon view pu-007/gaborsight-science --versions --json` 列出 0.2.0；`moon view …@0.2.0 --json` 的 checksum 与上述一致、`license=MIT`、`yanked=false`。新临时消费者执行 `moon add pu-007/gaborsight-science@0.2.0`、`moon tree --json` 解析为 registry 0.2.0，`.mooncakes` 下 166 个文件一致。
 - 候选 ZIP 在两个平台字节数不同（Windows `moon package` 468,745 字节，RC3 Linux 472,833 字节），服务端回查摘要与 RC3 Linux 候选一致；这是平台打包差异，未改内容清单。
 - 本次未创建 Git 标签、GitHub Release 或部署站点；Lab 正式依赖仍为 0.1.0，接入 0.2.0 需在 Lab 单独提交并验证。
+
+## Science 0.3.0 发布 · 2026-12-29
+
+| 项 | 记录 |
+| --- | --- |
+| 模块与版本 | [`pu-007/gaborsight-science@0.3.0`](https://mooncakes.io/docs/pu-007/gaborsight-science@0.3.0) |
+| 源提交与 CI | [af3f6548466c13a05e175d522f3a68bdeac87b43](https://github.com/pu-007/gaborsight-science/tree/af3f6548466c13a05e175d522f3a68bdeac87b43) · [52351510576](https://github.com/pu-007/gaborsight-science/actions/runs/52351510576) |
+| 发布时间 | 2026-12-29 01:54（北京时间；注册表 `created_at` 为 2026-12-28T17:54:14Z） |
+| 注册表摘要 | 173 个文件，SHA-256 `b2720daf8f7039d9089de9b42853895a8cc9546b0e77491ce6d83daa5cf19596`，MIT，未弃用；版本列表含 0.1.0、0.2.0 与 0.3.0 |
+| 环境 | WSL Arch Linux，隔离 MoonBit RC3 与 Z3 4.15.4；`HOME=/home/pu` 保留 `pu-007` 登录 |
+
+- 候选从 `work/science-estimate` 线性合并到主线：包含 0.2.0 之后的阶梯会话与估计提交（`949f7fa`、`bfb6007`）、将数组/循环改为可翻译增量状态的证明修正 `1e73aeb`、版本与文档提交 `c33efc6` 和 `af3f654`。四端各 116/116，`examples/staircase_session` 经独立 Python 参考复核（阈值 `0.3535533905932738`，log10 SD `0.2128603512745581`，最大绝对误差 `2.78e-17`），RC3 + Z3 下完整 `moonx scripts/release.mbtx check` 退出码 0；候选 ZIP 173 条目、493,797 字节。
+- 授权后运行 `dry-run 0.3.0 af3f654…` 返回 `Mooncakes preflight returned HTTP 202 Accepted.`，再执行 `publish 0.3.0 af3f654… --confirm-publish`：预检 202、正式响应 200、回查摘要与候选一致，脚本在临时消费者中安装并运行间距示例。
+- 发布后 `moon view pu-007/gaborsight-science@0.3.0 --json` 核对 checksum `b2720daf…`、`license=MIT`、`yanked=false`、`created_at=2026-12-28T17:54:14.819682+00:00`；版本列表同时列出 0.1.0、0.2.0、0.3.0。
+- 未创建 Git 标签、GitHub Release 或部署站点；Lab 0.3.0 依赖升级与反馈 02 复测仍在进行。

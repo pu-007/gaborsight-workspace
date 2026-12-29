@@ -14,13 +14,15 @@
 - Science 三图与配对能力已有主线源码。Lab 联合候选通过独立工程复核，视觉发现停止会话后历史焦点在首屏外，修复和复验阻断合入。[候选证据](tasks/active/GS-014.md#三模式候选与-windows-迁移)。
 - Windows 原生分支 `continue/lab-focus` 提交 `76f97a1` 已修复停止后历史焦点不可见，五模式两档与键盘历史/下载、返回隔离、普通单图及组合验收复算通过；已通过独立工程与视觉复核（无阻断），待与恢复验收分支一起合入。[复测记录](tasks/active/GS-014.md)。
 - 恢复验收分支 `work/lab-recovery` 提交 `0404b84` 补齐五模式失败/恢复浏览器流程与两槽下载复算，Windows 原生与 WSL 复跑通过，并通过独立工程复核（无阻断）；已快进推送 Lab `main` 到 `0404b84`，同提交 CI [52332548603](https://github.com/pu-007/gaborsight-lab/actions/runs/52332548603) 成功。[复核与恢复验收](tasks/active/GS-014.md#独立复核恢复验收与-science-020-候选)。
-- Science `0.2.0` 已发布（2026-12-29 01:38 北京时间）：源提交 `f2a2544`、同提交 CI [52346547076](https://github.com/pu-007/gaborsight-science/actions/runs/52346547076)、注册表摘要 `303d302d…`、166 个文件；预检 202、正式上传 200、临时消费者安装与独立 `moon view` 回查通过。Lab 正式依赖仍为 0.1.0，下一步升级并验证。[发布记录](docs/engineering/release.md#science-020-发布--2026-12-29)。
-- 反馈 02：Science 分支 `work/science-estimate` 提交 `bf70549` 与 `f858bc6` 已实现几何阶梯会话、显式停止原因与阈值估计，独立复核通过（非阻断边缘问题已修补），四端各 116/116 与独立 Python 复算通过；未推送，Lab 同条件 2 cpd/4 cpd 复测与满足估计条件的合成会话待做。[反馈记录](tasks/active/GS-014.md#反馈-02-阶梯会话与阈值估计)。
+- Science `0.2.0` 已发布（2026-12-29 01:38 北京时间）：源提交 `f2a2544`、同提交 CI [52346547076](https://github.com/pu-007/gaborsight-science/actions/runs/52346547076)、注册表摘要 `303d302d…`、166 个文件；预检 202、正式上传 200、临时消费者安装与独立 `moon view` 回查通过。[发布记录](docs/engineering/release.md#science-020-发布--2026-12-29)。
+- Lab `b53ca07` 将依赖升级为 Science `0.2.0`，普通构建启用三图与清晰图像，五模式恢复/历史验收和独立复算通过，同提交 CI [52352107043](https://github.com/pu-007/gaborsight-lab/actions/runs/52352107043) 成功。[接入提交](tasks/active/GS-014.md#lab-接入-science-020)。
+- Science `0.3.0` 已发布（2026-12-29 01:54 北京时间）：源提交 `af3f654`、同提交 CI [52351510576](https://github.com/pu-007/gaborsight-science/actions/runs/52351510576)、注册表摘要 `b2720daf…`、173 个文件；包含确定性几何阶梯会话、停止原因、阈值估计与示例，预检 202、正式上传 200、消费者安装回查通过。[发布记录](docs/engineering/release.md#science-030-发布--2026-12-29)。
+- 反馈 02 已完成（2/3）：Lab `77917bc` 依赖 Science `0.3.0`，单图改用 `staircase.Session`/`Estimate`，保存配置、应答序列与 `Transition`，保留 0.1.0/0.2.0 只读入口并新增 0.2.0 浏览器回归；同条件 2 cpd/4 cpd 复测与满足估计条件的合成会话、独立重放和复核通过，同提交 CI [52432718927](https://github.com/pu-007/gaborsight-lab/actions/runs/52432718927) 成功。[反馈记录](docs/feedback/02-stop-estimate.md#2026-12-29-发布包复测与闭环)。
 
 ## 后续规划
 
 1. **完成三模式源码候选验收。** 焦点修订与恢复验收均通过独立复核，Lab `main` 已推送 `0404b84` 且同提交 CI 成功。
-2. **接入三模式的正式依赖。** Science `0.2.0` 已发布。Lab 在独立工作树把依赖升级到 `0.2.0`，让普通构建提供三图渲染与清晰图像配对，核对来源戳、旧历史、失败恢复和浏览器回归，再单独发布 Lab 次版本。
+2. **接入三模式的正式依赖。** Lab `b53ca07` 已把依赖升级到 Science `0.2.0` 并使普通构建启用全部五模式；Lab `77917bc` 再接入 Science `0.3.0` 的单图阶梯会话与阈值估计并关闭反馈 02，同提交 CI 成功。后续发布 Lab 0.3.0，再按反馈 03 推进多模式条件、回放与导出扩展。
 3. **按依赖扩展其余模式和测量。** 三图的多目标布局可复用于移图，增加垂直于排列轴的偏移变换与四向作答检查。清晰图像先固定明确来源的合成参考值，具备有效单图估计后再验证借用阈值的路径。拥挤依赖 Tumbling E 掩码、阵列布局及中心可选呈现，可独立验证。测量优先围绕第二轮的[停止规则与阈值估计](docs/feedback/02-stop-estimate.md)，之后按各协议需要扩展可配置阶梯、恒定刺激和分条件测量，用已知应答曲线与固定种子验证。按[反馈闭环](docs/feedback/README.md)记录库修订和 Lab 同条件复测，交付可独立运行的示例、回放、导出及[双语图版](docs/project/science-docs.md)。五种模式逐项验证后再推进长期训练编排和个人历史分析。
 
 ### 单图复验待核项
