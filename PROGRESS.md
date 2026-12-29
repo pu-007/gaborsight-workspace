@@ -6,6 +6,15 @@
 
 负责人于 12 月 24 日确认十二月申报已完成，12 月 28 日亲自确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。两项的通知细节、赛事终验和奖励状态待确认。[申报与验收清单](docs/competition/checklist.md)。
 
+## 完整实验模式与验收整理 · 12 月 29 日
+
+- **P0 题量与文案一致性。** Lab `7f79b5e` 新增 `cmd/web/protocol_copy.mbt`，单图/移图/拥挤/方向识别的「有效次数、反转停止、范围与步长」直接从 `SessionConfigRecord` 生成，三图与清晰图像四题演示统一显示「最多 4 次有效作答（演示协议）」。修复原 `main.mbt` 第 203、235 行附近单图/移图标成四道正式题的矛盾；新增 `protocol_copy_wbtest.mbt` 断言 12 次/2 反转与演示 4 次分离，JS 测试 52/52。历史证据保留，不重复修改旧焦点修复。
+- **P1 三图与清晰图像完整实验。** Lab `7f79b5e` 新增三个三图实验协议（中心对比度、侧翼间距、无侧翼匹配对照）与清晰图像实验（`clear_image_2ifc_full_v1`）：独立协议 ID、存储键、几何/线性 `staircase.Session`、反转 2/有效 12、阈值与缺失原因、JSON/CSV 字段均与四题演示隔离；完整模式经 Science 0.5.0 公共 API（`staircase.Session`、`ContrastPair`、`frame.generate_local_layout`）调用。新增 `full_modes_wbtest.mbt` 覆盖配置/键/文案、反转停止与阈值（中心对比度 √0.12≈0.346410、侧翼间距 √7.5≈2.738613λ、清晰图像 √0.128≈0.357771）、导出单位、重启恢复、篡改拒绝和零有效作答缺失；Windows JS 测试 57/57。WSL 隔离无头 Chromium 复跑 `tests/preview.py` 通过，并完成同源完整模式 smoke：入口文本、校准（401 CSS px/500 mm）、练习不落盘、首次正式作答写入 `gabor-sight:clear:full:v1:a:registry:<SHA>` 与 `gabor-sight:triplet_flanker_spacing_2ifc_full_v1:v1:a:registry:<SHA>`。文档更新至 `README`、`docs/training.md`、`three-target.md`、`clear-image.md`、`application.md`、`testing.md`、`docs/README.md`，版本候选升至 `0.6.0`。
+- **Science 科学能力。** Science `409e63f` 新增 `@photometry.contrast_sensitivity(threshold~ C)`（检测阈值 `C∈(0,1]` 的 `1/C`，非法阈值 `InvalidContrast`、倒数溢出 `OutOfRange`），含文档测试、README 可执行示例与 API/方法/中文参考同步；Windows JS/Wasm/Wasm GC 各 137/137 通过，`moon fmt --check`、`moon check --deny-warn`、`moon info --target js` 通过。Quickstart 补 Windows 原生构建说明：需 MSVC（`cl.exe`、`link.exe`、Windows SDK）；本机只有 MinGW `gcc` 与 LLVM `clang`，无 `vswhere`/`cl`/`link`，因此 Windows native 仍未运行而非通过。版本候选升至 `0.6.0`，未执行 dry-run/publish。
+- **验收矩阵与文档。** 新增 [Science 验收矩阵](docs/competition/acceptance-matrix-science.md) 与 [Lab 验收矩阵](docs/competition/acceptance-matrix-lab.md)，逐项记录九项阶段标准、四项季度维度、证据/提交/复现命令/公开链接/缺口/解决办法/验收条件，并更新 [申报清单](docs/competition/checklist.md)、[竞赛目录](docs/competition/README.md)和[文档地图](docs/README.md)。两仓 `main` 均为 `0.6.0` 候选，尚未发布；发布需负责人明确授权。
+- **CI 核对。** 新提交的主线 CI 均成功：Science [52484570199](https://github.com/pu-007/gaborsight-science/actions/runs/52484570199)，Lab [52484692079](https://github.com/pu-007/gaborsight-lab/actions/runs/52484692079)。
+- **下一步。** 将完整模式浏览器流程与下载复算并入 Lab CI 跨模式矩阵；补 Lab 模式真实截图与长期历史/趋势/导入；补 Science 专题 20 篇、性能基准、外部参考对照与 MSVC 复现；核对新提交的 GitHub CI 后再更新仓库版本清单。
+
 ## MoonBit 365 交接 · 12 月 28 日
 
 后续规划交给 MoonBit 365。先解决三模式合入阻断，随后推进正式依赖与测量、五模式与剩余验收。[接手提示词](docs/moonbit365-handoff.md) · [阶段证据](tasks/active/GS-014.md#三模式候选与-windows-迁移) · [后续规划](GOALS.md#后续规划)

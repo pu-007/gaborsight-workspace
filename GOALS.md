@@ -45,6 +45,12 @@
 
 - **已在 Lab 0.5.0 修复并加入自动断言。** `lab.css` 增加 `scroll-margin-block` 与 `#session-result:focus` 轮廓，`focus_control` 聚焦后调用 `scrollIntoView`；浏览器回归的 `visible_focus_outline` 断言停止退出全屏后 `#enter`、首条历史摘要及自然完成后的 `#enter` 轮廓完整位于视口（1440/1920 两档通过）。新增 `tests/evidence_manifest.py` 扫描实际 PNG 写入每例 `case.json` 与根 `summary.json`，00/07/08 等晚出现截图自动登记（本次清单：单图 27、移图/拥挤/方向 18、组合 80、清晰 38、三图 29 张）。未重跑独立人工读图复核。
 
+## 2026-12-29 续作进展
+
+- **已交付（源码，未发布 0.6.0）。** Lab `7f79b5e` 修复单图/移图题量说明并由协议配置生成文案；新增三图三个完整实验协议与清晰图像完整实验模式（独立 ID/键/导出，线性或几何 `staircase.Session`，反转 2/有效 12），保留四题演示；JS 测试 57/57，WSL 无头 smoke 验证新入口、校准、练习与首次正式作答。Science `409e63f` 新增 `photometry.contrast_sensitivity` 与 Windows MSVC 构建说明，Windows JS/Wasm/Wasm GC 各 137/137。
+- **验收矩阵。** [Science](docs/competition/acceptance-matrix-science.md) 与 [Lab](docs/competition/acceptance-matrix-lab.md) 已逐项记录证据与缺口。
+- **待推进。** 完整模式浏览器下载/复算并纳入 CI；Lab 跨模式故障矩阵、长期历史筛选/趋势/导入与真实截图；Science 20 篇专题、基准与外部对照；Windows native 需 MSVC 环境；两仓 `0.6.0` 发布等待负责人授权。
+
 ## 另行安排
 
 - **下次发版前**，用离线命令替身验证[固定脚本](docs/engineering/release.md#固定脚本)遇到脏树、错提交、错账号、主线 CI 未通过或版本不符时停止上传，并核对 Science 注册表地址和正式请求前的版本复查、Lab 的超时处理。

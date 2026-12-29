@@ -1,6 +1,6 @@
 # 十二月黑客松 · 两个申报项目
 
-[填写格式与 Moon ELK 样本](proposal.md) · [申报与验收清单](checklist.md) · [技术素材](brief.md) · [项目进度](../../PROGRESS.md)
+[填写格式与 Moon ELK 样本](proposal.md) · [申报与验收清单](checklist.md) · [技术素材](brief.md) · [项目进度](../../PROGRESS.md) · [Science 验收矩阵](acceptance-matrix-science.md) · [Lab 验收矩阵](acceptance-matrix-lab.md)
 
 | 非提交稿 | 面向谁 | 本项目独立交付什么 |
 | --- | --- | --- |

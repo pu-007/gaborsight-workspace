@@ -6,6 +6,7 @@
 |---|---|---|
 | 当前状态与下一阶段 | [阶段状态](../GOALS.md#当前阶段验收) · [后续规划](../GOALS.md#后续规划) | [单图源码复验](../tasks/active/GS-012.md#从练习到分频结果) · [应用反馈](feedback/README.md) · [申报记录](competition/README.md) |
 | 准备申报素材 | [BioSeqs 参考、MoonBit 与 Orca 工程实例](competition/brief.md) | [十二月规则](competition/checklist.md) |
+| 准备赛事验收 | [Science 验收矩阵](competition/acceptance-matrix-science.md) · [Lab 验收矩阵](competition/acceptance-matrix-lab.md) | 2026-12-29 续作 |
 | 刚接触项目，为什么四个仓库 | [条纹、间距与术语图解](project/README.md) → [范围决策](decisions/README.md) | [版本清单](../repositories.tsv) |
 | 想使用通用库 | [架构](architecture/README.md) → [Science 文档](https://github.com/pu-007/gaborsight-science/blob/main/docs/README.md) | 运行 `moon -C gaborsight-science run examples/spacing` |
 | 想做长期训练 | [五模式目标](project/training.md) → [数据流](architecture/contracts.md) | [Lab 实际能力](https://github.com/pu-007/gaborsight-lab#readme) |
