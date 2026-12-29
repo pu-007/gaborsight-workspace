@@ -56,7 +56,7 @@ moonx scripts/release.mbtx verify VERSION
 
 ## 版本计划
 
-下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`，Lab `b53ca07` 已接入并在同提交 CI 中通过五模式浏览器回归；Science `0.3.0` 已发布确定性阶梯会话与阈值估计，Lab `77917bc` 已接入并通过反馈 02 复测与同提交 CI，Lab `0.3.0` 已发布（`2d651a6`）。Science `0.4.0` 已发布 `crowding` 与 `moving_gabor` 协议包，Lab `25ddfb8` 已接入并发布 `0.4.0`（`25ddfb8`）。后续模式按[阶段目标](../../GOALS.md#后续规划)推进。[当前接包与复验](../../tasks/active/GS-014.md#lab-接包与单图复验)。
+下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`，Lab `b53ca07` 已接入并在同提交 CI 中通过五模式浏览器回归；Science `0.3.0` 已发布确定性阶梯会话与阈值估计，Lab `77917bc` 已接入并通过反馈 02 复测与同提交 CI，Lab `0.3.0` 已发布（`2d651a6`）。Science `0.4.0` 已发布 `crowding` 与 `moving_gabor` 协议包，Lab `25ddfb8` 已接入并发布 `0.4.0`（`25ddfb8`）。Science `0.5.0` 已发布线性阶梯步长域、确定性模拟观察者与 Weibull 拟合，Lab `6a0af3a` 已接入并发布 `0.5.0`（`6a0af3a`），补齐移图/拥挤阈值估计、拥挤方向识别独立协议、焦点裁切修复与截图清单自动登记。后续按[阶段目标](../../GOALS.md#后续规划)推进。[当前接包与复验](../../tasks/active/GS-014.md#lab-接包与单图复验)。
 
 | 候选版本 | 独立价值 | 下游验收 |
 |---|---|---|
@@ -64,6 +64,7 @@ moonx scripts/release.mbtx verify VERSION
 | 0.2.0（已发布） | 多目标布局、局部布局与对比度配对 | Lab `b53ca07` 接入后以注册表依赖运行单图、三图与清晰图像，覆盖旧历史与失败恢复 |
 | 0.3.0（已发布） | 确定性几何阶梯会话、显式停止原因与阈值估计 | Lab `77917bc` 单图阈值路径接入，反馈 02 同条件 2/4 cpd 复测与合成估计会话通过；Lab `0.3.0` 已发布 |
 | 0.4.0（已发布） | Science `crowding` 5×5 Tumbling E 阵列与 `moving_gabor` 三 Gabor 方向协议包；Lab 移图/拥挤接入、独立复算与旧 0.3.0 只读入口 | Science `b7f30bc`（发布源，191 文件）、Lab `25ddfb8`（99 文件）均已发布并同提交 CI 成功；四端各 126/126，Lab 46/46 与 WSL 全量回归通过；待补阈值估计与拥挤方向识别 |
+| 0.5.0（已发布） | Science 线性阶梯步长域、`observer` 模拟观察者与 `fit` Weibull 拟合；Lab 移图/拥挤线性阶梯阈值估计、拥挤方向识别 4AFC 独立协议、焦点裁切修复与证据清单 | Science `5422784`（发布源，205 文件，四端 134/134，证据提交 `c7e9549` CI [52462182595](https://github.com/pu-007/gaborsight-science/actions/runs/52462182595)）；Lab `6a0af3a`（100 文件，49/49，CI [52466398444](https://github.com/pu-007/gaborsight-lab/actions/runs/52466398444)，WSL 全量浏览器/复算/清单通过）均已发布并同提交 CI 成功 |
 | 后续 | 汇总验证与接口整理 | 用新环境从发布包复现 |
 
 `moon.mod` 中的版本是开发目标。每次升级独立决定是否需要更高版本。补丁用于兼容修复，0.x 的不兼容修改至少提高次版本并附迁移步骤。参数物理含义改变也算行为变化。数据格式和协议单独带版本。
@@ -156,3 +157,32 @@ moonx scripts/release.mbtx verify VERSION
 - 授权后 `dry-run 0.4.0 25ddfb8…` 返回 HTTP 202；`publish 0.4.0 25ddfb8… --confirm-publish` 返回 HTTP 200，回查摘要 `9b8d6237…` 一致，脚本在临时消费者安装并单独构建下载源码（`web.js` 1,965,526 字节）。
 - 发布后 `moon view pu-007/gaborsight-lab@0.4.0 --json` 核对 checksum `9b8d6237…`、`license=MIT`、`yanked=false`、`created_at=2026-12-29T04:53:19.276141+00:00`、依赖 Science 0.4.0 与 Rabbita 0.18.0；版本列表同时列出 0.1.0、0.3.0、0.4.0。
 - 未创建 Git 标签、GitHub Release 或部署站点。
+
+## Science 0.5.0 发布 · 2026-12-29
+
+| 项 | 记录 |
+| --- | --- |
+| 模块与版本 | [`pu-007/gaborsight-science@0.5.0`](https://mooncakes.io/docs/pu-007/gaborsight-science@0.5.0) |
+| 源提交与 CI | [542278472aa2fcfddd4bd92305ab70de95037bfb](https://github.com/pu-007/gaborsight-science/tree/542278472aa2fcfddd4bd92305ab70de95037bfb) · [52461557658](https://github.com/pu-007/gaborsight-science/actions/runs/52461557658) |
+| 发布时间 | 2026-12-29 14:09（北京时间；注册表 `created_at` 为 2026-12-29T06:09:23Z） |
+| 注册表摘要 | 205 个文件，SHA-256 `44739b47b25f5a021ca83d9e1c8a21d313e17820ea76297964e2ee13eadfa869`，MIT，未弃用；版本列表含 0.1.0–0.5.0 |
+| 环境 | WSL Arch Linux，隔离 MoonBit RC3（`moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`）与 Z3 4.15.4；`HOME=/home/pu` 保留 `pu-007` 登录 |
+
+- 候选 `5422784` 新增 `StepDomain::Linear`（正加性步长、独立校验）、`observer` 包（Weibull 曲线、显式种子 minstd 观察者、会话模拟与 4 组×200 种子确定性集合示例）和 `fit` 包（33×17 log10 网格与 8 邻域模式搜索的最大似然拟合），并同步双语 API/方法/验证/示例文档、CI 四端示例校验与发布脚本检查。四端各 134/134；`moonx scripts/release.mbtx check` 退出码 0，默认证明 22 个目标通过；`staircase_session` 与 `psychometric` 经独立 Python 参考复核（最大误差 `2.78e-17` 与 `7.22e-16`）；候选 ZIP 205 条目、551,222 字节、SHA-256 `44739b47…`。
+- 授权后 `dry-run 0.5.0 5422784…` 返回 `Mooncakes preflight returned HTTP 202 Accepted.`；`publish 0.5.0 5422784… --confirm-publish` 返回 HTTP 200，回查摘要与候选一致，并在临时消费者中安装、运行间距示例。
+- 发布后 `moon view pu-007/gaborsight-science@0.5.0 --json` 核对 checksum `44739b47…`、`license=MIT`、`yanked=false`、`created_at=2026-12-29T06:09:23.292605+00:00`；证据提交 `c7e9549` 的同提交 CI [52462182595](https://github.com/pu-007/gaborsight-science/actions/runs/52462182595) 成功。未创建 Git 标签、GitHub Release 或部署站点。
+
+## Lab 0.5.0 发布 · 2026-12-29
+
+| 项 | 记录 |
+| --- | --- |
+| 模块与版本 | [`pu-007/gaborsight-lab@0.5.0`](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.5.0) |
+| 源提交与 CI | [6a0af3a53544777565f03f71097143f8ec5e6a0e](https://github.com/pu-007/gaborsight-lab/tree/6a0af3a53544777565f03f71097143f8ec5e6a0e) · [52466398444](https://github.com/pu-007/gaborsight-lab/actions/runs/52466398444) |
+| 发布时间 | 2026-12-29 14:54（北京时间；注册表 `created_at` 为 2026-12-29T06:54:37Z） |
+| 注册表摘要 | 100 个文件，SHA-256 `657243c76165f92fb1f21b21c4ead87f80ad3ee724302d1a7ba25f6514f1646c`，MIT，未弃用；依赖 `pu-007/gaborsight-science@0.5.0` 与 Rabbita `0.18.0`；版本列表含 0.1.0、0.3.0、0.4.0、0.5.0 |
+| 环境 | WSL Arch Linux，隔离 MoonBit RC3，无头 Chromium，`HOME=/home/pu` 保留 `pu-007` 登录 |
+
+- 候选 `6a0af3a` 将依赖升级为 Science 0.5.0；`SessionConfigRecord` 增加可选 `step_domain`/线性步长并保留旧记录归一化兼容，单图改 `Geometric`，移图、拥挤中心存在性与新增拥挤方向识别（独立协议 `crowding_opening_direction_4afc_v1`、独立存储键、四向答案与导出、键位映射）接入 `Linear` 阶梯会话、阈值估计与独立复算；新增 0.4.0 旧会话只读路由，0.4.0 无会话固定逻辑继续用于旧记录校验；修复 `#enter` 与首条历史摘要焦点轮廓裁切并添加 `visible_focus_outline` 自动断言；新增 `tests/evidence_manifest.py` 扫描实际 PNG 写入每例 `case.json` 与根 `summary.json`（含 00/07/08 截图）。
+- 验证：Windows 原生 RC3 `moon fmt --check`、`moon check --deny-warn`、`moon test cmd/web --target js --deny-warn` 49/49；WSL RC3 完整回归（单图 8 行、移图/拥挤/方向识别各 7 行且独立复算 12 类篡改拒绝、旧 0.1/0.2/0.3/0.4 升级与只读、三图、五模式组合、清晰图像及各复算）通过，证据清单登记单图 27、移图/拥挤/方向 18、组合 80、清晰 38、三图 29 张截图；CI [52466398444](https://github.com/pu-007/gaborsight-lab/actions/runs/52466398444) 成功。
+- `moonx scripts/release.mbtx check` 通过（100 文件、589,275 字节）；`dry-run 0.5.0 6a0af3a…` 返回 HTTP 202；授权后 `publish 0.5.0 6a0af3a… --confirm-publish` 返回 HTTP 200，脚本回查摘要 `657243c7…` 并在临时消费者中安装、单独构建下载源码（`web.js` 2,077,385 字节）。
+- 发布后 `moon view pu-007/gaborsight-lab@0.5.0 --json` 核对 checksum `657243c7…`、`license=MIT`、`yanked=false`、`created_at=2026-12-29T06:54:37.589483+00:00`、依赖 Science 0.5.0 与 Rabbita 0.18.0。未创建 Git 标签、GitHub Release 或部署站点；实机亮度/发光时序、读屏与跨标签并发仍未验证。
