@@ -50,7 +50,7 @@
 - **已交付（源码，未发布 0.6.0）。** Lab `7f79b5e` 修复单图/移图题量说明并由协议配置生成文案；新增三图三个完整实验协议与清晰图像完整实验模式（独立 ID/键/导出，线性或几何 `staircase.Session`，反转 2/有效 12），保留四题演示；JS 测试 57/57，WSL 无头 smoke 验证新入口、校准、练习与首次正式作答。Science `409e63f` 新增 `photometry.contrast_sensitivity` 与 Windows MSVC 构建说明，Windows JS/Wasm/Wasm GC 各 137/137。
 - **验收矩阵。** [Science](docs/competition/acceptance-matrix-science.md) 与 [Lab](docs/competition/acceptance-matrix-lab.md) 已逐项记录证据与缺口。
 - **后续补充。** Lab `c31eab0`/`d6de0f9` 新增完整模式两档视口无头下载与独立复算脚本并加入 CI，保存并人工查看 `docs/images/full-*.webp` 截图。Science `882e468`/`378b190` 补阶梯专题说明与四端帧生成 benchmark（`docs/benchmarks.md`，6 场景 probe 一致），CI 加入 schema/probe 回归。
-- **Windows 原生。** 负责人安装 MSVC（Visual Studio Build Tools 2026、MSVC `14.52.37025`、Windows SDK `10.0.26100.0`）后，Science Windows native 构建、137/137 测试、全部示例 Python 复核与 6 场景 benchmark 通过，结果写入 `docs/quickstart.md`、`docs/benchmarks.md`；`moon prove` 在 Windows 上因工具链 harness 异常 `mkdir "\\\\?"` 停在目标前，证明仍限 Linux/WSL。
+- **Windows 原生。** 负责人安装 MSVC（Visual Studio Build Tools 2026、MSVC `14.52.37025`、Windows SDK `10.0.26100.0`）后，Science Windows native 构建、137/137 测试、全部示例 Python 复核通过；Windows 四端（native/js/wasm/wasm-gc，js 用 Node `v26.15.1`）6 场景 benchmark 全部重测且探针 217/203 与 Linux 一致，结果写入 `docs/quickstart.md`、`docs/benchmarks.md`；`moon prove` 在 Windows 上因工具链 harness 异常 `mkdir "\\\\?"` 停在目标前（换短目标目录同样），证明仍限 Linux/WSL。
 - **待推进。** Lab 跨模式故障矩阵、长期历史筛选/趋势/导入；Science 20 篇专题、外部参考对照与内存指标；两仓 `0.6.0` 发布等待负责人授权。
 
 ## 另行安排
