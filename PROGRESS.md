@@ -6,6 +6,14 @@
 
 负责人于 12 月 24 日确认十二月申报已完成，12 月 28 日亲自确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。两项的通知细节、赛事终验和奖励状态待确认。[申报与验收清单](docs/competition/checklist.md)。
 
+## Windows 原生 MSVC 验证 · 12 月 29 日
+
+- **环境。** 负责人安装 Visual Studio Build Tools 2026（`18.13.2`，MSVC `14.52.37025` x64，Windows SDK `10.0.26100.0`）；在 `vcvars64.bat` 环境下 `where cl.exe`/`link.exe` 可解析。
+- **Science 原生验证。** `moon fmt --check`、`moon check --deny-warn`、`moon build --target native`（15 个示例）、`moon test --target native --deny-warn` 通过（137/137）；`frame`、`geometry`、`gabor`、`photometry`、`quantization`、`spacing`、`tumbling_e`、`two_interval`、`contrast_pair`、`triplet`、`crowding`、`moving_gabor`、`staircase_session`、`psychometric`、`benchmark` 的独立 Python 复核流水线全部通过。此前 Windows native 未运行的说明在 Quickstart/验收矩阵中改为已实测，并保留历史记录。
+- **Windows native benchmark。** 同一机器 development build：`full_1080p` 686,800 µs、`full_1440p` 1,150,816 µs、`local_512_1080p` 163,790 µs、`local_512_1440p` 163,389 µs、`local_512_4k` 162,251 µs、`multi_target_local_4k` 396,476 µs，探针 217/203 与 Linux 一致；约为 WSL2 Linux native 的 1.4–1.8 倍（OS/运行时不同，不是受控对比）。结果写入 Science `docs/benchmarks.md`，`docs/quickstart.md` 与中文版更新为已验证的 MSVC 步骤。
+- **限制。** `moon prove` 在 Windows 工具链（`moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`，Z3 4.15.4）上对每个包都在目标开始前报 harness 异常 `Unix.Unix_error(Unix.EINVAL, "mkdir", "\\\\?")`，报告 `result=harness_error`、0 目标；证明仍只在 Linux/WSL 运行，已记入 `docs/moonbit/proof.md`。
+- **提交。** Science `b6b8f2ba88d71acccb74b33b1226956e84284794` 推送 main，CI [52501866598](https://github.com/pu-007/gaborsight-science/actions/runs/52501866598)。
+
 ## 完整实验模式与验收整理 · 12 月 29 日
 
 - **P0 题量与文案一致性。** Lab `7f79b5e` 新增 `cmd/web/protocol_copy.mbt`，单图/移图/拥挤/方向识别的「有效次数、反转停止、范围与步长」直接从 `SessionConfigRecord` 生成，三图与清晰图像四题演示统一显示「最多 4 次有效作答（演示协议）」。修复原 `main.mbt` 第 203、235 行附近单图/移图标成四道正式题的矛盾；新增 `protocol_copy_wbtest.mbt` 断言 12 次/2 反转与演示 4 次分离，JS 测试 52/52。历史证据保留，不重复修改旧焦点修复。

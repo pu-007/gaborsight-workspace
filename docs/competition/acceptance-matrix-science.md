@@ -2,7 +2,7 @@
 
 [申报与验收清单](checklist.md) · [Lab 验收矩阵](acceptance-matrix-lab.md) · [项目进度](../../PROGRESS.md) · [Science 仓库](https://github.com/pu-007/gaborsight-science)
 
-核对日期：2026-12-29。上一轮独立验收基线为 `c7e95499fd524537a6989d154699decd8213ceed`（0.5.0 已发布）；本轮主线提交 `409e63f` 增加 `photometry.contrast_sensitivity` 与 Windows 原生构建说明，`882e46898a677616893d545486d5465024bbb97b` 补 `staircase/README.md` 公式与限制，`4c899ea` / `378b190` 增加可重复的帧生成 benchmark、验证脚本与文档（`4c899ea` 的 CI 因生成头注释不一致失败，已在 `378b190` 修正并重新通过），`59d9beb` 增加 20 主题覆盖索引 `docs/topics.md`。当前 HEAD 为 `59d9beb828bdfe773370f92a8d621c6ddf128cca`，同提交 CI [52493549310](https://github.com/pu-007/gaborsight-science/actions/runs/52493549310) 成功；`moon.mod` 版本为未发布的 `0.6.0` 候选。已发布最新版本仍为 Mooncakes `0.5.0`。以下每条区分「当前状态 / 证据 / 提交 / 复现命令 / 公开链接 / 仍存问题 / 解决办法 / 验收条件」。
+核对日期：2026-12-29。上一轮独立验收基线为 `c7e95499fd524537a6989d154699decd8213ceed`（0.5.0 已发布）；本轮主线提交 `409e63f` 增加 `photometry.contrast_sensitivity` 与 Windows 原生构建说明，`882e46898a677616893d545486d5465024bbb97b` 补 `staircase/README.md` 公式与限制，`4c899ea` / `378b190` 增加可重复的帧生成 benchmark、验证脚本与文档（`4c899ea` 的 CI 因生成头注释不一致失败，已在 `378b190` 修正并重新通过），`59d9beb` 增加 20 主题覆盖索引 `docs/topics.md`。后续提交 `b6b8f2ba88d71acccb74b33b1226956e84284794` 记录 Windows 原生 MSVC 验证（见第 7 项），同提交 CI [52501866598](https://github.com/pu-007/gaborsight-science/actions/runs/52501866598)。当前 HEAD 为 `b6b8f2ba88d71acccb74b33b1226956e84284794`；`moon.mod` 版本为未发布的 `0.6.0` 候选。已发布最新版本仍为 Mooncakes `0.5.0`。以下每条区分「当前状态 / 证据 / 提交 / 复现命令 / 公开链接 / 仍存问题 / 解决办法 / 验收条件」。
 
 ## 阶段三九项标准
 
@@ -42,7 +42,7 @@
 - **状态**：满足基础要求，专题仍有扩展空间。
 - **证据**：英文 README 说明问题、安装 `moon add pu-007/gaborsight-science@0.5.0`、第一帧 `generate_stimulus` 与 42,461 灰度码复算、API 表和验证摘要；中文入口 `README.zh-CN.md`；本轮在 README 补充倒数对比度敏感度与未发布 0.6.0 说明。
 - **提交**：`378b190bd37b48bf896760278b3eb5c6cc29ca73`。
-- **复现命令**：`moon run examples/generate_stimulus --target native | python3 validation/frame.py`（Linux/Native；Windows 需 MSVC，见第 7 项）。
+- **复现命令**：`moon run examples/generate_stimulus --target native | python3 validation/frame.py`（Linux/Native；Windows 需在 Developer Command Prompt / `vcvars64.bat` 环境中运行，见第 7 项）。
 - **公开链接**：<https://github.com/pu-007/gaborsight-science#readme>。
 - **仍存问题**：README 与专题文档尚未覆盖用户要求的全部 20 个专题；性能与外部对照结果尚未写入。
 - **解决办法**：沿用现有入口补专题，不建重复入口；每篇附可运行代码、预期输出与测试入口。
@@ -72,13 +72,13 @@
 
 ### 7. 完整测试覆盖核心功能路径
 
-- **状态**：基本满足，Windows native 未验证。
-- **证据**：2026-12-29 在本轮 Windows 原生环境运行 `moon test --target js|wasm|wasm-gc --deny-warn`，三端各 137 项通过（原 134 项加本轮 3 项/文档测试）；Linux CI 四端 `--target all` 通过。证明基线 22 目标。独立 Python 数值复算覆盖 frame、spacing、triplet、crowding、moving_gabor、photometry、staircase_session、psychometric；WSL 四端 benchmark 的 6 场景 probe 字节均为 217（单目标）与 203（多目标）。
-- **提交**：`378b190bd37b48bf896760278b3eb5c6cc29ca73`。
-- **复现命令**：`moon test --target js --deny-warn`、`moon test --target all --deny-warn`（Linux WSL/CI）；`moonx validation/prove.mbtx`；`for t in native js wasm wasm-gc; do moon run examples/benchmark --target $t | python3 validation/benchmark.py; done`。
+- **状态**：满足，四端（含 Windows native）已有记录。
+- **证据**：2026-12-29 在本轮 Windows 原生环境运行 `moon test --target js|wasm|wasm-gc --deny-warn`，三端各 137 项通过（原 134 项加本轮 3 项/文档测试）；安装 Visual Studio Build Tools 2026（`18.13.2`、MSVC `14.52.37025` x64、Windows SDK `10.0.26100.0`）后在 `vcvars64.bat` 环境运行 `moon fmt --check`、`moon check --deny-warn`、`moon build --target native`、`moon test --target native --deny-warn`，137/137 通过；全部示例的独立 Python 复核流水线（`frame`、`geometry`、`gabor`、`photometry`、`quantization`、`spacing`、`tumbling_e`、`two_interval`、`contrast_pair`、`triplet`、`crowding`、`moving_gabor`、`staircase_session`、`psychometric`、`benchmark`）通过，Windows native benchmark 6 场景 probe 仍为 217/203，均值写入 Science `docs/benchmarks.md`。Linux CI 四端 `--target all` 通过。证明基线 22 目标。独立 Python 数值复算覆盖 frame、spacing、triplet、crowding、moving_gabor、photometry、staircase_session、psychometric；WSL 四端 benchmark 的 6 场景 probe 字节均为 217（单目标）与 203（多目标）。
+- **提交**：`b6b8f2ba88d71acccb74b33b1226956e84284794`。
+- **复现命令**：`moon test --target js --deny-warn`、`moon test --target all --deny-warn`（Linux WSL/CI）；Windows 在 `vcvars64.bat` 环境执行 `moon build --target native`、`moon test --target native --deny-warn`、`moon run examples/generate_stimulus --target native | python validation/frame.py`；`moonx validation/prove.mbtx`（Linux/WSL）；`for t in native js wasm wasm-gc; do moon run examples/benchmark --target $t | python3 validation/benchmark.py; done`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-science/actions>。
-- **仍存问题**：Windows 原生 `--target native` 因无 MSVC (`cl.exe`/`link.exe`/`vswhere`, 本机只有 MinGW `gcc` 与 LLVM `clang`) 会报 `Currently only MSVC is supported on Windows`；本轮本地未运行 Windows native 与 WSL 四端全量，Linux CI [52484570199](https://github.com/pu-007/gaborsight-science/actions/runs/52484570199) 与 [52492002887](https://github.com/pu-007/gaborsight-science/actions/runs/52492002887) 已执行四端 `--target all` 并成功。新增对比敏感度未加入独立 Python 对照（仅平凡倒数）。
-- **解决办法**：按 `docs/quickstart.md#windows-native-builds` 安装 Visual Studio Build Tools MSVC 与 Windows SDK 后复跑；在 CI 同提交核对 WSL/Linux 四端；不把未跑的 native 写成通过。
+- **仍存问题**：`moon prove` 在 Windows 原生工具链上于目标开始前报 harness 异常 `Unix.Unix_error(Unix.EINVAL, "mkdir", "\\\\?")`（报告 `result=harness_error`、0 目标），证明仍只能在 Linux/WSL 与 CI 运行；Windows JS/Wasm/Wasm GC 的 benchmark 未重新测量；新增对比敏感度未加入独立 Python 对照（仅平凡倒数）。此前因无 MSVC 未运行 Windows native 的记录已由本轮安装后的实测取代。
+- **解决办法**：Windows native 已安装 MSVC（Visual Studio Build Tools 2026 / MSVC `14.52.37025` / Windows SDK `10.0.26100.0`）复跑通过；`moon prove` 等待工具链修复或继续在 Linux/WSL/CI 执行；在 CI 同提交核对四端。
 - **验收条件**：目标平台上 `moon test --target all --deny-warn` 与证明、Python 复算全部通过并留下记录。
 
 ### 8. 发布到 Mooncakes
@@ -122,11 +122,11 @@
 
 ### 开发与验证能力（25 分）
 
-- **已有证据**：以反例驱动修正（帧面积与局部窗口、半格下溢、单位混淆、会话重放），每个修正含最小反例、测试、独立复算与 CI；本轮新增对比敏感度测试含非法阈值与倒数溢出反例；Windows 原生限制被如实记录而非跳过。
-- **缺口与计划**：性能基准、文档链接检查、Windows MSVC 复现与外部对照尚未完成；后续把这些步骤纳入可重复脚本与 CI，并保存同提交结果。
+- **已有证据**：以反例驱动修正（帧面积与局部窗口、半格下溢、单位混淆、会话重放），每个修正含最小反例、测试、独立复算与 CI；本轮新增对比敏感度测试含非法阈值与倒数溢出反例；Windows 原生曾因无 MSVC 被如实记录，安装 MSVC 后复测通过，`moon prove` 的 Windows 工具链异常单独记录为未覆盖。
+- **缺口与计划**：性能基准已完成；文档链接检查与外部参考对照尚未完成；Windows native 已复现，`moon prove` 仍限 Linux/WSL。
 
 ## 仍待负责人确认
 
 - 0.6.0 候选是否需要现在发布、发布说明与版本范围。
-- 是否补充 Windows MSVC 环境；本会话未修改系统配置。
+- 负责人已安装 Windows MSVC（Visual Studio Build Tools 2026）；本会话未修改系统配置，结果已记录。
 - 赛事终验状态、外部采用证据与申报材料内容需本人核对。
