@@ -2,7 +2,7 @@
 
 [申报与验收清单](checklist.md) · [Lab 验收矩阵](acceptance-matrix-lab.md) · [项目进度](../../PROGRESS.md) · [Science 仓库](https://github.com/pu-007/gaborsight-science)
 
-核对日期：2026-12-29。上一轮独立验收基线为 `c7e95499fd524537a6989d154699decd8213ceed`（0.5.0 已发布）；本轮主线提交 `409e63f` 增加 `photometry.contrast_sensitivity` 与 Windows 原生构建说明，`882e46898a677616893d545486d5465024bbb97b` 补 `staircase/README.md` 公式与限制，`4c899ea` / `378b190` 增加可重复的帧生成 benchmark、验证脚本与文档（`4c899ea` 的 CI 因生成头注释不一致失败，已在 `378b190` 修正并重新通过），`59d9beb` 增加 20 主题覆盖索引 `docs/topics.md`。后续提交 `b6b8f2ba88d71acccb74b33b1226956e84284794` 记录 Windows 原生 MSVC 验证（见第 7 项，CI [52501866598](https://github.com/pu-007/gaborsight-science/actions/runs/52501866598) 成功）；`f5c2f65` 补充 Windows 四端 benchmark 表（该提交误带入探针目录 `p1/`，已在 `284b576c13068450c96239e372fb14b1d5f79c07` 删除）。当前 HEAD 为 `284b576c13068450c96239e372fb14b1d5f79c07`，同提交 CI [52503218646](https://github.com/pu-007/gaborsight-science/actions/runs/52503218646)；`moon.mod` 版本为未发布的 `0.6.0` 候选。已发布最新版本仍为 Mooncakes `0.5.0`。以下每条区分「当前状态 / 证据 / 提交 / 复现命令 / 公开链接 / 仍存问题 / 解决办法 / 验收条件」。
+核对日期：2026-12-29。上一轮独立验收基线为 `c7e95499fd524537a6989d154699decd8213ceed`（0.5.0 已发布）；本轮主线提交 `409e63f` 增加 `photometry.contrast_sensitivity` 与 Windows 原生构建说明，`882e46898a677616893d545486d5465024bbb97b` 补 `staircase/README.md` 公式与限制，`4c899ea` / `378b190` 增加可重复的帧生成 benchmark、验证脚本与文档（`4c899ea` 的 CI 因生成头注释不一致失败，已在 `378b190` 修正并重新通过），`59d9beb` 增加 20 主题覆盖索引 `docs/topics.md`。后续提交 `b6b8f2ba88d71acccb74b33b1226956e84284794` 记录 Windows 原生 MSVC 验证（见第 7 项，CI [52501866598](https://github.com/pu-007/gaborsight-science/actions/runs/52501866598) 成功）；`f5c2f65` 补充 Windows 四端 benchmark 表（该提交误带入探针目录 `p1/`，已在 `284b576c13068450c96239e372fb14b1d5f79c07` 删除）。此后 P0 修复提交 `c6e90800bbd7d096e6ba40e305a2c97ae1a6a509`（CI [52532306645](https://github.com/pu-007/gaborsight-science/actions/runs/52532306645) 成功）加固 benchmark 校验并修复示例表格与链接；P1 提交 `ddcf32b159a00c14213122f7a21757ea053fb902`（当前 HEAD，同提交 CI [52537814982](https://github.com/pu-007/gaborsight-science/actions/runs/52537814982) 成功）新增侧向掩蔽解释、阶梯稳健性、外部 SciPy 对照、对比敏感度示例与教程。`moon.mod` 版本为未发布的 `0.6.0` 候选。已发布最新版本仍为 Mooncakes `0.5.0`。以下每条区分「当前状态 / 证据 / 提交 / 复现命令 / 公开链接 / 仍存问题 / 解决办法 / 验收条件」。
 
 ## 阶段三九项标准
 
@@ -10,7 +10,7 @@
 
 - **状态**：满足。
 - **证据**：核心包（根间距、`geometry`、`photometry`、`gabor`、`frame`、`quantization`、`tumbling_e`、`crowding`、`moving_gabor`、`two_interval`、`staircase`、`observer`、`fit`）均为 MoonBit；无外部运行时依赖，JS/Wasm/Wasm GC/Native 均由同一源码编译。
-- **提交**：`378b190bd37b48bf896760278b3eb5c6cc29ca73`。
+- **提交**：`ddcf32b159a00c14213122f7a21757ea053fb902`。
 - **复现命令**：`moon check --deny-warn`、`moon build`、`moon test --target all --deny-warn`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-science>。
 - **仍存问题**：无。
@@ -30,10 +30,10 @@
 
 - **状态**：基本满足，有明确待补项。
 - **证据**：每个计算包独立可导入；`staircase.Session` 提供几何/线性步长、反转停止和阈值估计，并有专门的 `staircase/README.md` 说明公式、边界与未知区间；`observer` 与 `fit` 提供 Weibull 模拟与最大似然拟合；本轮新增 `photometry.contrast_sensitivity`（检测阈值倒数）、四个后端的帧生成 benchmark 与验证脚本，以及映射 20 个常见心理物理主题到权威文档与已知缺口的 `docs/topics.md`。
-- **提交**：`378b190bd37b48bf896760278b3eb5c6cc29ca73`。
+- **提交**：`ddcf32b159a00c14213122f7a21757ea053fb902`。
 - **复现命令**：`moon tree`、`moon ide outline staircase`、`moon test photometry --target all --deny-warn`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-science/tree/main>。
-- **仍存问题**：尚未实现多阶段步长、恒定刺激法、拟合不确定度/拟合质量指标；20 篇专题文档未全部独立成篇；benchmark 已覆盖帧生成但尚未测内存分配、未做外部实现对照。
+- **仍存问题**：多阶段步长、恒定刺激法、拟合不确定度/拟合质量指标尚未实现；20 篇专题文档未全部独立成篇；benchmark 尚未测内存分配；已有 SciPy 同一似然目标的外部拟合对照，但仍未与 PsychoPy/Psychtoolbox 或外部性能实现做同口径运行对照。
 - **解决办法**：按 Lab 真实需求逐项提取反例后再加通用 API；为已有包补齐专题页和可重复 benchmark，不先扩 API 数量。
 - **验收条件**：声明的每项能力都有独立测试、文档入口和示例或明确标为规划。
 
@@ -41,10 +41,10 @@
 
 - **状态**：满足基础要求，专题仍有扩展空间。
 - **证据**：英文 README 说明问题、安装 `moon add pu-007/gaborsight-science@0.5.0`、第一帧 `generate_stimulus` 与 42,461 灰度码复算、API 表和验证摘要；中文入口 `README.zh-CN.md`；本轮在 README 补充倒数对比度敏感度与未发布 0.6.0 说明。
-- **提交**：`378b190bd37b48bf896760278b3eb5c6cc29ca73`。
+- **提交**：`ddcf32b159a00c14213122f7a21757ea053fb902`。
 - **复现命令**：`moon run examples/generate_stimulus --target native | python3 validation/frame.py`（Linux/Native；Windows 需在 Developer Command Prompt / `vcvars64.bat` 环境中运行，见第 7 项）。
 - **公开链接**：<https://github.com/pu-007/gaborsight-science#readme>。
-- **仍存问题**：README 与专题文档尚未覆盖用户要求的全部 20 个专题；性能与外部对照结果尚未写入。
+- **仍存问题**：README 与专题已新增侧向掩蔽、对比敏感度、阶梯稳健性页面，但 20 个专题仍有空白；外部性能对照与内存指标尚未写入。
 - **解决办法**：沿用现有入口补专题，不建重复入口；每篇附可运行代码、预期输出与测试入口。
 - **验收条件**：首次接触项目者能按 README 与 Quickstart 安装、生成首帧并复算示例。
 
@@ -52,21 +52,21 @@
 
 - **状态**：满足基础要求。
 - **证据**：`.github/workflows/ci.yml` 执行 `moon fmt --check`、`moon check --deny-warn`、`moon build`、`moon test --deny-warn`、`moon test --target all --deny-warn`、`moon info --target all && git diff --exit-code -- '*.mbti'`、发布脚本测试、Z3 证明和 Python 独立数值复算、示例跨端对照及 `moon package --list`。
-- **提交**：`378b190bd37b48bf896760278b3eb5c6cc29ca73`；CI 运行 [52484570199](https://github.com/pu-007/gaborsight-science/actions/runs/52484570199)（409e63f）与 [52492002887](https://github.com/pu-007/gaborsight-science/actions/runs/52492002887)（378b190，含四端 benchmark 验证）均成功。
+- **提交**：`ddcf32b159a00c14213122f7a21757ea053fb902`；P0/P1 同提交 CI [52532306645](https://github.com/pu-007/gaborsight-science/actions/runs/52532306645)（c6e9080）与 [52537814982](https://github.com/pu-007/gaborsight-science/actions/runs/52537814982)（ddcf32b）均成功。
 - **复现命令**：见上述 CI 步骤；本地对照 `moon fmt --check && moon check --deny-warn && moon test --target all --deny-warn`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-science/blob/main/.github/workflows/ci.yml>。
-- **仍存问题**：CI 已含 benchmark schema/probe 回归，但尚未含文档链接检查和计时阈值回归（避免环境波动）；不把跳过步骤记作通过。
+- **仍存问题**：CI 已含 benchmark 校验测试、四端 benchmark/robustness/contrast_sensitivity 独立复算与证明脚本，但尚未含文档链接检查和性能计时阈值回归（避免环境波动）；不把跳过步骤记作通过。外部 SciPy 对照因需额外依赖为可选脚本，未加入默认 CI。
 - **解决办法**：补文档链接检查；性能计时保持可复现基准而非硬阈值。
 - **验收条件**：main 提交所有 CI 步骤真实执行并通过。
 
 ### 6. 至少一个可运行示例或最小使用样例
 
 - **状态**：满足。
-- **证据**：`examples/` 下 17 组示例（含 `generate_stimulus`、`benchmark`、`staircase_session`、`psychometric`、`crowding_array`、`moving`、`triplet`）；`photometry/README.mbt.md` 的可执行文档测试包含 `contrast_sensitivity`；`validation/benchmark.py` 验证 6 场景 schema 与跨端一致的 probe 字节。
-- **提交**：`378b190bd37b48bf896760278b3eb5c6cc29ca73`。
+- **证据**：`examples/` 下 17 组示例（含 `generate_stimulus`、`benchmark`、`staircase_session`、`psychometric`、`staircase_robustness`、`contrast_sensitivity`、`crowding_array`、`moving`、`triplet`）；`contrast_sensitivity` 有独立 CLI 边界示例（15 用例）与独立 Python 参考，`staircase_robustness` 有 32 组×200 种子独立重放与 SVG 图，`validation/benchmark.py` 验证 6 场景 schema、backend、统计约束与跨端 probe 字节。
+- **提交**：`ddcf32b159a00c14213122f7a21757ea053fb902`。
 - **复现命令**：`moon run examples/spacing`、`moon run examples/staircase_session`、`moon test photometry --target all --deny-warn`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-science/tree/main/examples>。
-- **仍存问题**：新增 `contrast_sensitivity` 尚无独立 CLI 示例（当前以可执行文档测试覆盖）；benchmark 示例已加入 CI 验证 probe 与 schema。
+- **仍存问题**：新增示例已覆盖对比敏感度与阶梯稳健性；示例运行依赖本地工具链与 Python 标准库，外部 SciPy 对照需可选 SciPy 环境。
 - **解决办法**：在下一个示例批次中接入 Lab 结果展示或最小示例，避免凭空增加示例。
 - **验收条件**：每个示例在文档声明后端上可直接运行并给出预期输出。
 
@@ -74,10 +74,11 @@
 
 - **状态**：满足，四端（含 Windows native）已有记录。
 - **证据**：2026-12-29 在本轮 Windows 原生环境运行 `moon test --target js|wasm|wasm-gc --deny-warn`，三端各 137 项通过（原 134 项加本轮 3 项/文档测试）；安装 Visual Studio Build Tools 2026（`18.13.2`、MSVC `14.52.37025` x64、Windows SDK `10.0.26100.0`）后在 `vcvars64.bat` 环境运行 `moon fmt --check`、`moon check --deny-warn`、`moon build --target native`、`moon test --target native --deny-warn`，137/137 通过；全部示例的独立 Python 复核流水线（`frame`、`geometry`、`gabor`、`photometry`、`quantization`、`spacing`、`tumbling_e`、`two_interval`、`contrast_pair`、`triplet`、`crowding`、`moving_gabor`、`staircase_session`、`psychometric`、`benchmark`）通过，Windows 四端（native/js/wasm/wasm-gc，js 用 Node `v26.15.1`）benchmark 6 场景 probe 仍为 217/203，均值写入 Science `docs/benchmarks.md`。Linux CI 四端 `--target all` 通过。证明基线 22 目标。独立 Python 数值复算覆盖 frame、spacing、triplet、crowding、moving_gabor、photometry、staircase_session、psychometric；WSL 四端 benchmark 的 6 场景 probe 字节均为 217（单目标）与 203（多目标）。
-- **提交**：`284b576c13068450c96239e372fb14b1d5f79c07`。
-- **复现命令**：`moon test --target js --deny-warn`、`moon test --target all --deny-warn`（Linux WSL/CI）；Windows 在 `vcvars64.bat` 环境执行 `moon build --target native`、`moon test --target native --deny-warn`、`moon run examples/generate_stimulus --target native | python validation/frame.py`；`moonx validation/prove.mbtx`（Linux/WSL）；`for t in native js wasm wasm-gc; do moon run examples/benchmark --target $t | python3 validation/benchmark.py; done`。
+- **提交**：`ddcf32b159a00c14213122f7a21757ea053fb902`。
+- **复现命令**：`moon test --target js --deny-warn`、`moon test --target all --deny-warn`（Linux WSL/CI）；Windows 在 `vcvars64.bat` 环境执行 `moon build --target native`、`moon test --target native --deny-warn`、`moon run examples/generate_stimulus --target native | python validation/frame.py`；`moonx validation/prove.mbtx`（Linux/WSL）；`python validation/benchmark_test.py`；`for t in native js wasm wasm-gc; do moon run examples/benchmark --target $t --backend $t | python3 validation/benchmark.py --backend $t; done`；`moon run examples/staircase_robustness --target js | python3 validation/staircase_robustness.py`。
+- **P0/P1 新增验证（2026-12-29）**：`validation/benchmark_test.py` 19 项结构化正/负例通过，修复字符串 `variance` 曾被接受的漏检；`validation/contrast_sensitivity.py` 复算 15 个边界用例（最大相对误差 0）；`examples/staircase_robustness` 的 32 组×200 种子与 114 行轨迹由独立 Python 逐项重放；外部 SciPy 1.18.1 L-BFGS-B 在同一 Weibull 似然上得到 logL 差 `2.94e-12`、阈值差 `9.62e-8`、斜率差 `1.6e-6`（可选脚本，未默认 CI）；`docs/lateral-masking.md` 与 `validation/lateral_masking.py` 量化 2–4λ 支持重叠与相位变化。Science CI 已运行新示例与校验脚本。
 - **公开链接**：<https://github.com/pu-007/gaborsight-science/actions>。
-- **仍存问题**：证明按设计在 Linux/WSL 与 CI 运行（2026-12-29 WSL RC3 `moonx validation/prove.mbtx` 22 目标通过）；Windows 原生 `moon prove` 在当前工具链上于目标开始前报 harness 异常 `Unix.Unix_error(Unix.EINVAL, "mkdir", "\\\\?")`（报告 `result=harness_error`、0 目标；换短目标目录同样），不作为 Windows 验收要求。新增对比敏感度未加入独立 Python 对照（仅平凡倒数）。此前因无 MSVC 未运行 Windows native、未重测三端 benchmark 的记录已由本轮实测取代。
+- **仍存问题**：证明按设计在 Linux/WSL 与 CI 运行（2026-12-29 WSL RC3 `moonx validation/prove.mbtx` 22 目标通过）；Windows 原生 `moon prove` 在当前工具链上于目标开始前报 harness 异常 `Unix.Unix_error(Unix.EINVAL, "mkdir", "\\\\?")`（报告 `result=harness_error`、0 目标；换短目标目录同样），不作为 Windows 验收要求。对比敏感度、阶梯稳健性与 benchmark 已加入独立 Python 对照；外部 SciPy 对照为可选脚本，不替代真实设备或临床验证。
 - **解决办法**：Windows native 已安装 MSVC（Visual Studio Build Tools 2026 / MSVC `14.52.37025` / Windows SDK `10.0.26100.0`）复跑通过；`moon prove` 等待工具链修复或继续在 Linux/WSL/CI 执行；在 CI 同提交核对四端。
 - **验收条件**：目标平台上 `moon test --target all --deny-warn` 与证明、Python 复算全部通过并留下记录。
 
@@ -85,7 +86,7 @@
 
 - **状态**：已发布 0.5.0；0.6.0 候选待授权。
 - **证据**：`pu-007/gaborsight-science@0.5.0` 已发布（205 文件，SHA-256 `44739b47…`）；本轮 main 版本 `0.6.0` 尚未发布，未执行 `publish`/`dry-run`。
-- **提交**：已发布源 `5422784` / 证据 `c7e9549`；当前候选 `378b190`。
+- **提交**：已发布源 `5422784` / 证据 `c7e9549`；当前候选 `ddcf32b`。
 - **复现命令**：`moonx scripts/release.mbtx verify 0.5.0`；发布前 `moonx scripts/release.mbtx check`（候选需负责人授权后执行 dry-run/publish）。
 - **公开链接**：<https://mooncakes.io/docs/pu-007/gaborsight-science>。
 - **仍存问题**：0.6.0 候选未发布，Lab 仍依赖已发布 0.5.0，新 API 尚未被下游使用。
@@ -107,23 +108,23 @@
 ### 工程深度与实现强度（25 分）
 
 - **已有证据**：从显示几何、光度、Gabor 采样、局部帧、多目标布局、Tumbling E、拥挤阵列、移图协议、可重放计划、几何/线性阶梯会话、阈值估计到模拟观察者与 Weibull 拟合形成可独立使用的库；文档测试与跨端测试覆盖核心路径。
-- **缺口与计划**：恒定刺激法、多阶段步长与拟合不确定度尚未实现；优先按 Lab 后续需要提取规格和反例，再补实现与测试。
+- **缺口与计划**：恒定刺激法、多阶段步长与拟合不确定度尚未实现；本轮已补 32 组×200 种子模拟观察者稳健性与同一似然的外部 SciPy 对照，下一步按 Lab 真实需求提取规格和反例再扩 API。
 
 ### 技术贡献与攻关（25 分）
 
 - **已有证据**：数值上以独立 Python 参考和 42,461 灰度字节/多组布局/阵列、跨端 `1e-12` 线性光与 sRGB 容差复核；MoonBit 类型表达单位与状态；Z3 证明 22 个目标（frame 18、staircase 2、two_interval 2）；帧面积上限与局部 4K 窗口问题闭环；本轮补充对比敏感度错误边界与四端帧生成 benchmark（平台、工具链、重复次数、probe 与已知限制写入 `docs/benchmarks.md`）。
-- **缺口与计划**：尚未与 PsychoPy/Psychtoolbox 在相同定义与参数下做对照，也未测内存分配；不可声称更快或更准。下一步先在文档明确公式与参数口径，再运行同口径对照并公开平台、硬件、重复次数与失败样本。
+- **缺口与计划**：已完成 SciPy 1.18.1 在同一 Weibull 目标上的外部拟合对照（logL 差 `2.94e-12`）；尚未与 PsychoPy/Psychtoolbox 或外部性能实现做同口径运行对照，也未测内存分配；不可声称更快或更准。
 
 ### 生态增量（25 分）
 
 - **2026-12-29 重新核对 Mooncakes**：`moon search psychophysics --limit 5` 仅返回本项目模块；`staircase` 返回本项目及其示例；`visual acuity` 无结果；`gabor` 另见图像处理/信号变换类项目（`walkzzz/image.process`、`hwlxmm/dsp`）但无相同视觉心理物理实验流程；`vision training` 返回游戏与脉冲神经网络等项目。结论只能表述为「在这些搜索结果中未见覆盖相同实验流程的成熟项目」，不宣称绝对首创或生态唯一。
 - **下游采用**：Lab 0.5.0 正式依赖并调用 Science 0.5.0（内部采用，不等同外部第三方）；本轮 Lab 新增三图/清晰图像完整实验模式继续调用 Science `staircase.Session`、`ContrastPair`、`frame.generate_local_layout` 等公开 API。尚无记录的外部第三方采用；未发现其他独立使用者。
-- **缺口与计划**：提供独立消费者示例（非 Lab）及清晰的本项目内部使用/第三方使用区分；下一步可在 Workspace 记录一个只依赖已发布包的示例消费者，不能编造第三方采用。
+- **缺口与计划**：本轮新增自包含示例（`contrast_sensitivity`、`staircase_robustness` 等），但它们属于项目提供的示例，不是第三方采用；仍待提供独立消费者案例并继续区分内部与外部使用。
 
 ### 开发与验证能力（25 分）
 
 - **已有证据**：以反例驱动修正（帧面积与局部窗口、半格下溢、单位混淆、会话重放），每个修正含最小反例、测试、独立复算与 CI；本轮新增对比敏感度测试含非法阈值与倒数溢出反例；Windows 原生曾因无 MSVC 被如实记录，安装 MSVC 后复测通过，`moon prove` 的 Windows 工具链异常单独记录为未覆盖。
-- **缺口与计划**：性能基准已完成；文档链接检查与外部参考对照尚未完成；Windows native 已复现，`moon prove` 仍限 Linux/WSL。
+- **缺口与计划**：性能基准、SciPy 外部拟合对照、benchmark 负例测试与对比敏感度边界验证已完成；Science CI 尚未加入文档链接检查；Windows native 已复现，`moon prove` 仍限 Linux/WSL。
 
 ## 仍待负责人确认
 
