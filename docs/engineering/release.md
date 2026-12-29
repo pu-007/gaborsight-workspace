@@ -56,13 +56,13 @@ moonx scripts/release.mbtx verify VERSION
 
 ## 版本计划
 
-下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`，Lab `b53ca07` 已接入并在同提交 CI 中通过五模式浏览器回归；Science `0.3.0` 已发布确定性阶梯会话与阈值估计，Lab `77917bc` 已接入并通过反馈 02 复测与同提交 CI，待发布 Lab `0.3.0`。后续模式按[阶段目标](../../GOALS.md#后续规划)推进。[当前接包与复验](../../tasks/active/GS-014.md#lab-接包与单图复验)。
+下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`，Lab `b53ca07` 已接入并在同提交 CI 中通过五模式浏览器回归；Science `0.3.0` 已发布确定性阶梯会话与阈值估计，Lab `77917bc` 已接入并通过反馈 02 复测与同提交 CI，Lab `0.3.0` 已发布（`2d651a6`）。后续模式按[阶段目标](../../GOALS.md#后续规划)推进。[当前接包与复验](../../tasks/active/GS-014.md#lab-接包与单图复验)。
 
 | 候选版本 | 独立价值 | 下游验收 |
 |---|---|---|
 | 0.1.0（已发布） | 显示几何、对比度、基础刺激生成、阶梯单步与两时段计划 | Lab 0.1.0 提供首发预览。接包后的单图从 Lab Git 构建运行 |
 | 0.2.0（已发布） | 多目标布局、局部布局与对比度配对 | Lab `b53ca07` 接入后以注册表依赖运行单图、三图与清晰图像，覆盖旧历史与失败恢复 |
-| 0.3.0（已发布） | 确定性几何阶梯会话、显式停止原因与阈值估计 | Lab `77917bc` 单图阈值路径接入，反馈 02 同条件 2/4 cpd 复测与合成估计会话通过；Lab 0.3.0 待发布 |
+| 0.3.0（已发布） | 确定性几何阶梯会话、显式停止原因与阈值估计 | Lab `77917bc` 单图阈值路径接入，反馈 02 同条件 2/4 cpd 复测与合成估计会话通过；Lab `0.3.0` 已发布 |
 | 0.4.0 或后续 | 条件控制、移图、拥挤、恢复和导出扩展 | 反馈 02/03 闭环、五模式逐一验证，断点前后一致、数据复算 |
 | 后续 | 汇总验证与接口整理 | 用新环境从发布包复现 |
 
@@ -110,4 +110,19 @@ moonx scripts/release.mbtx verify VERSION
 - 候选从 `work/science-estimate` 线性合并到主线：包含 0.2.0 之后的阶梯会话与估计提交（`949f7fa`、`bfb6007`）、将数组/循环改为可翻译增量状态的证明修正 `1e73aeb`、版本与文档提交 `c33efc6` 和 `af3f654`。四端各 116/116，`examples/staircase_session` 经独立 Python 参考复核（阈值 `0.3535533905932738`，log10 SD `0.2128603512745581`，最大绝对误差 `2.78e-17`），RC3 + Z3 下完整 `moonx scripts/release.mbtx check` 退出码 0；候选 ZIP 173 条目、493,797 字节。
 - 授权后运行 `dry-run 0.3.0 af3f654…` 返回 `Mooncakes preflight returned HTTP 202 Accepted.`，再执行 `publish 0.3.0 af3f654… --confirm-publish`：预检 202、正式响应 200、回查摘要与候选一致，脚本在临时消费者中安装并运行间距示例。
 - 发布后 `moon view pu-007/gaborsight-science@0.3.0 --json` 核对 checksum `b2720daf…`、`license=MIT`、`yanked=false`、`created_at=2026-12-28T17:54:14.819682+00:00`；版本列表同时列出 0.1.0、0.2.0、0.3.0。
-- 未创建 Git 标签、GitHub Release 或部署站点；Lab 0.3.0 依赖升级与反馈 02 复测仍在进行。
+- 未创建 Git 标签、GitHub Release 或部署站点；原 Lab 0.3.0 依赖升级与反馈 02 复测随后完成，见下节 Lab 发布记录。
+
+## Lab 0.3.0 发布 · 2026-12-29
+
+| 项 | 记录 |
+| --- | --- |
+| 模块与版本 | [`pu-007/gaborsight-lab@0.3.0`](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.3.0) |
+| 源提交与 CI | [2d651a6cb8f7ec3ee373fc2278a9259f64e94546](https://github.com/pu-007/gaborsight-lab/tree/2d651a6cb8f7ec3ee373fc2278a9259f64e94546) · [52434373588](https://github.com/pu-007/gaborsight-lab/actions/runs/52434373588) |
+| 发布时间 | 2026-12-29 10:46（北京时间；注册表 `created_at` 为 2026-12-29T02:46:00Z） |
+| 注册表摘要 | 92 个文件，SHA-256 `bed9a648be84b06a1b9c1c220f7a50430995158c7c6e666bf33dc79d57069ab2`，MIT，未弃用；依赖 `pu-007/gaborsight-science@0.3.0` 与 Rabbita `0.18.0`；版本列表含 0.1.0 与 0.3.0 |
+| 环境 | WSL Arch Linux，MoonBit `0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d`，无头 Chromium，`HOME=/home/pu` 保留 `pu-007` 登录 |
+
+- 候选来自 Lab `main` `2d651a6`（含 `6c5286f` 单图 `staircase.Session`/`Estimate` 接入、`005bb76` 复核修复与 0.2.0 旧会话浏览器回归、`77917bc` 脚本格式化、`2d651a6` 修复发布脚本 `publish` 预检：移除 `--frozen` 使解包源码的依赖检查可从注册表解析固定依赖）。`moonx scripts/release.mbtx check` 与 `dry-run 0.3.0 2d651a6…` 通过（check 92 文件、556,303 字节候选；预检返回 HTTP 202）。
+- 授权后执行 `publish 0.3.0 2d651a6… --confirm-publish`：预检 202、正式响应 200、回查摘要 `bed9a648…` 一致，脚本在临时消费者安装并独立构建下载源码（`web.js` 1,784,478 字节）。
+- 发布后 `moon view pu-007/gaborsight-lab@0.3.0 --json` 核对 checksum `bed9a648…`、`license=MIT`、`yanked=false`、`created_at=2026-12-29T02:46:00.825716+00:00`、依赖 Science 0.3.0 与 Rabbita 0.18.0；版本列表同时列出 0.1.0 与 0.3.0。
+- 未创建 Git 标签、GitHub Release 或部署站点；发布前 dry-run 曾因 `publish --frozen` 在解包校验时无法解析依赖而失败（当时注册表无 0.3.0 记录），修复后重跑 dry-run 与正式发布均通过。
