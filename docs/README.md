@@ -10,9 +10,9 @@
 | 刚接触项目，为什么四个仓库 | [条纹、间距与术语图解](project/README.md) → [范围决策](decisions/README.md) | [版本清单](../repositories.tsv) |
 | 想使用通用库 | [架构](architecture/README.md) → [Science 文档](https://github.com/pu-007/gaborsight-science/blob/main/docs/README.md) | 运行 `moon -C gaborsight-science run examples/spacing` |
 | 想做长期训练 | [五模式目标](project/training.md) → [数据流](architecture/contracts.md) | [Lab 实际能力](https://github.com/pu-007/gaborsight-lab#readme) |
-| 接手一个任务 | [任务索引](../tasks/README.md) → [协作](agents/README.md) → [MoonBit 工具](moonbit/README.md) | [验收方法](verification/README.md) |
+| 接手一个任务 | [任务索引](../tasks/README.md) → [Windows 开发与 WSL 复核](agents/workflow.md#windows-开发与-wsl-复核) → [MoonBit 工具](moonbit/README.md) | [验收方法](verification/README.md) |
 | 接手 MoonBit 365 | [Windows 原生环境与迁移说明](moonbit365-handoff.md) | [候选与阶段证据](../tasks/active/GS-014.md#三模式候选与-windows-迁移) |
-| 在 WSL Orca 复核 0.5.0 工作 | [0.5.0 审核交接](agents/orca-review-handoff-20261229.md) | [发布记录](engineering/release.md#science-050-发布--2026-12-29) |
+| 回查 0.5.0 历史证据 | [0.5.0 阶段审核交接](agents/orca-review-handoff-20261229.md) | [发布记录](engineering/release.md#science-050-发布--2026-12-29) |
 | 复核主线提交或发版 | [核对提交号与 CI](engineering/github-cli.md) → [独立复核](agents/review.md) | [真实应用反馈](feedback/README.md) |
 | 了解月赛选题 | [申报与验收](competition/README.md) → [填写格式与 Moon ELK 样本](competition/proposal.md) | 核对承诺与当前状态 |
 | 准备 README、指南、申报材料或阶段报告 | [写作与自查](agents/writing.md) | 拿一个例子检查读者能否照做并看懂结果 |

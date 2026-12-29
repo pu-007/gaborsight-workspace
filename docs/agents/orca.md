@@ -1,9 +1,9 @@
 # 在 Orca 中配置 GaborSight
 
-[协作目录](README.md) · [常驻协调者](../../bots/README.md) · [官方 Bots](https://orca.dev/docs/bots) · [CLI](https://orca.dev/docs/cli/reference)
+[协作目录](README.md) · [当前分工](workflow.md#windows-开发与-wsl-复核) · [CLI](https://orca.dev/docs/cli/reference)
 
-GaborSight 只注册 `gs-lead`。已有 Bot 直接在客户端核对项目绑定及主目录。新环境中，从 Bots → + → New bot → Start from scratch 创建，选定运行电脑、Agent 和 Workspace 项目，使用[角色说明](../../bots/gs-lead/SOUL.md)。首次运行先只读报告路径和 SHA。
+从负责人指定的 Orca 协调会话进入任务，先核对项目绑定、工作树和 SHA。
 
 运行 `orca worktree ps` 查看现有工作树。本机启动器也可能是 `orca-ide`，以当前会话提供的命令为准。新任务与已有执行者的交接见[直接分派](workflow.md#直接分派)。
 
-[Orca 的 Bot 主目录](https://github.com/stablyai/orca/blob/main/src/main/bots/bot-home.ts)由运行电脑管理。`bot.json` 和内部 Agent 指引由 Orca 生成，本地记忆、会话与运行配置留在本机。更新角色时保留负责人的定制，运行会话按需重新加载角色说明。
+旧的常驻 Bot 角色与注册资料可从[历史角色说明](../../bots/README.md)和[官方 Bots 文档](https://orca.dev/docs/bots)追溯。本地记忆、会话与运行配置由负责人维护并留在本机。

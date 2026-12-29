@@ -2,23 +2,21 @@
 
 [协作目录](README.md) · [主线推送](../engineering/github-cli.md) · [进度](../../PROGRESS.md)
 
+## Windows 开发与 WSL 复核
+
+后续主开发在 Windows 原生 MoonBit 365，使用 Git for Windows 和原生 MoonBit 工具链。Science 的 Windows native 构建和测试在 MSVC 环境完成。形式化证明与浏览器验收在 Linux/WSL 完成。WSL Orca 由当前协调会话分派工程、视觉与文档任务，每棵树只允许一位写入者。工程复核在独立树查接口、测试与复算，视觉复核实际操作和读图，文档复核从读者入口走通命令、链接和证据。共享公开类型、依赖或导出协议时串行修改。[原生构建与无头验证](../engineering/build.md) · [独立审查](review.md)
+
+三模式联调时，独立工程复核通过，WSL 无头视觉复核却发现停止后历史控件虽然获得焦点，焦点框仍在首屏之外。Windows 工作树修复后，独立复核在两档视口重新检查焦点、键盘打开历史、真实下载及记录是否被改写。这一轮留下了可复跑的失败条件和结果。交接类似任务时，用固定版本的 Skills 找到 `moon ide`、测试和证明入口，用公开类型及生成的 `.mbti` 指明跨仓契约。对阶梯等离散规则，用六次连对的反例与 `moon prove` 契约说明预期。焦点几何和按键路径用浏览器单独复验。[阻断与修复](../../tasks/active/GS-014.md#焦点阻断修订与原生复测--12-月-28-日) · [工程与视觉复核](../../tasks/active/GS-014.md#焦点修订的独立工程与视觉复核) · [证明入口](../moonbit/proof.md)
+
 ## 直接分派
 
-`gs-lead` 是唯一常驻协调者，直接用 Orca `worker-start` 发起任务。对同一工作的已有执行者，用 `send --to dispatch:<dispatch_id>` 交接或续跑。先查关联事项、现有执行者和工作树，确认各树只有一个写入者。共享公开类型、`moon.mod`、`moon.pkg` 或导出协议时串行修改。
+启动前运行 `scripts/status.sh`，对照 `git worktree list` 与 `orca worktree ps`，确认目标仓、远端 main、分支、HEAD、未提交改动和可写路径。跨平台并行时，用各端原生 Git 核对工作树状态与尚未推送的提交，遇到重叠保留独立候选。任务说明包含目标仓 `AGENTS.md`、适用技能、依赖版本、输入、验收条件和验证命令。Workspace 的工作树只包含父仓内容，子仓任务要明确指定目标仓的树。
 
-启动前运行 `scripts/status.sh`，对照 `git worktree list` 与 `orca worktree ps`。核对目标仓、分支、HEAD、未提交改动和可写路径。任务说明包含 Workspace 根路径、目标仓 `AGENTS.md`、适用技能、依赖版本、输入、验收条件和验证命令。Workspace 的工作树只包含父仓内容，子仓任务要明确指定目标仓的树。
-
-`orca orchestration worker-start --task <task_id> --worktree <selector>` 可在指定树上开启已建任务，临时任务用 `--spec-file` 提供任务说明，并追加下表对应的启动参数。新的独立代码工作树可由 `worker-start` 创建，指定目标仓和基础分支。review 使用与作者隔离的已有工作树，对固定提交只读复算，临时产物放在隔离目录。交回记录包含实际检出的 SHA 和复跑命令。
+`orca orchestration worker-start --task <task_id> --worktree <selector>` 可在指定树上开启已建任务，临时任务用 `--spec-file` 提供任务说明。新的独立代码工作树可由 `worker-start` 创建，指定目标仓和基础分支。复核者在与作者隔离的树中，对固定提交只读复算，临时产物放在隔离目录。交回记录包含实际检出的 SHA 和复跑命令。
 
 ## 新执行者默认设置
 
-| 分工 | 启动参数 | 核对重点 |
-| --- | --- | --- |
-| code | `--agent codex --model sevenai/gpt-6.2-sol --effort high` | 单一写入者，在分配路径先固定最小反例。 |
-| review | `--agent opencode --model magpie/seven-ds/deepseek-v4.1-flash --effort high` | 用已有独立树，只读复核，先独立推导预期。 |
-| visual | `--agent codex --model sevenai-6-3astra/gpt-6.3-astra --effort high` | 核对读图能力，交回实际操作和像素观察。 |
-
-启动前在执行主机用 `orca agent models --agent <agent>` 查询模型，已有树可加 `--worktree <selector>`。新建、接替或获准重试时显式指定 agent、model、effort，按回执核对实际配置与工作树。配置缺失或不符时报告具体限制，等待负责人决定。续接原会话沿用其实际配置。
+启动前用 `orca agent models --agent <agent>` 查询可用模型，已有树可加 `--worktree <selector>`。新建、接替或获准重试时显式指定当前任务要求的 agent、model、effort，按回执核对实际配置与工作树。配置缺失或不符时报告具体限制，等待负责人决定。续接原会话沿用其实际配置。视觉任务还须核对无头操作与读图能力。
 
 ## 额度暂停
 
@@ -40,11 +38,11 @@ Science 发布前可在隔离副本固定两仓提交，预演公开接口。只
 
 ## 规则变更与功能交接
 
-原作者维护公开文档和图注。需要协助时由 `gs-lead` [直接安排改稿与复核](writing.md)，复核者检查改稿后的原意、版本和证据。
+原作者维护公开文档和图注。协调会话可按任务[安排改稿与复核](writing.md)，复核者检查改稿后的原意、版本和证据。
 
 复杂代码交接时附 [MoonBit 验证记录](../moonbit/proof.md)：说明实际函数、运行时检查、可执行规格、证明目标及反例。证明受限时保留最小诊断和确定性复测命令。复核者检查前提是否成立，图像与浮点另列证据。
 
-- 每次改规则，先标明影响哪些仓库与角色。同步 Workspace 的 `AGENTS.md`、对应专题和受影响项目文档，检查 [Bot 说明与 gs-lead 的职责](../../bots/README.md)。本地记忆由负责人维护，交接只说明同步状态。复核时查找仍在引用旧规则的入口。
+- 改规则时，标明受影响的仓库与角色。同步本次授权范围内的 `AGENTS.md`、专题和导航。其他仓库与本地配置交各自维护者处理。复核仍引用旧规则的入口。
 - 功能交付说明选图理由，采用时附源文件、提交、尺寸、压缩前后字节数和读图结论。没有合适素材时说明缺口。后续功能变更要核对相关 README 和功能页。详见[选图与压缩](../verification/visual.md#文档配图)。
 
 交接示例：`GS-001 · science@<SHA> · 几何包 · 90° 解析用例通过 · 离轴采样待验证 · 下一步由 review worker 复算`。状态变化时更新任务，协调者同步摘要。没有运行证据的步骤写“未验证”。

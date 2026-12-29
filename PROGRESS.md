@@ -1,10 +1,14 @@
-# 进度 · 2026-12-28
+# 进度 · 2026-12-29
 
 [任务和待办](tasks/README.md) · [阶段验收](GOALS.md#当前阶段验收) · [申报清单](docs/competition/checklist.md)
 
-`gs-lead` 现为唯一常驻协调者，直接按任务分派 Orca worker。[分派规则](docs/agents/workflow.md) · [阶段交接](docs/agents/maintenance.md#12-月-28-日阶段交接)。
-
 负责人于 12 月 24 日确认十二月申报已完成，12 月 28 日亲自确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。两项的通知细节、赛事终验和奖励状态待确认。[申报与验收清单](docs/competition/checklist.md)。
+
+## Workspace 文档接续 · 12 月 29 日
+
+- 从 Workspace `bec8c3f49efcaf4267c9b47b15ec530be4834611` 所在的远端主线在独立 WSL 树起步。先运行 `scripts/status.sh` 和 Skills 校验，并用 Windows 原生 Git 只读核对工作树。范围为首页、开发约定和现行协作导航。[首页](README.md) · [开发约定](AGENTS.md)
+- Windows MoonBit 365 继续主开发，WSL Orca 承接分派的工程、视觉和文档工作。复验基线为 Science `284b576`、Lab `d6de0f9`。这两个主线版本均为 0.6.0 候选，Mooncakes 最新均为 0.5.0，Lab 依赖 Science 0.5.0。[工作流](docs/agents/workflow.md#windows-开发与-wsl-复核) · [Science CI](https://github.com/pu-007/gaborsight-science/actions/runs/52503218646) · [Lab CI](https://github.com/pu-007/gaborsight-lab/actions/runs/52492592752) · [历史交接](docs/agents/maintenance.md#12-月-28-日阶段交接)
+- 在 WSL RC3 复跑首页 Science JS 示例及独立 Python 参考（最大绝对误差 `7.22e-16`），Science 证明 22 个目标通过。Lab 构建和无头 `tests/preview.py` 通过，已查看交换时段后的预览图。此轮软件复现覆盖首页入口，实机测量仍另行安排。
 
 ## Windows 原生 MSVC 验证 · 12 月 29 日
 

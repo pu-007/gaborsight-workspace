@@ -2,7 +2,7 @@
 
 [工程目录](README.md) · [环境与依赖](../moonbit.md) · [故障处理](troubleshooting.md)
 
-以 Linux / WSL 为基线。需要 Git、Bash、MoonBit、C 编译器、Node.js、Python 3.10+ 和 Z3。当前两仓[主线 CI](release.md#固定脚本)使用 `moon 0.1.20261218`、`moonc v1.0.0-rc3`。重建[首发联验基线](../../repositories.tsv)用 RC2；两版生成的 `.mbti` 文件头有差异。仅使用库可直接运行 [Science 快速开始](https://github.com/pu-007/gaborsight-science#readme)。新开发环境在 Workspace 根执行以下步骤。
+Linux / WSL 联验需要 Git、Bash、MoonBit、C 编译器、Node.js、Python 3.10+ 和 Z3。当前[联验基线](../../repositories.tsv)使用 `moon 0.1.20261218`、`moonc v1.0.0-rc3`。复现[历史首发](release.md#首次发布)时，用对应记录的工具版本；RC2 和 RC3 生成的 `.mbti` 文件头有差异。仅使用库可直接运行 [Science 快速开始](https://github.com/pu-007/gaborsight-science#readme)。WSL 新开发环境在 Workspace 根执行以下步骤。
 
 ```sh
 moon version --all
@@ -14,6 +14,8 @@ scripts/verify.sh
 ```
 
 已有 Z3 时跳过安装。初始化自动核对官方技能，克隆两个独立的 main，默认不拉 Archive。需要历史参照用 `scripts/bootstrap.sh --with-archive`。已有目录若 origin 不匹配会停止，脚本不切分支、不拉取已有仓。`repositories.tsv` 记录联验 SHA，`scripts/status.sh` 显示是否偏离。离线开发在已有完整依赖和技能缓存时可直接使用各仓命令。
+
+Windows 上用 Git for Windows 和原生 MoonBit 开发。Science 的 native 构建和测试从 MSVC x64 开发环境执行，先确认 `where.exe cl.exe` 和 `where.exe link.exe`，再运行 `moon build --target native` 与 `moon test --target native --deny-warn`。原生实测范围见[进度记录](../../PROGRESS.md#windows-原生-msvc-验证--12-月-29-日)。证明和无头浏览器验收在 Linux / WSL 做。[Science Windows 快速开始](https://github.com/pu-007/gaborsight-science/blob/main/docs/quickstart.md) · [证明](../moonbit/proof.md)
 
 ## 开发时选择最小运行路径
 
