@@ -2,7 +2,7 @@
 
 [文档地图](../README.md) · [当前进度](../../PROGRESS.md) · [阶段目标](../../GOALS.md) · [发布记录](../engineering/release.md) · [任务 GS-014](../../tasks/active/GS-014.md)
 
-本文件给回到 WSL Orca 的原 `orca-bot` 使用，说明 2026-12-29 本轮完成的工作、开发方式、提交与文件位置，以及建议的独立审核入口。所有改动已提交并推送到各仓 `main`，工作树干净；未创建 Git 标签、GitHub Release，也未部署站点。
+本文件给回到 WSL Orca 的原 `orca-bot` 使用，说明 2026-12-29 本轮完成的工作、开发方式、提交与文件位置，以及建议的独立审核入口。所有改动已提交并推送到各仓 `main`，工作树干净；未创建 Git 标签、GitHub Release，也未部署站点。本文件本身在 0.5.0 记录提交之后加入 Workspace `main`，审核时以 `git rev-parse HEAD` 为准。
 
 ## 1. 结论
 
@@ -22,7 +22,7 @@
 
 | 对象 | 工作目录 | 分支/HEAD | 状态 |
 |---|---|---|---|
-| Workspace | `C:\Users\zion\gabor-sight-workspace` | `main` = `7e49c76ed2f287b2377007708f368077d9c5acf3` | 干净，已推送 |
+| Workspace | `C:\Users\zion\gabor-sight-workspace` | 0.5.0 记录提交 `7e49c76ed2f287b2377007708f368077d9c5acf3`，其后加入本交接文档 | 干净，已推送 |
 | Science 开发工作树 | `C:\Users\zion\gabor-sight-workspace\.worktrees\science-estimate` | 分支 `work/science-estimate`，HEAD `c7e95499fd524537a6989d154699decd8213ceed` | 干净，已推送到远端 `main` |
 | Lab 开发工作树 | `C:\Users\zion\gabor-sight-workspace\.worktrees\lab-modes` | 分支 `work/lab-modes`，HEAD `6a0af3a53544777565f03f71097143f8ec5e6a0e` | 干净，已推送到远端 `main` |
 
