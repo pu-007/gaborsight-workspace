@@ -4,7 +4,7 @@
 
 ## 当前阶段验收
 
-12 月 23 日的单图源码演示、当时的三仓文档与原 Science 单项目参考稿已完成复核。两仓 `0.1.0` 已发布，下载后的独立安装也已验证。应用反馈完成 1/3。[历史验证](PROGRESS.md#12-月-23-日验证记录) · [原排期](https://github.com/pu-007/gaborsight-workspace/blob/b24bb88eeff9a2957300604ec50e99264b031fab/GOALS.md)
+12 月 23 日的单图源码演示、当时的三仓文档与原 Science 单项目参考稿已完成复核。两仓 `0.1.0` 已发布，下载后的独立安装也已验证。当时应用反馈完成 1/3，现已完成 3/3（详见下方及[应用反馈](docs/feedback/README.md)）。[历史验证](PROGRESS.md#12-月-23-日验证记录) · [原排期](https://github.com/pu-007/gaborsight-workspace/blob/b24bb88eeff9a2957300604ec50e99264b031fab/GOALS.md)
 
 2026 年 12 月 28 日，负责人确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。后续由仅可在 Windows 运行的 MoonBit 365 接手。赛事终验按[交付核查](docs/competition/checklist.md#交付核查)及正式承诺另行记录。
 
@@ -19,6 +19,7 @@
 - Science `0.3.0` 已发布（2026-12-29 01:54 北京时间）：源提交 `af3f654`、同提交 CI [52351510576](https://github.com/pu-007/gaborsight-science/actions/runs/52351510576)、注册表摘要 `b2720daf…`、173 个文件；包含确定性几何阶梯会话、停止原因、阈值估计与示例，预检 202、正式上传 200、消费者安装回查通过。[发布记录](docs/engineering/release.md#science-030-发布--2026-12-29)。
 - 反馈 02 已完成（2/3）：Lab `77917bc` 依赖 Science `0.3.0`，单图改用 `staircase.Session`/`Estimate`，保存配置、应答序列与 `Transition`，保留 0.1.0/0.2.0 只读入口并新增 0.2.0 浏览器回归；同条件 2 cpd/4 cpd 复测与满足估计条件的合成会话、独立重放和复核通过，同提交 CI [52432718927](https://github.com/pu-007/gaborsight-lab/actions/runs/52432718927) 成功。[反馈记录](docs/feedback/02-stop-estimate.md#2026-12-29-发布包复测与闭环)。
 - Lab `0.3.0` 已发布（2026-12-29 10:46 北京时间）：源提交 `2d651a6`、同提交 CI [52434373588](https://github.com/pu-007/gaborsight-lab/actions/runs/52434373588)、92 个文件、SHA-256 `bed9a648…`；预检 202、正式上传 200、临时消费者安装与 `moon view` 回查通过。[发布记录](docs/engineering/release.md#lab-030-发布--2026-12-29)。
+- 反馈 03 已完成（3/3）：三图多目标布局与 σ/λ 单位、五模式切换/恢复/重复提交、JSON/CSV 导出与独立回放均在 Science 0.2.0/0.3.0 与 Lab 0.3.0 发布包上通过，旧记录兼容。[反馈记录](docs/feedback/03-conditions-replay.md#03--多模式条件切换恢复与导出回放)。
 
 ## 后续规划
 
