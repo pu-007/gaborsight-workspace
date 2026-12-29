@@ -2,7 +2,7 @@
 
 [申报与验收清单](checklist.md) · [Science 验收矩阵](acceptance-matrix-science.md) · [项目进度](../../PROGRESS.md) · [Lab 仓库](https://github.com/pu-007/gaborsight-lab)
 
-核对日期：2026-12-29。上一轮独立验收基线为 `6a0af3a53544777565f03f71097143f8ec5e6a0e`（0.5.0 已发布）；本轮主线提交 `7f79b5ec87d79484625a5f257cc7ad316442d492` 修复单图/移图题量说明并由协议配置统一生成说明，新增三图与清晰图像完整自适应实验模式（与四题演示隔离），`moon.mod` 版本为未发布的 `0.6.0` 候选。已发布最新版本仍为 Mooncakes `0.5.0`。以下每条区分「当前状态 / 证据 / 提交 / 复现命令 / 公开链接 / 仍存问题 / 解决办法 / 验收条件」。
+核对日期：2026-12-29。上一轮独立验收基线为 `6a0af3a53544777565f03f71097143f8ec5e6a0e`（0.5.0 已发布）；本轮主线提交 `7f79b5ec87d79484625a5f257cc7ad316442d492` 修复单图/移图题量说明并由协议配置统一生成说明，新增三图与清晰图像完整自适应实验模式（与四题演示隔离）；后续 `c31eab0` / `d6de0f9f3047cf93292082915211d1dbbbfbb128` 把完整模式两档视口无头流程、实际下载、独立复算、篡改拒绝与截图纳入仓库脚本和 CI。`moon.mod` 版本为未发布的 `0.6.0` 候选。已发布最新版本仍为 Mooncakes `0.5.0`。以下每条区分「当前状态 / 证据 / 提交 / 复现命令 / 公开链接 / 仍存问题 / 解决办法 / 验收条件」。
 
 ## 阶段三九项标准
 
@@ -20,7 +20,7 @@
 
 - **状态**：满足。
 - **证据**：公开 main 可克隆；本轮提交将协议文案配置、完整模式、测试和文档集中记录，历史中保留失败样本与修正提交。
-- **提交**：`7f79b5ec87d79484625a5f257cc7ad316442d492`。
+- **提交**：`d6de0f9f3047cf93292082915211d1dbbbfbb128`（含前序 `7f79b5e`、`c31eab0`）。
 - **复现命令**：`git clone https://github.com/pu-007/gaborsight-lab.git`、`git log --oneline -10`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-lab/commits/main>。
 - **仍存问题**：无。
@@ -51,12 +51,12 @@
 ### 5. 持续集成覆盖检查、构建和测试
 
 - **状态**：满足基础要求，完整模式浏览器步骤待加入 CI。
-- **证据**：`.github/workflows/ci.yml` 包含 `moon fmt --check`、脚本格式检查、`moon check --deny-warn`、`moon build`、`moon test --deny-warn`、released Science 归档来源核验、`tests/preview.py`、单图/移图/拥挤/旧版本/三图/清晰图像浏览器回归与复算、证据清单与发布脚本测试。本轮同提交 push CI [52484692079](https://github.com/pu-007/gaborsight-lab/actions/runs/52484692079) 已成功。
+- **证据**：`.github/workflows/ci.yml` 包含 `moon fmt --check`、脚本格式检查、`moon check --deny-warn`、`moon build`、`moon test --deny-warn`、released Science 归档来源核验、`tests/preview.py`、单图/移图/拥挤/旧版本/三图/清晰图像浏览器回归与复算、证据清单与发布脚本测试。本轮两提交 push CI 均成功：[7f79b5e](https://github.com/pu-007/gaborsight-lab/actions/runs/52484692079) 与 [c31eab0](https://github.com/pu-007/gaborsight-lab/actions/runs/52488113517)（含新的完整模式浏览器、下载复算与篡改拒绝步骤）。
 - **提交**：`7f79b5ec87d79484625a5f257cc7ad316442d492`。
 - **复现命令**：见 workflow；本地对应 `moon fmt --check && moon check --deny-warn && moon build && moon test --deny-warn` 与 WSL `python3 tests/preview.py`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-lab/blob/main/.github/workflows/ci.yml>。
-- **仍存问题**：本轮完整实验模式的自定义无头 smoke 只在本地执行，尚未作为仓库脚本加入 CI；CI 尚未包含文档链接检查。
-- **解决办法**：把已验证的完整模式无头流程并入现有浏览器脚本，在独立上下文和两档视口下自动断言存储键与字段；加文档链接检查。
+- **仍存问题**：完整模式浏览器脚本已在 1440×900 DPR 1 与 1920×1080 DPR 2 通过并加入 CI；CI 尚未包含文档链接检查。
+- **解决办法**：加入跨模式完整故障矩阵与文档链接检查。
 - **验收条件**：CI 覆盖格式、检查、构建、测试、浏览器回归、复算和文档检查，且无跳过步骤被当成通过。
 
 ### 6. 至少一个可运行示例或最小使用样例
@@ -73,12 +73,12 @@
 ### 7. 完整测试覆盖核心功能路径
 
 - **状态**：基本满足，仍有未覆盖矩阵。
-- **证据**：Windows 原生 JS `moon test --deny-warn` 57/57 通过（原 49 + 协议文案 3 + 完整模式 5 及 1 项新增覆盖）；WSL 隔离无头 Chromium 通过 `tests/preview.py`（预览与校准）和本轮完整模式 smoke（同源入口文本、校准、练习不落盘、首次正式作答写入 `gabor-sight:clear:full:v1:a:registry:<SHA>` 与 `gabor-sight:triplet_flanker_spacing_2ifc_full_v1:v1:a:registry:<SHA>`、阶梯配置与刺激条件字段）。既有单图/移图/拥挤/三图/清晰图像演示浏览器与复算基线保留在 CI；同提交 Lab CI [52484692079](https://github.com/pu-007/gaborsight-lab/actions/runs/52484692079) 已通过全部步骤。
+- **证据**：Windows 原生 JS `moon test --deny-warn` 57/57 通过（原 49 + 协议文案 3 + 完整模式 5 及 1 项新增覆盖）；WSL 隔离无头 Chromium 通过 `tests/preview.py`（预览与校准）和本轮完整模式 smoke（同源入口文本、校准、练习不落盘、首次正式作答写入 `gabor-sight:clear:full:v1:a:registry:<SHA>` 与 `gabor-sight:triplet_flanker_spacing_2ifc_full_v1:v1:a:registry:<SHA>`、阶梯配置与刺激条件字段）。本轮新增 `tests/full_modes.py` 在两模式、两档视口（1440×900 DPR 1 与 1920×1080 DPR 2）中完成 7 次合成作答至 2 次反转停止、退出全屏、实际下载 JSON/CSV、独立 Python 重算阶梯/阈值/\(log10_sd\)/单位/校准与 CSV 行，并拒绝阈值与估计原因篡改；截图（1440×900 DPR 1，`docs/images/full-*.webp`）已由本地实际查看。既有单图/移图/拥挤/三图/清晰图像演示浏览器与复算基线保留在 CI；Lab CI [52488113517](https://github.com/pu-007/gaborsight-lab/actions/runs/52488113517)（c31eab0）与 [52492592752](https://github.com/pu-007/gaborsight-lab/actions/runs/52492592752)（d6de0f9，完整模式两档视口）均成功。
 - **提交**：`7f79b5ec87d79484625a5f257cc7ad316442d492`。
 - **复现命令**：`moon test --target js --deny-warn`；WSL `tests/preview.py`；CI 中的 `tests/single-demo.mbtx`、`tests/modes-browser.mbtx`、`tests/triplet-browser.mbtx`、`tests/clear_demo.py` 等。
 - **公开链接**：<https://github.com/pu-007/gaborsight-lab/blob/main/docs/testing.md>。
-- **仍存问题**：跨模式完整故障矩阵（六入口同源切换、多槽并发、练习/正式隔离、跨标签并发、存储失败、旧版本迁移、非法校准、不完整历史、实际 JSON/CSV 下载与独立复算对完整模式、数据篡改反例、可访问性与键盘焦点）尚未全部自动化；完整模式的导出下载与复算仍需浏览器脚本；读屏、实体设备亮度/视距/发光时间未验证。
-- **解决办法**：扩展 `tests/clear_demo.py` 或新增组合脚本，加入完整模式下载、独立复算与篡改反例；在 CI 两档视口运行并保存证据清单；未覆盖条件继续标为未验证。
+- **仍存问题**：跨模式完整故障矩阵（六入口同源切换、多槽并发、练习/正式隔离、跨标签并发、存储失败、旧版本迁移、非法校准、不完整历史、可访问性与键盘焦点）尚未全部自动化；完整模式浏览器脚本目前只覆盖 1440×900 DPR 1；读屏、实体设备亮度/视距/发光时间未验证。
+- **解决办法**：扩展组合脚本覆盖两档视口与其余故障场景并保存证据清单；未覆盖条件继续标为未验证。
 - **验收条件**：核心故障矩阵都有可复跑测试与最小失败样本记录，不把未验证写成通过。
 
 ### 8. 发布到 Mooncakes
@@ -106,7 +106,7 @@
 
 ### 工程深度与实现强度（25 分）
 
-- **已有证据**：五模式和独立方向协议均有完整会话状态机、校准、练习隔离、失败恢复、重放校验、本地历史和 JSON/CSV 导出；本轮把三图和清晰图像从四题演示推进为独立完整自适应测量，同时保留演示并分离协议标识。
+- **已有证据**：五模式和独立方向协议均有完整会话状态机、校准、练习隔离、失败恢复、重放校验、本地历史和 JSON/CSV 导出；本轮把三图和清晰图像从四题演示推进为独立完整自适应测量，同时保留演示并分离协议标识；完整模式实际下载、独立复算和篡改拒绝已进入 CI，截图已人工读图。
 - **缺口与计划**：长期历史筛选/趋势图、JSON 导入、跨会话可比性提示、UI 精修尚未完成；按真实用户流程补本地数据模型与可复算导出。
 
 ### 技术贡献与攻关（25 分）

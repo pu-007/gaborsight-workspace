@@ -32,8 +32,8 @@ GaborSight 把视觉实验里的三个问题放到一起检验：屏幕上的图
 
 ## 一个项目，两项软件，四个仓库
 
-- **Science**：从源码[生成第一张单目标灰度图](https://github.com/pu-007/gaborsight-science/blob/a7e2eb67f425977c47166d312fecab11138bbc31/frame/README.mbt.md)。同一套方法可在 Native、JavaScript、Wasm 和 Wasm GC 上运行。[从 Mooncakes 获取 0.1.0](https://mooncakes.io/docs/pu-007/gaborsight-science)。
-- **Lab**：[0.1.0 源码包](https://mooncakes.io/docs/pu-007/gaborsight-lab)默认打开的是预览和全屏校准，不记录作答。要体验练习、正式作答、历史和导出，按[单图演示](tasks/active/GS-012.md#从练习到分频结果)重建固定源码组合。其余四种模式见[训练计划](docs/project/training.md)。
+- **Science**：从源码[生成第一张单目标灰度图](https://github.com/pu-007/gaborsight-science/blob/main/frame/README.mbt.md)，也可从 Mooncakes 获取已发布的 [`0.5.0`](https://mooncakes.io/docs/pu-007/gaborsight-science@0.5.0)（当前 main 带未发布的 `0.6.0` 候选，如对比敏感度与帧生成 benchmark）。同一套方法可在 Native、JavaScript、Wasm 和 Wasm GC 上运行。
+- **Lab**：Mooncakes 已发布的 [`0.5.0`](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.5.0) 与当前 main 提供全屏校准、练习、正式作答、历史、恢复与 JSON/CSV 导出；当前 main 的 `0.6.0` 候选新增三图与清晰图像完整自适应实验模式（与四题演示隔离），使用见 [Lab README](https://github.com/pu-007/gaborsight-lab#readme) 与[五种模式说明](https://github.com/pu-007/gaborsight-lab/blob/main/docs/training.md)。
 - **Workspace**：本仓保存[应用反馈](docs/feedback/README.md)、[科学文档规划](docs/project/science-docs.md)和[多仓开发实例](docs/competition/brief.md)，便于从现象追到测试和修复。
 - **[GaborSight Archive](https://github.com/pu-007/gaborsight-archive)**：只读保留 TypeScript + Vue 原作、五种训练模式和数据设计，原创代码采用 MIT 许可。
 
@@ -65,7 +65,7 @@ flowchart TD
 
 ## 本地复现
 
-需要 Git、[MoonBit](https://www.moonbitlang.com/download)、C 编译器、Node.js、Python 3.10+ 和 Z3 4.15.4。下列命令默认取主线，使用 [RC3 工具链](docs/engineering/build.md)。复现两仓 0.1.0 首发联验时，按 [版本清单](repositories.tsv) 检出首发提交，使用 `moon 0.1.20261207` 与 `moonc v1.0.0-rc2`。
+需要 Git、[MoonBit](https://www.moonbitlang.com/download)、C 编译器、Node.js、Python 3.10+ 和 Z3 4.15.4。下列命令默认取主线，使用 [RC3 工具链](docs/engineering/build.md)（本机验证为 `moon 0.1.20261218` / `moonc v1.0.0-rc3`）。子仓核对提交见 [版本清单](repositories.tsv)；两仓 `0.1.0` 首发联验使用 `moon 0.1.20261207` / `moonc v1.0.0-rc2` 的历史记录保留在[发布记录](docs/engineering/release.md#首次发布)。
 
 ```sh
 git clone https://github.com/pu-007/gaborsight-workspace.git
