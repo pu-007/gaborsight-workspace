@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="600" viewBox="0 0 720 600" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">GaborSight 三仓架构</title>
+  <desc id="desc">Workspace 记录协调与证据，Lab 是浏览器应用，Science 是可独立使用的科学库；Lab 依赖已发布的 Science，Archive 只读。</desc>
+  <rect width="720" height="600" fill="#ffffff"/>
+  <text x="32" y="34" font-size="20" font-weight="700" fill="#111827">Science · Lab · Workspace 组合架构</text>
+  <text x="32" y="56" font-size="13" fill="#4b5563">依赖方向单向：Lab 调用已发布的 Science；Workspace 锁定版本与证据，不是构建前提。</text>
+
+  <rect x="40" y="82" width="640" height="78" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="60" y="110" font-size="17" font-weight="700" fill="#111827">Workspace · 协调、决策与复现证据</text>
+  <text x="60" y="132" font-size="13" fill="#374151">任务边界 · 版本配对 · 失败样本与规则 · 独立复核记录 · GitHub/CI 核对</text>
+  <text x="60" y="150" font-size="12" fill="#6b7280">不参与 Science/Lab 构建，不复制科学算法；只保留可公开的脱敏材料</text>
+
+  <line x1="360" y1="160" x2="360" y2="192" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="374" y="181" font-size="12" fill="#6b7280">记录、核对与交接</text>
+
+  <rect x="40" y="196" width="640" height="126" rx="10" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="60" y="226" font-size="17" font-weight="700" fill="#111827">Lab · MoonBit + Rabbita 浏览器应用</text>
+  <text x="60" y="250" font-size="13" fill="#374151">设备与全屏校准 · 练习隔离 · 两时段/单时段呈现 · 键盘作答 · 焦点管理</text>
+  <text x="60" y="272" font-size="13" fill="#374151">单图 / 三图（两协议与对照）/ 清晰图像 / 移图 / 拥挤 / 拥挤方向识别</text>
+  <text x="60" y="294" font-size="13" fill="#374151">中断恢复 · 每次尝试的校准与来源 · 本地历史 · JSON/CSV 导出 · 只读旧会话</text>
+  <text x="60" y="312" font-size="12" fill="#6b7280">Lab 只支持 JS 目标；不复制 Science 的公式、几何或阶梯算法</text>
+
+  <line x1="360" y1="322" x2="360" y2="364" stroke="#0072b2" stroke-width="3"/>
+  <polygon points="352,358 368,358 360,372" fill="#0072b2"/>
+  <text x="360" y="347" font-size="13" font-weight="600" fill="#0072b2" text-anchor="middle">Mooncakes 发布包依赖：Lab → Science（当前 0.5.0）</text>
+
+  <rect x="40" y="376" width="456" height="160" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="60" y="406" font-size="17" font-weight="700" fill="#111827">Science · 可独立使用的心理物理库</text>
+  <text x="60" y="430" font-size="13" fill="#374151">显示几何 · 线性光/sRGB · Michelson 对比度</text>
+  <text x="60" y="452" font-size="13" fill="#374151">Gabor 采样 · 8 位量化/Bayer · Tumbling E</text>
+  <text x="60" y="474" font-size="13" fill="#374151">局部/多目标帧 · 两时段计划 · 阶梯会话/估计</text>
+  <text x="60" y="496" font-size="13" fill="#374151">模拟观察者 · Weibull 拟合 · 拥挤/移图协议</text>
+  <text x="60" y="520" font-size="12" fill="#6b7280">目标：Native · JS · Wasm · Wasm GC；独立 Python 参考</text>
+
+  <rect x="512" y="376" width="168" height="160" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-dasharray="5 4"/>
+  <text x="526" y="406" font-size="15" font-weight="700" fill="#111827">Archive</text>
+  <text x="526" y="430" font-size="12" fill="#374151">只读历史参照</text>
+  <text x="526" y="452" font-size="12" fill="#374151">TS + Vue 初版</text>
+  <text x="526" y="474" font-size="12" fill="#374151">不修改、不发布</text>
+  <text x="526" y="496" font-size="12" fill="#374151">不恢复未授权素材</text>
+  <text x="526" y="518" font-size="12" fill="#6b7280">不作为正确性基准</text>
+
+  <text x="40" y="566" font-size="12" fill="#6b7280">注：0.6.0 候选的新接口尚未发布，Lab 主线仍只调用已发布的 Science 0.5.0；详见发布记录与证据导航。</text>
+</svg>

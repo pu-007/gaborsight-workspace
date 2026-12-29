@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="870" viewBox="0 0 720 870" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">刺激生成与实验数据流</title>
+  <desc id="desc">从 Lab 校准开始，经显示几何、刺激参数、量化帧、呈现作答、计划与状态、阶梯估计到导出和独立复算的流程。</desc>
+  <rect width="720" height="870" fill="#ffffff"/>
+  <text x="32" y="34" font-size="20" font-weight="700" fill="#111827">刺激生成与实验数据流</text>
+  <text x="32" y="56" font-size="13" fill="#4b5563">左侧是 Lab 负责的设备、交互与记录；右侧是 Science 负责的几何、刺激、状态与估计。</text>
+
+  <rect x="30" y="78" width="660" height="70" rx="10" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="48" y="104" font-size="15" font-weight="700" fill="#111827">① Lab 校准与显示条件</text>
+  <text x="48" y="126" font-size="13" fill="#374151">CSS 卡宽、视距、DPR/缩放、绘图缓冲宽高；重校后旧测量失效</text>
+  <text x="48" y="141" font-size="12" fill="#6b7280">跨字段一致性校验：宽度、缓冲、DPR 与视距不能各自合法却互相矛盾</text>
+  <line x1="360" y1="148" x2="360" y2="164" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,160 368,160 360,171" fill="#94a3b8"/>
+
+  <rect x="30" y="172" width="660" height="70" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="48" y="198" font-size="15" font-weight="700" fill="#111827">② Science 显示几何与采样检查</text>
+  <text x="48" y="220" font-size="13" fill="#374151">给定视距、密度与角度/像素换算；单侧与全宽公式分开；Nyquist 边界拒绝</text>
+  <text x="48" y="235" font-size="12" fill="#6b7280">非法尺寸、非有限值、不可表示结果以受检错误返回，不静默裁剪</text>
+  <line x1="360" y1="242" x2="360" y2="258" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,254 368,254 360,265" fill="#94a3b8"/>
+
+  <rect x="30" y="266" width="660" height="70" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="48" y="292" font-size="15" font-weight="700" fill="#111827">③ 刺激条件与单位</text>
+  <text x="48" y="314" font-size="13" fill="#374151">Spacing(λ / σ / 度)、载频 cpd、方向、相位、对比度、背景、间距与布局</text>
+  <text x="48" y="329" font-size="12" fill="#6b7280">同时保存原始输入单位与换算后的度数；协议 ID 与条件彼此独立</text>
+  <line x1="360" y1="336" x2="360" y2="352" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,348 368,348 360,359" fill="#94a3b8"/>
+
+  <rect x="30" y="360" width="660" height="76" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="48" y="386" font-size="15" font-weight="700" fill="#111827">④ 帧生成、量化与局部窗口</text>
+  <text x="48" y="408" font-size="13" fill="#374151">线性光叠加 → 一次 sRGB 编码 → 8 位码值；就近或全局原点 Bayer</text>
+  <text x="48" y="423" font-size="12" fill="#6b7280">局部窗口按全画布坐标计算；上限、面积与采样错误分别报告</text>
+  <line x1="360" y1="436" x2="360" y2="452" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,448 368,448 360,459" fill="#94a3b8"/>
+
+  <rect x="30" y="460" width="660" height="76" rx="10" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="48" y="486" font-size="15" font-weight="700" fill="#111827">⑤ Lab 呈现与作答</text>
+  <text x="48" y="508" font-size="13" fill="#374151">两时段/单时段、灰间隔、应答窗；失焦、退全屏、迟帧、超时、重复按键</text>
+  <text x="48" y="523" font-size="12" fill="#6b7280">每次尝试记录当时的校准、事件与无效原因；无效尝试不推进阶梯</text>
+  <line x1="360" y1="536" x2="360" y2="552" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,548 368,548 360,559" fill="#94a3b8"/>
+
+  <rect x="30" y="560" width="660" height="70" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="48" y="586" font-size="15" font-weight="700" fill="#111827">⑥ 计划与确定性状态</text>
+  <text x="48" y="608" font-size="13" fill="#374151">种子、算法版本、下一状态、目标时段/布局；重试沿用原计划，不重抽</text>
+  <text x="48" y="623" font-size="12" fill="#6b7280">同一试次至多提交一次；过期回调与旧事件不得改变新会话</text>
+  <line x1="360" y1="630" x2="360" y2="646" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,642 368,642 360,653" fill="#94a3b8"/>
+
+  <rect x="30" y="654" width="660" height="70" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="48" y="680" font-size="15" font-weight="700" fill="#111827">⑦ 阶梯会话、停止与阈值估计</text>
+  <text x="48" y="702" font-size="13" fill="#374151">几何/线性步长、上下规则、反转与边界命中；显式停止/估计原因</text>
+  <text x="48" y="717" font-size="12" fill="#6b7280">证据不足时返回空阈值与原因；模拟观察者检验短协议的估计率与 RMSE</text>
+  <line x1="360" y1="724" x2="360" y2="740" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="352,736 368,736 360,747" fill="#94a3b8"/>
+
+  <rect x="30" y="748" width="660" height="56" rx="10" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="48" y="773" font-size="15" font-weight="700" fill="#111827">⑧ 本地历史、JSON/CSV 导出与独立复算</text>
+  <text x="48" y="793" font-size="12" fill="#374151">保存协议、单位、条件、校准、计划、应答、转移与缺失原因；Python 参考逐字段重放并拒绝单字段篡改</text>
+</svg>

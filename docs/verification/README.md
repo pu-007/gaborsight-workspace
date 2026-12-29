@@ -1,6 +1,6 @@
 # 测试方法与证据矩阵
 
-[总目录](../README.md) · [构建](../engineering/build.md) · [问题簿](incidents.md)
+[总目录](../README.md) · [构建](../engineering/build.md) · [问题簿](incidents.md) · [工程案例](../cases/README.md)
 
 每个新能力先写出适用域、失败样本和验收条件。可重复命令从目标仓根执行。挑选与风险匹配的检查，不能拿一张截图证明时序，也不能用一次模拟验证所有人群。
 

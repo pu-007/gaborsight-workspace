@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Windows 与 WSL/Linux 的验证分工</title>
+  <desc id="desc">Windows 原生 MoonBit 365 负责主开发与 MSVC 原生构建测试；WSL/Linux 负责形式化证明、无头 Chromium 浏览器与视觉复核；CI 在固定提交核对其余检查。</desc>
+  <rect width="720" height="560" fill="#ffffff"/>
+  <text x="32" y="34" font-size="20" font-weight="700" fill="#111827">Windows 与 WSL/Linux 的验证分工</text>
+  <text x="32" y="56" font-size="13" fill="#4b5563">按工具链与设备能力分工，不把未运行的环境写成通过；固定 SHA 与生成接口在两端交接。</text>
+
+  <rect x="30" y="76" width="660" height="118" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="48" y="104" font-size="16" font-weight="700" fill="#111827">Windows 原生 · MoonBit 365（后续主开发）</text>
+  <text x="48" y="128" font-size="13" fill="#374151">Git for Windows、原生 MoonBit；Science native 需 MSVC x64（cl.exe / link.exe / SDK）</text>
+  <text x="48" y="150" font-size="13" fill="#374151">格式化、严格检查、构建、JS/Wasm/Wasm GC、native 测试、示例与四端 benchmark</text>
+  <text x="48" y="172" font-size="12" fill="#6b7280">限制：`moon prove` 当前工具链报 harness 异常（记录为未覆盖）；不连接用户桌面执行浏览器验收</text>
+
+  <line x1="360" y1="194" x2="360" y2="210" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="374" y="207" font-size="12" fill="#6b7280">固定提交、接口与差异交接</text>
+
+  <rect x="30" y="214" width="660" height="126" rx="10" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="48" y="242" font-size="16" font-weight="700" fill="#111827">WSL / Linux · 证明与无头浏览器复核</text>
+  <text x="48" y="266" font-size="13" fill="#374151">`moon prove` / `moonx validation/prove.mbtx`（Z3 4.15.4）检查离散契约与报告</text>
+  <text x="48" y="288" font-size="13" fill="#374151">隔离无头 Chromium 实际键盘/鼠标操作、下载、读图；Lab 只支持 JS 目标</text>
+  <text x="48" y="310" font-size="13" fill="#374151">独立 Python 复算数值、下载 JSON/CSV、离线发布脚本与包内容（可在两环境执行）</text>
+  <text x="48" y="332" font-size="12" fill="#6b7280">浏览器验证显式 headless，使用 Linux 可执行文件与独立临时配置；实机亮度/发光时序单列未验</text>
+
+  <line x1="360" y1="340" x2="360" y2="356" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="374" y="353" font-size="12" fill="#6b7280">同提交 CI 与独立复核结论</text>
+
+  <rect x="30" y="360" width="660" height="112" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="48" y="388" font-size="16" font-weight="700" fill="#111827">Linux CI · 固定提交的自动检查</text>
+  <text x="48" y="412" font-size="13" fill="#374151">Workspace：脚本语法、官方 Skills 幂等校验、Markdown 本地链接</text>
+  <text x="48" y="434" font-size="13" fill="#374151">Science：fmt/check/build、四端测试、.mbti 差异、Z3 证明、独立复算、打包与发布脚本回归</text>
+  <text x="48" y="456" font-size="13" fill="#374151">Lab：JS 检查/构建/测试、Chromium 浏览器回归、下载复算、旧记录兼容、截图清单</text>
+
+  <text x="32" y="500" font-size="12" fill="#4b5563">独立复核在作者之外的树或会话固定 SHA 执行，不能以“测试通过”替代数值正确、图像可读或测量可靠。</text>
+  <text x="32" y="522" font-size="12" fill="#6b7280">CI 不能覆盖的实机屏幕、亮度、视距、读屏与跨标签并发，在阶段报告中保持“未验证”。</text>
+</svg>
