@@ -4,7 +4,7 @@
 
 ## 当前队列
 
-[GS-014 多模式阶段](active/GS-014.md#三模式候选与-windows-迁移)记录 Lab 正式接包单图、三模式候选和视觉合入阻断。2026-12-29 的 [P2 集成与联合验收](active/GS-014.md#p2-集成与联合验收) 记录配置/历史/备份/质量分支合并、跨标签与自定义配置修复、三仓最终提交与验证边界。2026-12-30 的 [GS-015 P3 发布前最终验收](active/GS-015.md) 记录干净环境 Science/Lab 复验、并发归档修复、发布脚本与包检查、首页/图示、赛事展示材料和工作树清点。随后 [GS-016 P4 Science 0.6.0 正式发布与 Lab 依赖升级](active/GS-016.md) 记录 Science `0.6.0` 正式发布、独立 verify 与两个消费者接包、Lab 升级到 Science `0.6.0` 并接入对比敏感度、完整复验与未授权的 Lab 发布范围。P5 的 [GS-017 正式发布、GitHub Pages 在线体验、开源展示与工作树整理](active/GS-017.md) 记录 Lab `0.6.0` 正式发布与独立 verify、Pages 自动构建部署与公网 HTTPS 验证、三仓 About/Website/Topics/README 更新，以及已合并工作树/临时分支/可重建缓存的安全清理。[接手提示词](../docs/moonbit365-handoff.md#windows-原生开发环境) · [阶段计划](../GOALS.md#后续规划)。
+[GS-014 多模式阶段](active/GS-014.md#三模式候选与-windows-迁移)记录 Lab 正式接包单图、三模式候选和视觉合入阻断。2026-12-29 的 [P2 集成与联合验收](active/GS-014.md#p2-集成与联合验收) 记录配置/历史/备份/质量分支合并、跨标签与自定义配置修复、三仓最终提交与验证边界。2026-12-30 的 [GS-015 P3 发布前最终验收](active/GS-015.md) 记录干净环境 Science/Lab 复验、并发归档修复、发布脚本与包检查、首页/图示、赛事展示材料和工作树清点。随后 [GS-016 P4 Science 0.6.0 正式发布与 Lab 依赖升级](active/GS-016.md) 记录 Science `0.6.0` 正式发布、独立 verify 与两个消费者接包、Lab 升级到 Science `0.6.0` 并接入对比敏感度、完整复验与未授权的 Lab 发布范围。P5 的 [GS-017 正式发布、GitHub Pages 在线体验、开源展示与工作树整理](active/GS-017.md) 记录 Lab `0.6.0` 正式发布与独立 verify、Pages 自动构建部署与公网 HTTPS 验证、三仓 About/Website/Topics/README 更新，以及已合并工作树/临时分支/可重建缓存的安全清理。2026-12-30 的 [GS-018 P6 产品视觉升级与集成准备](active/GS-018.md) 记录五项并行任务（Lab 首页、UI 设计系统、视觉画廊、独立视觉审计；Workspace 公开导航与 P5 分支整合）、公共文件所有权、验收门槛、冲突面与集成顺序，并新增[当前开发状态索引](../docs/agents/development-status.md)供后续主对话恢复进度。[接手提示词](../docs/moonbit365-handoff.md#windows-原生开发环境) · [阶段计划](../GOALS.md#后续规划)。
 
 ## 12 月 23 日历史入口
 
