@@ -1,8 +1,8 @@
 # GaborSight GitHub 正式版本发布溯源表
 
-[发布说明目录](README.md) · [Science v0.6.0 Notes](science-v0.6.0.md) · [Lab v0.6.0 Notes](lab-v0.6.0.md)
+[发布说明目录](README.md) · [Science v0.6.0 Notes](science-v0.6.0.md) · [Lab v0.6.0 Notes](lab-v0.6.0.md) · [Workspace 发布与版本](../README.md)
 
-本表记录 2026-12-30 为 `pu-007/gaborsight-science` 与 `pu-007/gaborsight-lab` 创建的 GitHub 正式版本标签、Release、Mooncakes 注册表摘要、发布源提交与验证证据。两个仓库独立使用 `v0.6.0`；未创建其他版本标签，未给 Workspace 创建软件版本标签。
+本表记录 2026-12-30 由 P5-B 发布管理任务为 `pu-007/gaborsight-science` 与 `pu-007/gaborsight-lab` 创建的 GitHub 正式版本标签、Release、Mooncakes 注册表摘要、发布源提交与验证证据。P5 主任务（GS-017）自身未执行标签/Release 创建，这不表示项目尚无正式 Release。两个仓库独立使用 `v0.6.0`；未创建其他版本标签，未给 Workspace 创建软件版本标签。
 
 ## 正式标签与 Release
 
@@ -43,7 +43,7 @@
 
 - **发布源提交：** `12fa03529962718606214f534bcd47a3a263fad4`（`Update legacy export checks for derived contrast fields`），存在于远端且为 `main` 祖先；正式发布发生在其仍为 `main` 时（注册表 `created_at` `05:08:54Z`，后续 `ede27eb` 提交时间 `05:23:25Z`）。
 - **同提交 CI：** [Lab 52678934533](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934533) 与 [Lab quality 52678934499](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934499) 均成功（`event=push`，`headBranch=main`，`headSha=12fa035…`）。
-- **发布后 `main` 差异（截至本表记录的远端核对）：** 当前远端 `main` 为 `61abee6814bae992f5b46b7e589cf09567fc7605`，在 `12fa035` 之后包含 `ede27ebe1f4402471bf6168a051d51da2b0534a9`（GitHub Pages 站点构建与公开演示验证）与 `61abee6`（记录 Lab 0.6.0 发布与在线演示文档），合计 20 文件 +1871/−18。它们是站点/文档提交，**不属于** 0.6.0 发布包；已核对归档内不含新增的 `cmd/web/site_info.mbt`、`scripts/build-site.mbtx`、`tests/public_demo.py` 等文件，发布包内容固定在 `12fa035`。在线演示部署自 `main`，`version.json` 报告 `lab_version=0.6.0`、`science_version=0.6.0`。
+- **发布后 `main` 差异（P6 集成更新核对）：** 当前远端 `main` 为 `48de18a3a90efa7e776783b99bcbd5843ff641f4`。在 `12fa035` 之后包含 `ede27ebe1f4402471bf6168a051d51da2b0534a9`（GitHub Pages 站点构建与公开演示验证）、`61abee6`（发布与在线演示文档）以及 `48de18a`（最终文档/展示更新），均为站点/文档提交，**不属于** 0.6.0 发布包；已核对归档内不含新增的 `cmd/web/site_info.mbt`、`scripts/build-site.mbtx`、`tests/public_demo.py` 等文件，发布包内容固定在 `12fa035`。在线演示部署自 `main`，GitHub Pages **实际部署提交为 `48de18a`**（页脚与 `version.json` 显示 `48de18a`；`lab_version=0.6.0`、`science_version=0.6.0`）。原始记录中 `61abee6` 为当时核对到的 `main`；后续最终部署以 `48de18a` 为准。
 - **与服务端发布状态核对：** Lab 0.6.0 已由主对话发布到 Mooncakes（未在本任务中执行任何 Mooncakes 发布操作）；本任务仅做只读注册表/归档核对。发布源确认为 `12fa035` 的依据：注册表版本/时间/依赖匹配、归档 206 个文件全部与 `12fa035` 树一致、后续 `ede27eb`/`61abee6` 新增或修改文件不在归档中、`12fa035` 是发布时唯一 `main` 提交且同提交 CI 成功。
 - **与 0.5.0 的比较基线：** 0.5.0 发布源提交 `6a0af3a53544777565f03f71097143f8ec5e6a0e`（见 [release.md](../../engineering/release.md)），Release Notes 使用该 SHA 的实际 Git 差异；没有伪造 `v0.5.0` 标签。
 
@@ -53,7 +53,7 @@
 
 本任务核对后的结论与处理：
 
-1. 注册表归档下载后摘要与 Mooncakes 元数据完全一致；载荷 206/206 文件与发布源 `12fa035` 树逐文件一致，未包含任何发布后提交（`ede27eb`、`61abee6`）的文件或改动。
+1. 注册表归档下载后摘要与 Mooncakes 元数据完全一致；载荷 206/206 文件与发布源 `12fa035` 树逐文件一致，未包含任何发布后提交（`ede27eb`、`61abee6`、`48de18a`）的文件或改动。
 2. 因而**发布源提交相同（`12fa035`）**，差异仅是归档容器字节/压缩元数据，不属于源提交或版本不一致；正式标签与 Release 已按授权创建并固定在 `12fa035`。
 3. 唯一权威的 Mooncakes 发行摘要应记录为 `4dcd82a0…97ef5`（4,371,898 字节），不得把本地候选摘要 `76d2a757…c053` 或 GitHub 自动源码压缩包摘要写成注册表包摘要。建议主对话在发布记录中同步该注册表摘要与字节数。
 
@@ -78,6 +78,10 @@
 - 默认使用 GitHub 自动生成的 `Source code (zip)` / `Source code (tar.gz)`；未上传本机候选 ZIP、原始验证日志、截图证据包、含私有路径的构建产物或未验证二进制文件。
 - 两个 Release 的正式摘要只针对 Mooncakes 注册表归档，见上表；不把 GitHub 自动源码压缩包摘要写成 Mooncakes 发行包摘要。
 - 本目录文件：[README.md](README.md)、[science-v0.6.0.md](science-v0.6.0.md)、[lab-v0.6.0.md](lab-v0.6.0.md)、`release-manifest.md`（本文件）。
+
+## 集成更新记录
+
+- 2026-12-30 P6 集成：补充 P5-B 的 Release 归属说明，Lab 发布后 `main` 与 GitHub Pages 实际部署提交更新为 `48de18a3a90efa7e776783b99bcbd5843ff641f4`；发布源 `12fa035` 与 Mooncakes 正式归档摘要 `4dcd82a0…97ef5` 保持不变。
 
 ## 未做与边界
 

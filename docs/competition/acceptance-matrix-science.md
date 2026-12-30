@@ -2,11 +2,11 @@
 
 [申报与验收清单](checklist.md) · [Lab 验收矩阵](acceptance-matrix-lab.md) · [项目进度](../../PROGRESS.md) · [Science 仓库](https://github.com/pu-007/gaborsight-science)
 
-核对日期：2026-12-29。上一轮独立验收基线为 `c7e95499fd524537a6989d154699decd8213ceed`（0.5.0 已发布）；本轮主线提交 `409e63f` 增加 `photometry.contrast_sensitivity` 与 Windows 原生构建说明，`882e46898a677616893d545486d5465024bbb97b` 补 `staircase/README.md` 公式与限制，`4c899ea` / `378b190` 增加可重复的帧生成 benchmark、验证脚本与文档（`4c899ea` 的 CI 因生成头注释不一致失败，已在 `378b190` 修正并重新通过），`59d9beb` 增加 20 主题覆盖索引 `docs/topics.md`。后续提交 `b6b8f2ba88d71acccb74b33b1226956e84284794` 记录 Windows 原生 MSVC 验证（见第 7 项，CI [52501866598](https://github.com/pu-007/gaborsight-science/actions/runs/52501866598) 成功）；`f5c2f65` 补充 Windows 四端 benchmark 表（该提交误带入探针目录 `p1/`，已在 `284b576c13068450c96239e372fb14b1d5f79c07` 删除）。此后 P0 修复提交 `c6e90800bbd7d096e6ba40e305a2c97ae1a6a509`（CI [52532306645](https://github.com/pu-007/gaborsight-science/actions/runs/52532306645) 成功）加固 benchmark 校验并修复示例表格与链接；P1 提交 `ddcf32b159a00c14213122f7a21757ea053fb902`（当前 HEAD，同提交 CI [52537814982](https://github.com/pu-007/gaborsight-science/actions/runs/52537814982) 成功）新增侧向掩蔽解释、阶梯稳健性、外部 SciPy 对照、对比敏感度示例与教程。`moon.mod` 版本为未发布的 `0.6.0` 候选。已发布最新版本仍为 Mooncakes `0.5.0`。以下每条区分「当前状态 / 证据 / 提交 / 复现命令 / 公开链接 / 仍存问题 / 解决办法 / 验收条件」。
+核对日期：2026-12-29。上一轮独立验收基线为 `c7e95499fd524537a6989d154699decd8213ceed`（0.5.0 已发布）；本轮主线提交 `409e63f` 增加 `photometry.contrast_sensitivity` 与 Windows 原生构建说明，`882e46898a677616893d545486d5465024bbb97b` 补 `staircase/README.md` 公式与限制，`4c899ea` / `378b190` 增加可重复的帧生成 benchmark、验证脚本与文档（`4c899ea` 的 CI 因生成头注释不一致失败，已在 `378b190` 修正并重新通过），`59d9beb` 增加 20 主题覆盖索引 `docs/topics.md`。后续提交 `b6b8f2ba88d71acccb74b33b1226956e84284794` 记录 Windows 原生 MSVC 验证（见第 7 项，CI [52501866598](https://github.com/pu-007/gaborsight-science/actions/runs/52501866598) 成功）；`f5c2f65` 补充 Windows 四端 benchmark 表（该提交误带入探针目录 `p1/`，已在 `284b576c13068450c96239e372fb14b1d5f79c07` 删除）。此后 P0 修复提交 `c6e90800bbd7d096e6ba40e305a2c97ae1a6a509`（CI [52532306645](https://github.com/pu-007/gaborsight-science/actions/runs/52532306645) 成功）加固 benchmark 校验并修复示例表格与链接；P1 提交 `ddcf32b159a00c14213122f7a21757ea053fb902`（当前 HEAD，同提交 CI [52537814982](https://github.com/pu-007/gaborsight-science/actions/runs/52537814982) 成功）新增侧向掩蔽解释、阶梯稳健性、外部 SciPy 对照、对比敏感度示例与教程。`moon.mod` 版本为未发布的 `0.6.0` 候选。已发布最新版本仍为 Mooncakes `0.5.0`。以上为 2026-12-29 核对基线；当前 0.6.0 已发布并已创建 GitHub `v0.6.0` Release，见下方 P5 更新。以下每条区分「当前状态 / 证据 / 提交 / 复现命令 / 公开链接 / 仍存问题 / 解决办法 / 验收条件」。
 
 **P3 发布前最终验收更新（2026-12-30，历史记录）。** Science `main` 最终提交为 `9687f4c82bc9e3dfa822293c0aaa899fa19de201`（[同提交 CI 52651553376](https://github.com/pu-007/gaborsight-science/actions/runs/52651553376) 成功）。从 GitHub 固定提交和全新 Moon 主目录复验：四端各 139/139、22 证明目标、23 项 benchmark 正负例、四端首帧 42,461 字节、NumPy 11 场景帧审计与负对照、六个教程/关键示例四端复算、两个消费者（已发布 0.5.0 上 7/7 与 6/6）、文档检查 0 错误（82 Markdown/1,650 链接/140 锚点）、heavy 全步骤（extended benchmark、外部 NumPy/SciPy、内存六场景四端）通过；Windows MSVC 最终提交复跑 139/139 与 42,461 帧参考通过。修复 heavy SciPy 输入管线、Linux 内存探针产物名、benchmark 内存图与阶梯稳健性图排版；本地 `release.mbtx check`（不上传）通过，候选 ZIP 362 条目、961,355 字节、SHA-256 `3d93a390…64ffc`。仍未发布 `0.6.0`；Lab 仍依赖注册表 Science `0.5.0`；详见 [GS-015](../../tasks/active/GS-015.md)。以下 P2 及更早条目保留历史记录。
 
-**P5 在线体验与开源展示更新（2026-12-30，当前状态）。** Science `0.6.0` 保持正式发布状态（发布源 `9687f4c`，362 文件、961,355 字节、SHA-256 `3d93a390…64ffc`），本轮未重复发布、未创建新版本/Git 标签/GitHub Release；中英文 README 加入 Lab 在线 Demo 入口与 0.6.0 安装/示例/消费者说明，最终 Science main 为 `dc0dd313d01a21616919078bc8cda85b620ba326`（CI [52688191281](https://github.com/pu-007/gaborsight-science/actions/runs/52688191281) 成功）。下游 Lab `0.6.0` 已正式发布并运行注册表 Science 0.6.0；Lab 在线 Demo 已部署到 GitHub Pages：<https://pu-007.github.io/gaborsight-lab/>（页脚与 `version.json` 显示实际部署提交和 Science ZIP 摘要；静态站点，不与 Lab 0.6.0 源码包逐字节相同）。三仓 About/Website/Topics 已更新并回读，跨仓发布/Pages/清理详见 [GS-017](../../tasks/active/GS-017.md)；证据边界不变。P4 及更早条目保留历史记录，与本节不一致处以本节为准。
+**P5 在线体验与开源展示更新（2026-12-30，当前状态）。** Science `0.6.0` 保持正式发布状态（发布源 `9687f4c`，362 文件、961,355 字节、SHA-256 `3d93a390…64ffc`），本轮未重复发布、未创建新版本；P5 主任务自身未创建 Git 标签/GitHub Release，随后 P5-B 已创建 annotated `v0.6.0` 标签与 GitHub Release，见[发布与版本](../releases/README.md)；中英文 README 加入 Lab 在线 Demo 入口与 0.6.0 安装/示例/消费者说明，最终 Science main 为 `dc0dd313d01a21616919078bc8cda85b620ba326`（CI [52688191281](https://github.com/pu-007/gaborsight-science/actions/runs/52688191281) 成功）。下游 Lab `0.6.0` 已正式发布并运行注册表 Science 0.6.0；Lab 在线 Demo 已部署到 GitHub Pages：<https://pu-007.github.io/gaborsight-lab/>（页脚与 `version.json` 显示实际部署提交和 Science ZIP 摘要；静态站点，不与 Lab 0.6.0 源码包逐字节相同）。三仓 About/Website/Topics 已更新并回读，跨仓发布/Pages/清理详见 [GS-017](../../tasks/active/GS-017.md)；证据边界不变。P4 及更早条目保留历史记录，与本节不一致处以本节为准。
 
 **P4 Science 0.6.0 正式发布更新（2026-12-30，历史记录，已被 P5 更新取代）。** Science `0.6.0` 已由授权从发布源提交 `9687f4c82bc9e3dfa822293c0aaa899fa19de201`（同提交 CI [52651553376](https://github.com/pu-007/gaborsight-science/actions/runs/52651553376) 成功）正式发布到 [Mooncakes](https://mooncakes.io/docs/pu-007/gaborsight-science@0.6.0)（发布时间 `2026-12-30T03:27:32Z`，362 文件、961,355 字节、SHA-256 `3d93a390…64ffc`，MIT、未弃用、`latest_version=0.6.0`）。check 后 dry-run 返回 HTTP 202，publish 返回 HTTP 200，独立只读 `verify 0.6.0` 在全新 Moon home 通过；`moon view`、registry 缓存 ZIP 与文档页核对一致；全新 API 冒烟消费者实际运行 `contrast_sensitivity(0.5)=2` 及 geometry/frame/staircase/observer/fit 断言；两个项目自带消费者切到注册表 `0.6.0` 后分别为 7/7 与 6/6，PGM/CSV 逐字节与样例一致（`summary.json` 仅版本字段和路径归一差异）。发布后文档/消费者提交 `14b5a68`（CI [52672502642](https://github.com/pu-007/gaborsight-science/actions/runs/52672502642) 成功）记录 0.6.0 发布证据。Lab `0.6.0` 候选 `12fa035` 已依赖注册表 Science `0.6.0` 并接入对比敏感度，Lab 尚未发布。详见 [GS-016](../../tasks/active/GS-016.md)；P3 及更早条目保留历史记录，与本节不一致处以本节为准。
 
@@ -63,7 +63,7 @@
 - **提交**：`ddcf32b159a00c14213122f7a21757ea053fb902`；P0/P1 同提交 CI [52532306645](https://github.com/pu-007/gaborsight-science/actions/runs/52532306645)（c6e9080）与 [52537814982](https://github.com/pu-007/gaborsight-science/actions/runs/52537814982)（ddcf32b）均成功。
 - **复现命令**：见上述 CI 步骤；本地对照 `moon fmt --check && moon check --deny-warn && moon test --target all --deny-warn`。
 - **公开链接**：<https://github.com/pu-007/gaborsight-science/blob/main/.github/workflows/ci.yml>。
-- **仍存问题**：CI 已含 benchmark 校验测试、四端 benchmark/robustness/contrast_sensitivity 独立复算与证明脚本，并含文档校验（`moonx scripts/docs.mbtx`）、四端首帧、frame audit 与 0.6.0 候选源码消费者测试；extended benchmark、外部 NumPy/SciPy 与内存套件在手动 `heavy.yml`，不随每次 push；不设性能计时硬阈值。
+- **仍存问题**：CI 已含 benchmark 校验测试、四端 benchmark/robustness/contrast_sensitivity 独立复算与证明脚本，并含文档校验（`moonx scripts/docs.mbtx`）、四端首帧、frame audit 与 0.6.0 源码消费者测试；extended benchmark、外部 NumPy/SciPy 与内存套件在手动 `heavy.yml`，不随每次 push；不设性能计时硬阈值。
 - **解决办法**：补文档链接检查；性能计时保持可复现基准而非硬阈值。
 - **验收条件**：main 提交所有 CI 步骤真实执行并通过。
 
@@ -93,13 +93,13 @@
 
 ### 8. 发布到 Mooncakes
 
-- **状态**：已发布 0.5.0；0.6.0 候选待授权。
-- **证据**：`pu-007/gaborsight-science@0.6.0` 已于 2026-12-30 正式发布（362 文件、961,355 字节、SHA-256 `3d93a390…64ffc`，源提交 `9687f4c`，独立 verify 通过）；此前 `0.5.0`（205 文件，SHA-256 `44739b47…`）仍可安装。
-- **提交**：已发布源 `5422784` / 证据 `c7e9549`；候选 `8f8d24c`（未发布，未运行 release check/dry-run/publish）。
-- **复现命令**：`moonx scripts/release.mbtx verify 0.5.0`；发布前 `moonx scripts/release.mbtx check`（候选需负责人授权后执行 dry-run/publish）。
-- **公开链接**：<https://mooncakes.io/docs/pu-007/gaborsight-science>。
+- **状态**：Science 0.6.0 已发布（2026-12-30，并已创建 annotated `v0.6.0` 标签与 GitHub Release）；此前 0.5.0 仍可安装。
+- **证据**：`pu-007/gaborsight-science@0.6.0` 已于 2026-12-30 正式发布（362 文件、961,355 字节、SHA-256 `3d93a390…64ffc`，源提交 `9687f4c`，独立 verify 通过）；GitHub [Release v0.6.0](https://github.com/pu-007/gaborsight-science/releases/tag/v0.6.0) 与标签指向同一发布源；此前 `0.5.0`（205 文件，SHA-256 `44739b47…`）仍可安装。
+- **提交**：0.6.0 发布源 `9687f4c82bc9e3dfa822293c0aaa899fa19de201`（tag `v0.6.0` 目标）；发布后 `main` 为 `dc0dd313d01a21616919078bc8cda85b620ba326`；0.5.0 源 `5422784` / 证据 `c7e9549`。
+- **复现命令**：`moonx scripts/release.mbtx verify 0.6.0`；`moonx scripts/release.mbtx verify 0.5.0`；发布前 `moonx scripts/release.mbtx check`（后续版本仍需负责人授权后执行 dry-run/publish）。
+- **公开链接**：<https://mooncakes.io/docs/pu-007/gaborsight-science@0.6.0> · <https://github.com/pu-007/gaborsight-science/releases/tag/v0.6.0>。
 - **仍存问题**：无发布阻塞；Lab `0.6.0` 已发布并依赖注册表 Science `0.6.0`，通过公开 API 调用 `photometry.contrast_sensitivity`，在线 Demo 已部署。
-- **解决办法**：完成本阶段验证并由负责人明确授权后按发布手册发布 0.6.0。
+- **解决办法**：后续版本待负责人明确授权后按发布手册执行；GitHub 正式标签与 Release 已由 P5-B 完成。
 - **验收条件**：授权后发布返回成功、新空消费者安装与 `moon view` 回查通过。
 
 ### 9. 使用 OSI 认可的许可证，符合参考项目与依赖许可要求
@@ -137,6 +137,6 @@
 
 ## 仍待负责人确认
 
-- 0.6.0 候选是否需要现在发布、发布说明与版本范围。
+- 0.6.0 已发布并创建 GitHub `v0.6.0` Release；后续版本范围与发布待负责人确认。
 - 负责人已安装 Windows MSVC（Visual Studio Build Tools 2026）；本会话未修改系统配置，结果已记录。
 - 赛事终验状态、外部采用证据与申报材料内容需本人核对。

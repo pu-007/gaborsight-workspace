@@ -2,11 +2,11 @@
 
 [文档地图](../README.md) · [组合架构](../architecture/README.md) · [工程案例](../cases/README.md) · [AI 原生开发](../moonbit/ai-native.md) · [评审证据导航](../competition/evidence-navigation.md)
 
-GaborSight 最初是一个用 TypeScript + Vue 编写的视觉训练应用。重写后，科学计算被抽成可独立使用的 MoonBit 库 [Science](https://github.com/pu-007/gaborsight-science)，浏览器应用成为基于 Rabbita 的 [Lab](https://github.com/pu-007/gaborsight-lab)，本仓保存跨仓决策、失败样本与复验记录。本页按实际提交和公开记录整理这条演进路线；未核实的个人经历不写成动机，候选版本不写成已发布功能。截至 2026-12-29，Science 与 Lab 主线为 `0.6.0` 候选，Mooncakes 最新发布版本为 `0.5.0`。
+GaborSight 最初是一个用 TypeScript + Vue 编写的视觉训练应用。重写后，科学计算被抽成可独立使用的 MoonBit 库 [Science](https://github.com/pu-007/gaborsight-science)，浏览器应用成为基于 Rabbita 的 [Lab](https://github.com/pu-007/gaborsight-lab)，本仓保存跨仓决策、失败样本与复验记录。本页按实际提交和公开记录整理这条演进路线；未核实的个人经历不写成动机，候选版本不写成已发布功能。截至 2026-12-30，Science 与 Lab 的 `0.6.0` 均已正式发布到 Mooncakes，并分别创建 annotated `v0.6.0` 标签与 GitHub Release；Lab 在线 Demo 已部署到 GitHub Pages（最终部署提交 `48de18a`）。详见[发布与版本](../releases/README.md)。
 
 ![项目演进时间线：从 TypeScript + Vue 初版、MoonBit 拆分、WSL Orca 多 Agent、0.1.0 首发、多工作树与 Windows 原生 MoonBit 365，到 0.6.0 候选。](../images/story-timeline.svg)
 
-*图注：时间线按任务记录中可核对的事件整理。初版代码保留在只读 Archive；0.6.0 仍是候选，发布需负责人另行授权。*
+*图注：时间线按任务记录中可核对的事件整理。初版代码保留在只读 Archive；图中末段为 P3 时点的 0.6.0 候选阶段，其后 2026-12-30 P4/P5 已完成 Science 与 Lab 0.6.0 正式发布、GitHub Release 与 GitHub Pages 在线 Demo。*
 
 ## 1. 原始需求与单应用实现
 
@@ -60,7 +60,7 @@ MoonBit 的收益不在语法新鲜，而在它让领域约束更早变成编译
 | 几何与光度 | 视角/像素换算、单侧与全宽公式、Nyquist 与采样检查；线性光、sRGB、Michelson 对比度 | 解析算例、精确分数/有理数参考、边界与不可表示错误 |
 | 刺激与帧 | Gabor 角坐标采样、Tumbling E 四向掩码、8 位就近/Bayer 量化、局部帧与多目标布局 | 独立 Python 参考逐字节核对；整帧与局部窗口共用采样和相位规则 |
 | 计划与测量 | 两时段确定性计划、三下一上单步规则、几何/线性阶梯会话、停止与阈值估计 | 固定种子状态向量；黑盒状态转移；Z3 契约与负对照 |
-| 协议与分析 | `crowding`、`moving_gabor`、模拟观察者、Weibull 拟合、对比敏感度候选 | 固定输入合成帧、独立重放、32 组×200 种子模拟 |
+| 协议与分析 | `crowding`、`moving_gabor`、模拟观察者、Weibull 拟合、对比敏感度 | 固定输入合成帧、独立重放、32 组×200 种子模拟 |
 
 每一步都留下可运行示例与独立参考。Science 后来在 Native、JS、Wasm 和 Wasm GC 上使用同一份 MoonBit 源码；Lab 只通过公开包导入这些能力。当前库的包列表、示例和完整英文文档见 [Science 文档](https://github.com/pu-007/gaborsight-science/blob/main/docs/README.md)。
 
@@ -71,11 +71,11 @@ MoonBit 的收益不在语法新鲜，而在它让领域约束更早变成编译
 - 2026-12-23，Science 与 Lab 的 `0.1.0` 首次发布到 Mooncakes。发布后分别在空目录安装、解包核对文件内容并构建；Lab 0.1.0 当时只依赖 Rabbita，还没有接入 Science。[发布记录](../engineering/release.md#首次发布)
 - Lab 从 `dc345df` 起在主线正式依赖 Science `0.1.0`，随后在 `0.2.0` 接入多目标布局与 `ContrastPair`，在 `0.3.0` 接入单图阶梯会话与阈值估计，在 `0.4.0` 接入 `crowding`/`moving_gabor` 协议包，在 `0.5.0` 接入线性阶梯、移图/拥挤估计和拥挤方向识别。
 - 每次发布前用两仓各自的 `moonx scripts/release.mbtx check` 检查候选包；发布后用 `verify <版本>` 回查注册表、摘要与临时消费者安装。Lab 在构建中记录实际解析的 Science 版本、方式和 ZIP 摘要，存储键包含来源戳，旧版本记录通过只读入口保留。
-- 候选接口与已发布接口明确区分。P3 时点 `photometry.contrast_sensitivity` 是 `0.6.0` 候选能力，在已发布 Science `0.5.0` 上调用会得到 `E4021`；P4 起 Science `0.6.0` 已正式发布，Lab `0.6.0` 升级并只通过公开 API 调用 `photometry.contrast_sensitivity`；P5 正式发布 Lab `0.6.0` 并部署 GitHub Pages 在线 Demo，未复制公式或提前声明不可用能力。
+- 候选接口与已发布接口明确区分。P3 时点 `photometry.contrast_sensitivity` 是 `0.6.0` 候选能力，在已发布 Science `0.5.0` 上调用会得到 `E4021`；P4 起 Science `0.6.0` 已正式发布，Lab `0.6.0` 升级并只通过公开 API 调用 `photometry.contrast_sensitivity`；P5 正式发布 Lab `0.6.0` 并部署 GitHub Pages 在线 Demo，未复制公式或提前声明不可用能力；P5-B 随后为 Science/Lab 创建 annotated `v0.6.0` 标签与 GitHub Release。
 
 ## 7. 从单图到五种模式
 
-Lab 最初是协议预览和无采集的校准页面，随后逐步具备可操作的训练流程。截至 `0.6.0` 候选，首页可进入单图、三图（固定中心对比度、固定对比度调间距和无侧翼匹配对照）、清晰图像、移图、拥挤中心存在性和拥挤开口方向识别。演示协议与完整自适应实验协议使用不同的协议 ID、存储键、配置与导出字段。[五种模式的完成条件](../project/training.md#五种模式的完成条件)
+Lab 最初是协议预览和无采集的校准页面，随后逐步具备可操作的训练流程。截至 `0.6.0` 正式版本，首页可进入单图、三图（固定中心对比度、固定对比度调间距和无侧翼匹配对照）、清晰图像、移图、拥挤中心存在性和拥挤开口方向识别。演示协议与完整自适应实验协议使用不同的协议 ID、存储键、配置与导出字段。[五种模式的完成条件](../project/training.md#五种模式的完成条件)
 
 三图的两套协议共享同一对侧翼，只切换中心目标的有无；移图把三 Gabor 布局用于四向判断；拥挤先由 Science 生成 5×5 Tumbling E 阵列，再由 Lab 管理两时段作答。每一步都沿同一条路径交付：先定义输入、单位和无效原因，再由 Science 提供可独立调用的刺激或状态接口，Lab 再接校准、练习隔离、恢复、历史和键盘路径。旧记录不会被新规则静默覆盖。
 
@@ -113,9 +113,9 @@ Lab 早期的四题演示能回看逐次对比度，却没有可用的阈值。S
 
 已经完成的范围与仍未完成的范围要分开看：
 
-- **已具备（0.6.0 候选主线）**：五种模式与拥挤方向识别入口；单图、移图、拥挤与方向识别的阈值估计；三图两协议、无侧翼对照与清晰图像的完整自适应实验和独立导出复算；演示协议仍保留并明确标为演示；旧 `0.1.0`–`0.4.0` 记录只读兼容；Windows 原生 Science 测试与四端 benchmark；阶梯稳健性、侧向掩蔽边界和模拟观察者分析。
-- **规划中**：长期历史筛选、趋势与跨会话比较、JSON 导入与恢复校验、跨标签并发与可访问性/读屏验证、Science 20 个专题的剩余文档、内存指标和外部消费者示例。完整模式边界脚本目前只覆盖 1440×900，两档视口的正常路径和单字段负例已有覆盖。
+- **已具备（0.6.0 正式版本）**：五种模式与拥挤方向识别入口；单图、移图、拥挤与方向识别的阈值估计；三图两协议、无侧翼对照与清晰图像的完整自适应实验和独立导出复算；演示协议仍保留并明确标为演示；配置预设与不可变快照、历史筛选/详情/趋势/对照/归档、本地备份与只读导入、跨标签保存协调；旧 `0.1.0`–`0.5.0` 记录只读兼容；Windows 原生 Science 测试与四端 benchmark；阶梯稳健性、侧向掩蔽边界和模拟观察者分析。
+- **规划中**：Science 20 个专题的剩余文档、外部第三方采用案例、真实屏幕阅读器与实体显示器验证、长期真实训练数据与临床有效性研究；完整模式边界的两档视口正常路径和单字段负例已有覆盖。
 - **明确未验证**：实体显示器亮度、实际视距、硬件发光时序、物理换屏、系统级快捷键、真实患者数据与临床效果。软件证据使用合成输入与无头浏览器；项目供研究、教学和训练辅助，不能替代专业诊疗。
-- **发布状态**：Science `0.6.0`（源提交 `9687f4c`，ZIP SHA-256 `3d93a390…64ffc`）与 Lab `0.6.0`（源提交 `12fa035`，ZIP SHA-256 `4dcd82a0…`，依赖注册表 Science `0.6.0`）均已正式发布；Lab 在线 Demo 已部署到 GitHub Pages：<https://pu-007.github.io/gaborsight-lab/>（静态站点，数据只保存在当前浏览器，不与 Mooncakes 0.6.0 源码包逐字节相同）。外部第三方采用与真实设备/临床验证仍需独立证据；项目已通过赛事初审，但这不代表正式终验或获奖。
+- **发布状态**：Science `0.6.0`（源提交 `9687f4c`，ZIP SHA-256 `3d93a390…64ffc`）与 Lab `0.6.0`（源提交 `12fa035`，ZIP SHA-256 `4dcd82a0…`，依赖注册表 Science `0.6.0`）均已正式发布并创建 annotated `v0.6.0` 标签与 GitHub Release；Lab 在线 Demo 已部署到 GitHub Pages：<https://pu-007.github.io/gaborsight-lab/>（静态站点，实际部署提交 `48de18a`，数据只保存在当前浏览器，不与 Mooncakes 0.6.0 源码包逐字节相同）。外部第三方采用与真实设备/临床验证仍需独立证据；项目已通过赛事初审，但这不代表正式终验或获奖。
 
 延伸阅读：[真实工程案例](../cases/README.md) 记录了每个问题的最小反例、为什么旧测试没发现、修复和仍存限制；[协作方式](../collaboration.md) 与 [MoonBit 与 AI 原生开发](../moonbit/ai-native.md) 说明这些证据是怎样在多 Agent、多工作树和跨平台环境中产生的；[评审证据导航](../competition/evidence-navigation.md) 提供按评审维度查找入口的路径。

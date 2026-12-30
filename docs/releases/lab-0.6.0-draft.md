@@ -10,7 +10,7 @@
 > 独立只读 `verify 0.6.0` 与下载源码构建/预览/单图两档复算通过。
 > 公开在线 Demo：<https://pu-007.github.io/gaborsight-lab/>（GitHub Pages 静态站点，
 > 由发布后 main 构建，最终部署提交 `48de18a`；详见 [Lab 在线 Demo 文档](https://github.com/pu-007/gaborsight-lab/blob/main/docs/pages.md)）。
-> 未创建 GitHub Release 或 Git 标签。文件名保留 `-draft` 兼容既有链接。
+> P5 主任务未执行 Release 创建；随后 P5-B 创建 annotated `v0.6.0` 标签与 [GitHub Release](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0)（标签指向本发布源）。文件名保留 `-draft` 兼容既有链接。
 
 ## 版本定位
 
@@ -123,4 +123,4 @@ main 构建，含首页引导与站点脚本，**不与 Mooncakes 0.6.0 源码�
 - 仅 localStorage 单浏览器配置，无加密/云同步；导入是整文件校验与逆序回滚，
   不是大规模数据库事务。在线 Demo 为静态站点；GitHub Pages 可能保留访问日志，同一
   `github.io` 账号项目共享 origin，localStorage 不是敏感数据的安全隔离边界；应用不收集
-  真实身份信息，页面提示不要保存敏感个人数据。未创建 GitHub Release 或 Git 标签。
+  真实身份信息，页面提示不要保存敏感个人数据。P5 主任务未创建 GitHub Release 或 Git 标签；P5-B 随后创建 `v0.6.0` annotated 标签与 GitHub Release，详见[发布与版本](../README.md)。

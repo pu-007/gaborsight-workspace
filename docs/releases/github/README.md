@@ -2,7 +2,9 @@
 
 本目录保存 GaborSight Science 与 GaborSight Lab 的 GitHub 正式版本标签、Release Notes 来源和发布溯源对应表。每个软件仓库独立使用 `v0.6.0` 标签；Workspace 不创建软件版本标签。
 
-[Science Release Notes](science-v0.6.0.md) · [Lab Release Notes](lab-v0.6.0.md) · [发布溯源表](release-manifest.md) · [Workspace 发布记录](../../engineering/release.md) · [GS-016 发布与升级记录](../../../tasks/active/GS-016.md)
+[Science Release Notes](science-v0.6.0.md) · [Lab Release Notes](lab-v0.6.0.md) · [发布溯源表](release-manifest.md) · [Workspace 发布与版本](../README.md) · [发布记录](../../engineering/release.md) · [GS-016 发布与升级记录](../../../tasks/active/GS-016.md)
+
+两个 Release 由 P5-B 发布管理任务于 2026-12-30 创建；P5 主任务（[GS-017](../../../tasks/active/GS-017.md)）自身未执行标签或 Release 操作，这不表示项目尚无正式 Release。正式 Mooncakes 归档摘要、发布源与发布后 `main` / Pages 部署提交的统一对照见[发布与版本](../README.md)与[发布溯源表](release-manifest.md)。
 
 ## 对应关系
 
@@ -12,6 +14,10 @@
 | `pu-007/gaborsight-lab` | `v0.6.0` | `12fa03529962718606214f534bcd47a3a263fad4` | [releases/tag/v0.6.0](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0) | [lab-v0.6.0.md](lab-v0.6.0.md) |
 
 两个标签都是 annotated tag，分别解析到各自仓库的正式发布源提交，而不是各自当前 `main` 的后续提交。完整标签对象、Release ID、Mooncakes 注册表摘要、CI 与验证记录见 [release-manifest.md](release-manifest.md)。
+
+- **正式发布源码：** Science `9687f4c82bc9e3dfa822293c0aaa899fa19de201`（`v0.6.0` 标签目标）；Lab `12fa03529962718606214f534bcd47a3a263fad4`（`v0.6.0` 标签目标）。
+- **正式 Mooncakes 归档：** [Science 0.6.0](https://mooncakes.io/docs/pu-007/gaborsight-science@0.6.0) 362 个文件、961,355 字节，SHA-256 `3d93a390fec88943ae62afce25046cdbdcfb6a5d40a143d06a079dd14ca64ffc`；[Lab 0.6.0](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.0) 206 个文件、压缩 4,371,898 字节，SHA-256 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`。
+- **GitHub 自动源码压缩包：** Release 页面自动提供的 `Source code (zip)` / `Source code (tar.gz)` 只是标签源码快照，不是 Mooncakes 发行归档；两个 Release 均未上传自定义资产。
 
 ## 文件说明
 

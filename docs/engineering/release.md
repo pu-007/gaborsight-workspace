@@ -1,6 +1,6 @@
 # 从源代码到 Mooncakes 和 Lab
 
-[工程目录](README.md) · [GitHub 操作](github-cli.md) · [反馈记录](../feedback/README.md) · [阶段目标](../../GOALS.md)
+[工程目录](README.md) · [GitHub 操作](github-cli.md) · [反馈记录](../feedback/README.md) · [阶段目标](../../GOALS.md) · [发布与版本](../releases/README.md) · [GitHub Release 溯源](../releases/github/README.md)
 
 ## 首次发布
 
@@ -56,7 +56,7 @@ moonx scripts/release.mbtx verify VERSION
 
 ## 版本计划
 
-下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`，Lab `b53ca07` 已接入并在同提交 CI 中通过五模式浏览器回归；Science `0.3.0` 已发布确定性阶梯会话与阈值估计，Lab `77917bc` 已接入并通过反馈 02 复测与同提交 CI，Lab `0.3.0` 已发布（`2d651a6`）。Science `0.4.0` 已发布 `crowding` 与 `moving_gabor` 协议包，Lab `25ddfb8` 已接入并发布 `0.4.0`（`25ddfb8`）。Science `0.5.0` 已发布线性阶梯步长域、确定性模拟观察者与 Weibull 拟合，Lab `6a0af3a` 已接入并发布 `0.5.0`（`6a0af3a`），补齐移图/拥挤阈值估计、拥挤方向识别独立协议、焦点裁切修复与截图清单自动登记。P4 已于 2026-12-30 发布 Science `0.6.0`（源提交 `9687f4c`，ZIP SHA-256 `3d93a390…64ffc`），Lab `0.6.0` 候选 `12fa035` 已升级到注册表 Science `0.6.0` 并接入对比敏感度；P5（2026-12-30）又发布 Lab `0.6.0`（源提交 `12fa035`，ZIP SHA-256 `4dcd82a0…`）并部署 GitHub Pages 在线 Demo（<https://pu-007.github.io/gaborsight-lab/>，最终部署提交 `48de18a`）。后续按[阶段目标](../../GOALS.md#后续规划)推进。[P4 复验](../../tasks/active/GS-016.md) · [P5 记录](../../tasks/active/GS-017.md)。
+下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`，Lab `b53ca07` 已接入并在同提交 CI 中通过五模式浏览器回归；Science `0.3.0` 已发布确定性阶梯会话与阈值估计，Lab `77917bc` 已接入并通过反馈 02 复测与同提交 CI，Lab `0.3.0` 已发布（`2d651a6`）。Science `0.4.0` 已发布 `crowding` 与 `moving_gabor` 协议包，Lab `25ddfb8` 已接入并发布 `0.4.0`（`25ddfb8`）。Science `0.5.0` 已发布线性阶梯步长域、确定性模拟观察者与 Weibull 拟合，Lab `6a0af3a` 已接入并发布 `0.5.0`（`6a0af3a`），补齐移图/拥挤阈值估计、拥挤方向识别独立协议、焦点裁切修复与截图清单自动登记。P4 已于 2026-12-30 发布 Science `0.6.0`（源提交 `9687f4c`，ZIP SHA-256 `3d93a390…64ffc`），Lab `0.6.0` 候选 `12fa035` 已升级到注册表 Science `0.6.0` 并接入对比敏感度；P5（2026-12-30）又发布 Lab `0.6.0`（源提交 `12fa035`，ZIP SHA-256 `4dcd82a0…`）并部署 GitHub Pages 在线 Demo（<https://pu-007.github.io/gaborsight-lab/>，最终部署提交 `48de18a`）；P5-B 随后为两个仓库创建 annotated `v0.6.0` 标签与 GitHub Release（P5 主任务自身未执行 Release 创建）。后续按[阶段目标](../../GOALS.md#后续规划)推进。[P4 复验](../../tasks/active/GS-016.md) · [P5 记录](../../tasks/active/GS-017.md)。
 
 | 候选版本 | 独立价值 | 下游验收 |
 |---|---|---|
@@ -201,7 +201,7 @@ moonx scripts/release.mbtx verify VERSION
 - 在隔离 `science-home` 中运行 `moonx scripts/release.mbtx check` 通过后，按授权执行 `dry-run 0.6.0 9687f4c…`：首次因 WSL 无 `gh` 在发布条件检查前失败（未上传）；补只调用已登录 Windows `gh` 的包装后输出 `Mooncakes preflight returned HTTP 202 Accepted.`。随后执行 `publish 0.6.0 9687f4c… --confirm-publish`：预检 202、正式响应 `Mooncakes publish returned HTTP 200 OK`、回查校验值与候选一致，并在临时消费者中安装、运行间距示例（4 行，最大绝对误差 7.4e-17 度）。
 - 发布后独立只读 verify（全新 Moon home，`MOON_WORK=off`）运行 `moonx scripts/release.mbtx verify 0.6.0` 通过；`moon view pu-007/gaborsight-science@0.6.0 --json` 核对 checksum、`license=MIT`、`yanked=false`、`latest_version=0.6.0`；`moon tree` 解析为 registry 0.6.0；注册表缓存 ZIP 961,355 字节、`unzip -t` 362 文件完整，与候选 ZIP 列表/内容流一致。额外 API 冒烟消费者（`moon add pu-007/gaborsight-science@0.6.0`，registry 来源）实际运行并断言 `geometry`、根 spacing、`frame` 16×16 中心 218、`photometry.contrast_sensitivity(0.5)=2`（三个非法阈值被拒绝）、`staircase`、`observer`、`fit` 关键值。
 - 两个项目自带消费者复制到隔离目录并把依赖切到注册表 `0.6.0` 后实跑：`gabor-stimulus-cli` 7/7 测试，single/batch/layout 的 PGM 与样例逐字节相同、manifest 仅版本字段与路径归一后相同；`psychophysics-sim` 6/6 测试，`summary.json` 除 `science_version_tested` 外与样例一致、`summary.csv` 逐字节相同。
-- 发布后文档/消费者更新提交为 [14b5a68033bdd9eaa85b5d14ef9ef6cadb8faf5c](https://github.com/pu-007/gaborsight-science/tree/14b5a68033bdd9eaa85b5d14ef9ef6cadb8faf5c)（普通快进 `main`，同提交 CI [52672502642](https://github.com/pu-007/gaborsight-science/actions/runs/52672502642) 成功）；CHANGELOG、中英文 README/Quickstart/API/方法/维护记录与消费者依赖已同步为 0.6.0。未创建 Git 标签、GitHub Release 或部署站点；Lab 正式依赖升级单独在 Lab `12fa035` 完成，Lab 0.6.0 随后由 P5 发布。P5 补充中英文 README 的 Lab 在线 Demo 入口，最终 Science `main` 为 [dc0dd313d01a21616919078bc8cda85b620ba326](https://github.com/pu-007/gaborsight-science/tree/dc0dd313d01a21616919078bc8cda85b620ba326)，同提交 CI [52688191281](https://github.com/pu-007/gaborsight-science/actions/runs/52688191281) 成功。
+- 发布后文档/消费者更新提交为 [14b5a68033bdd9eaa85b5d14ef9ef6cadb8faf5c](https://github.com/pu-007/gaborsight-science/tree/14b5a68033bdd9eaa85b5d14ef9ef6cadb8faf5c)（普通快进 `main`，同提交 CI [52672502642](https://github.com/pu-007/gaborsight-science/actions/runs/52672502642) 成功）；CHANGELOG、中英文 README/Quickstart/API/方法/维护记录与消费者依赖已同步为 0.6.0。该 Science 发布任务未创建 Git 标签或 GitHub Release，也未部署站点（Science 不部署站点；随后 P5-B 创建 annotated `v0.6.0` 标签与 GitHub Release，见下节）；Lab 正式依赖升级单独在 Lab `12fa035` 完成，Lab 0.6.0 随后由 P5 发布。P5 补充中英文 README 的 Lab 在线 Demo 入口，最终 Science `main` 为 [dc0dd313d01a21616919078bc8cda85b620ba326](https://github.com/pu-007/gaborsight-science/tree/dc0dd313d01a21616919078bc8cda85b620ba326)，同提交 CI [52688191281](https://github.com/pu-007/gaborsight-science/actions/runs/52688191281) 成功。
 
 ## Lab 0.6.0 发布 · 2026-12-30
 
@@ -230,7 +230,7 @@ moonx scripts/release.mbtx verify VERSION
 - 发布后 Lab main 追加 GitHub Pages 与文档提交（`ede27eb`、`61abee6`、`48de18a`），
   不属于 Mooncakes 0.6.0 源码包；最终 Lab main 为
   [48de18a3a90efa7e776783b99bcbd5843ff641f4](https://github.com/pu-007/gaborsight-lab/tree/48de18a3a90efa7e776783b99bcbd5843ff641f4)。
-  未创建 Git 标签或 GitHub Release。
+  该 Lab 发布任务本身未创建 Git 标签或 GitHub Release；随后 P5-B 创建 annotated `v0.6.0` 标签与 GitHub Release（见下节）。
 
 ## GitHub Pages 在线 Demo · 2026-12-30
 
@@ -256,3 +256,16 @@ moonx scripts/release.mbtx verify VERSION
   205 个请求均为同源 GET，无 POST/外部请求/控制台错误。详情见
   [Lab 在线 Demo 文档](https://github.com/pu-007/gaborsight-lab/blob/main/docs/pages.md)
   与 [GS-017](../../tasks/active/GS-017.md)。
+## GitHub 正式标签与 Releases · 2026-12-30
+
+两个软件仓库的 `v0.6.0` 标注标签与 GitHub Release 由 P5-B 发布管理任务于 2026-12-30 创建；P5 主任务（[GS-017](../../tasks/active/GS-017.md)）自身未执行标签或 Release 创建，这不表示项目尚无正式 Release。Workspace 不创建软件版本标签。完整说明见 [发布与版本](../releases/README.md) 与 [GitHub Release 溯源](../releases/github/release-manifest.md)。
+
+| 仓库 | 标签（annotated） | 标签对象 | 指向的发布源提交 | Release ID | 发布时间（UTC） |
+|---|---|---|---|---|---|
+| `pu-007/gaborsight-science` | `v0.6.0` | `1c6c81ec27ccb558967b002352142e4a51ee6ea9` | `9687f4c82bc9e3dfa822293c0aaa899fa19de201` | `503476322` | `2026-12-30T05:36:07Z` |
+| `pu-007/gaborsight-lab` | `v0.6.0` | `8cac9a605d60096620f883025a8248b8498953ae` | `12fa03529962718606214f534bcd47a3a263fad4` | `503477067` | `2026-12-30T05:37:03Z` |
+
+- **Release 链接：** [Science v0.6.0](https://github.com/pu-007/gaborsight-science/releases/tag/v0.6.0) · [Lab v0.6.0](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0)。两个 Release 均为正式版本（`draft=false`、`prerelease=false`），正文与 [docs/releases/github](https://github.com/pu-007/gaborsight-workspace/tree/main/docs/releases/github) 中的本地快照逐字一致；Release 正文快照不回写。
+- **正式 Mooncakes 归档摘要：** Science 362 文件、961,355 字节，SHA-256 `3d93a390fec88943ae62afce25046cdbdcfb6a5d40a143d06a079dd14ca64ffc`；Lab 206 文件、压缩 4,371,898 字节、解压 6,240,865 字节，SHA-256 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`。Lab 本地 Windows 候选 ZIP（`76d2a757…`）不是正式发行摘要。
+- **产物区分：** 正式发布源码固定在各仓 `v0.6.0` 标签与 Release 指向的发布源提交；GitHub 自动生成的 `Source code (zip/tar.gz)` 只是标签源码快照，不是 Mooncakes 发行包；两个 Release 均未上传任何自定义资产。Lab 发布后 `main` 与 GitHub Pages 最终实际部署提交均为 `48de18a`，在线站点由发布后 `main` 构建，不与 Mooncakes `0.6.0` 源码包逐字节相同；Science 发布后 `main` 为 `dc0dd31`。
+- **未创建范围：** 未为 `0.1.0`–`0.5.0` 补建历史标签或 Release；未给 Workspace 创建软件版本标签；创建 Release 未触发发布或部署工作流（仅 tag 引用触发只读 CI）。

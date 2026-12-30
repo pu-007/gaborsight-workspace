@@ -1,7 +1,7 @@
 # 季度评选四维证据对照
 
 [赛事目录](README.md) · [证据导航](evidence-navigation.md) ·
-[验收矩阵 Science](acceptance-matrix-science.md) · [Lab](acceptance-matrix-lab.md)
+[验收矩阵 Science](acceptance-matrix-science.md) · [Lab](acceptance-matrix-lab.md) · [品牌与封面](../branding/README.md) · [发布与版本](../releases/README.md)
 
 官方四维各按 25 分组织材料，但这里不编造官方评分、最终验收、第三方采用或临床
 有效性。Science 与 Lab 是两个独立申报项目，下面的贡献分开整理；每条都写出可复跑
@@ -11,7 +11,7 @@
 > `12fa035`，注册表 206 文件、SHA-256 `4dcd82a0…`）；Lab 在线 Demo 已部署 GitHub Pages：
 > <https://pu-007.github.io/gaborsight-lab/>（自动构建/部署门禁、公网 HTTPS 验证、首页
 > 首次使用说明与版本页脚）。下方保留各阶段的方法、数值与限制；Lab 发布与在线 Demo
-> 细节见 [GS-017](../../tasks/active/GS-017.md)。
+> 细节见 [GS-017](../../tasks/active/GS-017.md)。两个仓库并已由 P5-B 创建 annotated `v0.6.0` 标签与 GitHub Release（P5 主任务自身未执行 Release 创建），见[发布与版本](../releases/README.md)。
 
 ## 一、Science：工程深度与实现强度（25 分维度）
 
@@ -325,7 +325,7 @@
   可访问性/视觉/恢复，并复跑单图/三图/移图/清晰图像下载与对比敏感度字段；本地发布检查候选 ZIP 通过（206 文件、4,368,601 字节、SHA-256 `76d2a757…`，见 P4 记录）。
 - **相对已有方案增加：** Lab 既是实际应用，也是可阅读的 Rabbita 工程范例：展示
   如何划分纯状态、浏览器适配器、持久化冲突和可验证恢复，而不是把逻辑堆在组件里。
-- **尚未解决：** 是同一作者的下游，不等同外部第三方采用；站点未部署、候选未发布；
+- **尚未解决：** 是同一作者的下游，不等同外部第三方采用（P4 时点记录：站点未部署、候选未发布；P5 已发布并部署，见本节补充）；
   真实读屏和长期用户研究未做。
 
 ## 五、Lab：开发与验证能力（25 分维度）
@@ -358,4 +358,4 @@
 
 P5 的 WSL 隔离环境结果：Lab `0.6.0` 已从授权源提交 `12fa035` 发布（206 文件、压缩 4,371,898 字节、SHA-256 `4dcd82a0…`、`created_at` `2026-12-30T05:08:54Z`、依赖 Science `0.6.0`），独立 verify 在全新 Moon home 通过，下载源码构建 `web.js` 3,411,260 字节，`science-stamp check-registry`、`preview.py`、两档 `single-demo` 与独立复算/篡改拒绝通过。GitHub Pages 在线 Demo 已部署至 <https://pu-007.github.io/gaborsight-lab/>（`build_type=workflow`、build/deploy 权限分离、main SHA 门禁、10 文件静态 allowlist、本地子路径/公网 HTTPS 完整浏览器回归；205 请求同源 GET、无上传；截图实际查看）。P4 的 JS 98/98、质量十组、十组质量矩阵、旧版本兼容与独立复算记录保留。跨标签浏览器证据限同一个隔离
 Chromium 上下文；AX 报告明确 `screen_reader: NOT RUN`；所有夹具和截图为合成
-数据。GitHub Pages 可能保留访问日志，同一 github.io 账号项目共享 origin；未创建 GitHub Release/标签，未改权限/可见性。
+数据。GitHub Pages 可能保留访问日志，同一 github.io 账号项目共享 origin；P5 主任务自身未创建 GitHub Release/标签，随后 P5-B 已创建两仓 annotated `v0.6.0` 标签与 GitHub Release（见[发布与版本](../releases/README.md)）；未改权限/可见性。
