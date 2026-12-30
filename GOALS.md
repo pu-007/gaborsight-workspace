@@ -34,6 +34,8 @@
 
 - **P5 正式发布、GitHub Pages 在线体验与工作树整理完成（2026-12-30）。** Lab `0.6.0` 已从授权固定源提交 `12fa035` 发布到 [Mooncakes](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.0)（206 文件、压缩 4,371,898 字节、SHA-256 `4dcd82a0…`、`created_at` `2026-12-30T05:08:54Z`、依赖 Science 0.6.0，独立 verify/下载源码构建/预览/单图两档复算通过）；公开在线 Demo 已通过 GitHub Actions 启用并部署到 GitHub Pages：<https://pu-007.github.io/gaborsight-lab/>（`build_type=workflow`、最小权限 build/deploy 分离、main SHA 门禁、10 文件静态 allowlist、本地子路径与公网 HTTPS 完整浏览器验证、部署后 smoke；`48de18a` 为最终部署提交）。三仓 About/Website/Topics、README、文档与评审材料已更新，Science 当前 main `dc0dd31`、Lab `48de18a`、Workspace 本提交均普通快进；清理 30 个旧工作树、18 个已合并临时分支并释放约 2.3 GB，保留并行任务与未合入/保留分支。未创建 GitHub Release/标签，未改权限/可见性，未提交赛事材料。详见 [GS-017](tasks/active/GS-017.md)。
 
+- **P6 产品视觉升级与集成准备（进行中，2026-12-30）。** 只针对用户体验与视觉升级，不改变真实像素、显示几何、校准、作答时序、随机种子、阶梯逻辑、旧存储协议与已验证导入导出语义。[GS-018](tasks/active/GS-018.md) 固定五项并行任务（Lab 首页、UI 设计系统、视觉画廊、独立视觉审计；Workspace 公开导航与 P5 分支整合）、公共文件所有权、验收门槛与建议集成顺序，并由[当前开发状态索引](docs/agents/development-status.md)记录活动工作树与等待项。等待各任务最终提交后由主对话统一合并、复验、推送与部署；未合并完成前不宣称 P6 完成。
+
 ## 后续规划
 
 1. **完成三模式源码候选验收。** 焦点修订与恢复验收均通过独立复核，Lab `main` 已推送 `0404b84` 且同提交 CI 成功。

@@ -4,6 +4,12 @@
 
 负责人于 12 月 24 日确认十二月申报已完成，12 月 28 日亲自确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。两项的通知细节、赛事终验和奖励状态待确认。[申报与验收清单](docs/competition/checklist.md)。
 
+## P6 产品视觉升级启动与集成准备 · 12 月 30 日
+
+- **主对话接手。** 新主对话完成上下文恢复：三仓实时 `origin/main` 与 P5 固定基线一致（Workspace `3253e4a`、Science `dc0dd31`、Lab `48de18a`；Archive 只读 `4f2a801`），主工作树干净（Workspace 仅既存未跟踪 `.case-check.txt`）。Science/Lab `0.6.0` 正式发布、annotated `v0.6.0` 标签与 GitHub Release、Lab Pages 在线 Demo 均保持不变，不重新发布或移动标签。[GS-018](tasks/active/GS-018.md) 记录 P6 五项并行任务与集成准备，新增[当前开发状态索引](docs/agents/development-status.md)，并更新任务入口与开发约定导航。
+- **实际状态核对。** P5 `p5-github-release`（`wt-19`，`c2a32ba`，干净）待集成；`p5-social-preview`（`wt-17`，`cee3d93`）有未提交的 Workspace 封面/组合预览/SVG/构建脚本返工，禁止触碰；Workspace `p6-workspace-public`（`wt-24`，`0be6601`）已合并 P5 两分支初版并有暂存未提交文档改动，待纳入品牌返工最终 SHA；Lab 四个 P6 工作树均已创建，P6-A 首页开发中有未提交 `home_*.mbt`、`home.css`、`main.mbt`、`index.html` 等改动，P6-D 仅有未跟踪捕获/门禁脚本，P6-B/P6-C 尚未落盘；Workspace `wt-20`…`wt-23` 为干净 detached 占位工作树，`wt-1..3` 为空目录，均保留不动。
+- **边界。** 本轮只建立阶段记录、文件所有权、验收门槛、冲突面与建议集成顺序；未合并任何未完成分支，未修改 Science/Lab 源码，未发布 Mooncakes、移动标签、部署站点、清理工作树或操作桌面。等待负责人提供各并行任务最终提交后，由主对话按 GS-018 统一接线、复验、推送与部署。
+
 ## P5 正式发布、GitHub Pages 在线体验、开源展示与工作树整理 · 12 月 30 日
 
 - **三仓主线。** Science `dc0dd313d01a21616919078bc8cda85b620ba326`（`0.6.0` 发布源 `9687f4c`）、Lab `48de18a3a90efa7e776783b99bcbd5843ff641f4`（`0.6.0` 发布源 `12fa035`；Pages 提交 `ede27eb`、`61abee6`、`48de18a`）与 Workspace 本提交均由普通快进推送；未创建 PR、未强推/squash/reset、未创建 GitHub Release 或标签、未再次发布 Science 0.6.0、未修改仓库可见性或权限/分支保护、未提交赛事材料。Science 同提交 CI [52688191281](https://github.com/pu-007/gaborsight-science/actions/runs/52688191281) 成功；Lab 同提交 CI [Lab 52689093157](https://github.com/pu-007/gaborsight-lab/actions/runs/52689093157)、[Lab quality 52689093118](https://github.com/pu-007/gaborsight-lab/actions/runs/52689093118) 与 [Lab Pages 52689093155](https://github.com/pu-007/gaborsight-lab/actions/runs/52689093155) 均成功（前序部署 `ede27eb` 的 Lab/quality/Pages 三个工作流与 `61abee6` 的 Pages 也均成功）。[完整记录](tasks/active/GS-017.md) · [复验基线](repositories.tsv)
