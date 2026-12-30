@@ -2,16 +2,16 @@
 
 [开发约定](../../AGENTS.md) · [任务索引](../../tasks/README.md) · [进度](../../PROGRESS.md) · [阶段目标](../../GOALS.md) · [复验基线](../../repositories.tsv) · [P6 任务记录](../../tasks/active/GS-018.md) · [P6.1 集成记录](../../tasks/active/GS-019.md) · [P6.2 集成记录](../../tasks/active/GS-020.md) · [P6 Orca 交接](handoffs/P6-orca-review.md) · [工作树约定](workflow.md)
 
-2026-12-31（北京时间）远端核对结果见 [GS-021](../../tasks/active/GS-021.md)。[联验基线](../../repositories.tsv) 仍记录上一次联合验证的 Science `dc0dd31` 和 Lab `dc51642`。
+2026-12-31（北京时间）远端核对结果见 [GS-021](../../tasks/active/GS-021.md)。[联验基线](../../repositories.tsv) 记录本轮通过 `scripts/verify.sh --browser` 的源码组合。Lab 使用注册表 Science `0.6.0`，额外检查发现隐藏结果轮廓仍能通过单图测试。
 
 ## 当前基线
 
-| 仓库 | 12 月 31 日核对的 `main` | 同提交结果 |
+| 仓库 | 12 月 31 日核对的提交 | 同提交结果 |
 | --- | --- | --- |
-| Workspace | `6554ad25d21086a8f02c1b05bea257c63135a875` | [文档检查通过](https://github.com/pu-007/gaborsight-workspace/actions/runs/52808439070) |
-| Science | `b9a7f75949ed75535c64bcc38fb297b44d4dbb18` | [CI 通过，附加机器整数证明超时](../competition/acceptance-matrix-science.md) |
-| Lab | `1ad8a5e1b2f41801da48cb389101339a5d883318` | [主 CI 失败，quality 和 Pages 成功](../competition/acceptance-matrix-lab.md) |
-| Archive | `4f2a8015618bddd58967801729bee731f097fd1a` | 上次联验清单中的只读历史归档，本轮未核对远端 |
+| Workspace 起点 | `6554ad25d21086a8f02c1b05bea257c63135a875` | [文档检查通过](https://github.com/pu-007/gaborsight-workspace/actions/runs/52808439070) |
+| Science | `28e1445ff5a4e4ab8091cda8f16daba34616f307` | [CI 通过，两种整数模型分别通过 22、30 项](../competition/acceptance-matrix-science.md) |
+| Lab | `958fc060f502d4197a9ab2d8fa047508c850eb0f` | [02:37 主 CI 运行中，quality、Pages 成功，轮廓反例待修](../competition/acceptance-matrix-lab.md) |
+| Archive | `4f2a8015618bddd58967801729bee731f097fd1a` | 清单中的只读历史归档，本轮未核对远端 |
 
 - 在线体验：<https://pu-007.github.io/gaborsight-lab/>（页脚与 `version.json` 显示实际部署提交）。
 - 视觉科学画廊：<https://pu-007.github.io/gaborsight-lab/gallery/>。

@@ -8,8 +8,8 @@
 
 Mooncakes 展示的是打包时的 README。[Science 第 11 行](https://github.com/pu-007/gaborsight-science/blob/9687f4c82bc9e3dfa822293c0aaa899fa19de201/README.md#L11) 仍推荐 `0.5.0` 并称 `0.6.0` 未发布。[Lab 第 64 行](https://github.com/pu-007/gaborsight-lab/blob/12fa03529962718606214f534bcd47a3a263fad4/README.md#L64) 仍链接 `0.5.0`，将 Science 依赖升级列为待发布。请在独立消费者模块根运行对应命令，先执行 `export MOON_WORK=off` 和 `moon update`。
 
-- **Science**　`moon add pu-007/gaborsight-science@0.6.0`。按[首次运行示例](https://github.com/pu-007/gaborsight-science/blob/b9a7f75949ed75535c64bcc38fb297b44d4dbb18/README.md#L13-L40) 写好 `moon.pkg` 与 `main.mbt`，执行 `moon run . --target native`。阈值 0.5 应输出 `2`。同一示例在 `0.5.0` 上运行 `moon check --explain` 报 E4021。
-- **Lab**　`moon add pu-007/gaborsight-lab@0.6.0` 下载应用源码。在该消费者根目录执行下列命令，复制到新的临时目录单独构建，再访问 <http://127.0.0.1:4178/>。[下载与构建脚本](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/scripts/release.mbtx#L324-L378)
+- **Science**　`moon add pu-007/gaborsight-science@0.6.0`。按[首次运行示例](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/README.md#L17-L42) 写好 `moon.pkg` 与 `main.mbt`，执行 `moon run . --target native`。阈值 0.5 应输出 `2`。同一示例在 `0.5.0` 上运行 `moon check --explain` 报 E4021。
+- **Lab**　`moon add pu-007/gaborsight-lab@0.6.0` 下载应用源码。在该消费者根目录执行下列命令，复制到新的临时目录单独构建，再访问 <http://127.0.0.1:4178/>。[下载与构建脚本](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/scripts/release.mbtx#L324-L378)
 
 ```sh
 lab_source=$(mktemp -d)
@@ -27,7 +27,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 - **GitHub 正式标签与 Release：** [`v0.6.0`](https://github.com/pu-007/gaborsight-science/releases/tag/v0.6.0)（annotated tag 对象 `1c6c81ec27ccb558967b002352142e4a51ee6ea9`，Release ID `503476322`，发布时间 `2026-12-30T05:36:07Z`）。
 - **正式发布源提交：** [`9687f4c82bc9e3dfa822293c0aaa899fa19de201`](https://github.com/pu-007/gaborsight-science/tree/9687f4c82bc9e3dfa822293c0aaa899fa19de201)，标签指向该提交；同提交 CI [52651553376](https://github.com/pu-007/gaborsight-science/actions/runs/52651553376) 成功。
 - **Mooncakes 正式归档：** [pu-007/gaborsight-science@0.6.0](https://mooncakes.io/docs/pu-007/gaborsight-science@0.6.0)，362 个文件、961,355 字节，SHA-256 `3d93a390fec88943ae62afce25046cdbdcfb6a5d40a143d06a079dd14ca64ffc`（MIT，未弃用）。
-- 12 月 31 日核对的发布后主线为 [`b9a7f75949ed75535c64bcc38fb297b44d4dbb18`](https://github.com/pu-007/gaborsight-science/tree/b9a7f75949ed75535c64bcc38fb297b44d4dbb18)。[同提交 CI 与额外证明结果](../competition/acceptance-matrix-science.md)
+- 12 月 31 日核对的发布后主线为 [`28e1445ff5a4e4ab8091cda8f16daba34616f307`](https://github.com/pu-007/gaborsight-science/tree/28e1445ff5a4e4ab8091cda8f16daba34616f307)。[同提交 CI 与额外证明结果](../competition/acceptance-matrix-science.md)
 - **发布说明：** [本地 0.6.0 发布说明](science-0.6.0-draft.md) · [GitHub Release 正文来源](github/science-v0.6.0.md)。
 
 ## Lab 0.6.0
@@ -35,8 +35,8 @@ python3 -m http.server 4178 --bind 127.0.0.1
 - **GitHub 正式标签与 Release：** [`v0.6.0`](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0)（annotated tag 对象 `8cac9a605d60096620f883025a8248b8498953ae`，Release ID `503477067`，发布时间 `2026-12-30T05:37:03Z`）。
 - **正式发布源提交：** [`12fa03529962718606214f534bcd47a3a263fad4`](https://github.com/pu-007/gaborsight-lab/tree/12fa03529962718606214f534bcd47a3a263fad4)，标签指向该提交；同提交 CI [52678934533](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934533) 与 quality [52678934499](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934499) 成功。
 - **Mooncakes 正式归档：** [pu-007/gaborsight-lab@0.6.0](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.0)，206 个文件、压缩 4,371,898 字节、解压 6,240,865 字节，SHA-256 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`（MIT，未弃用，依赖注册表 Science `0.6.0` 与 Rabbita `0.18.0`）。
-- 12 月 31 日核对的发布后主线为 [`1ad8a5e1b2f41801da48cb389101339a5d883318`](https://github.com/pu-007/gaborsight-lab/tree/1ad8a5e1b2f41801da48cb389101339a5d883318)。[主 CI 失败与 quality 结果](../competition/acceptance-matrix-lab.md)
-- 12 月 31 日公网 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 返回同一 Lab 提交和上列注册表 Science `0.6.0` 摘要。[Pages 构建、部署与公网检查](https://github.com/pu-007/gaborsight-lab/actions/runs/52807759719)
+- 12 月 31 日核对的发布后主线为 [`958fc060f502d4197a9ab2d8fa047508c850eb0f`](https://github.com/pu-007/gaborsight-lab/tree/958fc060f502d4197a9ab2d8fa047508c850eb0f)。[主 CI、quality 与单图负例](../competition/acceptance-matrix-lab.md)
+- 12 月 31 日 02:37（北京时间）公网 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 返回同一 Lab 提交和上列注册表 Science `0.6.0` 摘要。[Pages 构建、部署与公网检查](https://github.com/pu-007/gaborsight-lab/actions/runs/52812660461)
 - **发布说明：** [本地 0.6.0 发布说明](lab-0.6.0-draft.md) · [GitHub Release 正文来源](github/lab-v0.6.0.md)。
 
 ## 五类产物不要混用

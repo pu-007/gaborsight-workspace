@@ -79,7 +79,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 - `Spacing` 显式区分角度、波长倍数和标准差倍数；抽象类型通过受检构造函数创建，非法输入返回具体错误而不是静默裁剪。
 - 阶梯用状态类型表达连对、反转、停止原因和估计缺失原因；同一份计划可在中断后重放，重复提交只计一次。
 - 计算与宿主时钟、浏览器存储和界面分离；Lab 通过已发布的 Science 包调用公开接口，不在前端复制公式。
-- Linux/WSL 上 Z3 默认数学整数模型通过 22 个目标。附加机器整数模型有 2 个超时，见[索引契约与复测](docs/moonbit/proof.md)。浮点帧生成、阶梯会话和拟合另用独立 Python/NumPy/SciPy 参考与四端测试核对。
+- Linux/WSL 上 Z3 默认数学整数模型通过 22 个目标，附加机器整数模型通过 30 个目标，见[索引契约与复测](docs/moonbit/proof.md)。浮点帧生成、阶梯会话和拟合另用独立 Python/NumPy/SciPy 参考与四端测试核对。
 - 生成式 `.mbti` 接口、`moon ide` 导航和官方 Skills 让不同模型/开发者只读固定提交即可重复检查，而不必重建整个应用。
 - **分层验证（2026-12-30 定位调整）：** 生产路径、开发工具与外部参考分开说明：构建/清单优先复用 MoonBit `.mbtx` 脚本，科学数值与拟合保留独立 Python/NumPy/SciPy 参考，Playwright 只在浏览器测试边界使用；白盒或格式测试通过不等于整页通过，界面结论必须验真实浏览器页面。独立 Python 参考不削弱 MoonBit 定位，验证也不由同一实现单独证明自己。[决策 0003](docs/decisions/0003-moonbit-first.md)
 
@@ -93,7 +93,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 - **Lab `0.6.0`：** [GitHub Release `v0.6.0`](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0) · 正式发布源 [`12fa035`](https://github.com/pu-007/gaborsight-lab/tree/12fa03529962718606214f534bcd47a3a263fad4) · Mooncakes 正式归档 206 文件、压缩 4,371,898 字节，SHA-256 `4dcd82a0…97ef5`。
 
 - **区分产物：** 正式发布源码固定在上述提交与各仓 annotated `v0.6.0` 标签；**Mooncakes 正式 ZIP** 才是注册表发行归档，摘要以上述为准；GitHub 自动生成的 `Source code (zip/tar.gz)` 只是标签源码快照，不是 Mooncakes 包；两个 Release 都没有上传本机候选 ZIP、验证日志或构建产物作为自定义资产。
-- **12 月 31 日公开快照**　[Science `b9a7f75`](docs/competition/acceptance-matrix-science.md) 同提交 CI 通过。[Lab `1ad8a5e`](docs/competition/acceptance-matrix-lab.md) 已部署到 Pages，quality 通过，主 CI 在单图退出全屏后的焦点检查失败。[部署版本](https://pu-007.github.io/gaborsight-lab/version.json) · [上次联验基线](repositories.tsv)
+- **12 月 31 日联验**　[Science `28e1445`](docs/competition/acceptance-matrix-science.md) 四端各 139 项通过。[Lab `958fc06`](docs/competition/acceptance-matrix-lab.md) 使用注册表 Science `0.6.0`，两档单图下载、复算与旧版升级通过。02:37 主 CI 仍在运行。隐藏结果焦点轮廓的负例仍会漏检。[部署版本](https://pu-007.github.io/gaborsight-lab/version.json) · [联验基线](repositories.tsv)
 - **历史与详情：** [发布与版本记录](docs/releases/README.md) · [GitHub Release 溯源表](docs/releases/github/release-manifest.md) · [工程发布记录](docs/engineering/release.md) · 发布说明：[Science 0.6.0](docs/releases/science-0.6.0-draft.md) · [Lab 0.6.0](docs/releases/lab-0.6.0-draft.md)。
 - P5 主任务（GS-017）自身未执行标签/Release 创建；项目已由 P5-B 于 2026-12-30 完成两个仓库的 annotated `v0.6.0` 标签和 GitHub Release。
 
@@ -124,7 +124,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 
 GaborSight is an open-source MoonBit project for visual psychophysics and experimental vision training. [Science](https://github.com/pu-007/gaborsight-science) is the standalone calculation library (display geometry, photometry, Gabor/Tumbling-E/crowding/moving layouts, deterministic trial plans, staircase sessions, simulated observers, Weibull fitting); [Lab](https://github.com/pu-007/gaborsight-lab) is the local Rabbita browser application for five training modes, calibration, practice/formal trials, recovery, experiment configuration, history/trends, backup/restore, and JSON/CSV export. Workspace records architecture, failure cases, independent verification, release provenance, and competition material.
 
-Both [Mooncakes releases](docs/releases/README.md) are at `0.6.0` (Science `9687f4c`, Lab `12fa035`). The bundled READMEs still mention `0.5.0`. Use the [pinned installation commands](docs/releases/README.md#安装勘误). On 31 December, [Science `b9a7f75`](docs/competition/acceptance-matrix-science.md) passed CI with two timeouts in an additional machine-integer proof run. The [online demo](https://pu-007.github.io/gaborsight-lab/) served [Lab `1ad8a5e`](docs/competition/acceptance-matrix-lab.md). Its main CI failed a focus assertion after fullscreen exit. Check [version.json](https://pu-007.github.io/gaborsight-lab/version.json) for the deployed commit.
+Both [Mooncakes releases](docs/releases/README.md) are at `0.6.0` (Science `9687f4c`, Lab `12fa035`). The bundled READMEs still mention `0.5.0`. Use the [pinned installation commands](docs/releases/README.md#安装勘误). On 31 December, [Science `28e1445`](docs/competition/acceptance-matrix-science.md) passed 22 mathematical-integer and 30 machine-integer proof goals. [Lab `958fc06`](docs/competition/acceptance-matrix-lab.md) used the published Science package. Both viewport sizes passed the download and replay checks. The single-target test still accepted a hidden focus outline. Check [version.json](https://pu-007.github.io/gaborsight-lab/version.json) for the deployed commit.
 
 Start with the [online demo](https://pu-007.github.io/gaborsight-lab/), the [fixed-seed psychometric example](https://github.com/pu-007/gaborsight-science/blob/main/docs/examples.md), or [build Lab locally](https://github.com/pu-007/gaborsight-lab/blob/main/README.md#本地运行). See [branding and social previews](docs/branding/README.md), the [docs map](docs/README.md), the [release hub](docs/releases/README.md), the [verification baselines](repositories.tsv), and the [progress log](PROGRESS.md). All software evidence uses synthetic inputs; physical luminance/timing, real screen readers, physical multi-window focus, third-party adoption, and clinical effectiveness remain unverified. Not a medical device.
 

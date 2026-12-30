@@ -6,9 +6,9 @@
 
 ## 月赛公开快照复核 · 12 月 31 日
 
-[GS-021](tasks/active/GS-021.md) 记录三仓公开起点和同提交工作流。Science `b9a7f75` 四端各 139/139，默认 22 个证明目标通过，附加机器整数模型在 `pixel_in_buffer` 有 2 个超时。Lab `1ad8a5e` JS 110/110，主 CI 单图焦点断言失败，后续 7 个功能步骤跳过。quality 与 Pages 成功，公网 `version.json` 返回该提交及注册表 Science `0.6.0` 摘要。[Science 矩阵](docs/competition/acceptance-matrix-science.md) · [Lab 矩阵](docs/competition/acceptance-matrix-lab.md)
+[GS-021](tasks/active/GS-021.md) 记录旧版证明超时、单图焦点竞态和修复后的独立复验。WSL 运行 `scripts/verify.sh --browser` 通过。[Science `28e1445`](docs/competition/acceptance-matrix-science.md) 四端各 139/139，默认数学整数 22 项和附加机器整数 30 项通过。[Lab `958fc06`](docs/competition/acceptance-matrix-lab.md) JS 110/110，两档单图焦点、实际下载和旧版升级通过。另在 1440 档隐藏结果焦点轮廓，脚本仍返回成功，待补断言后按新 SHA 复验。
 
-两份 Mooncakes `0.6.0` 归档的 README 均有旧版指引，见[安装勘误](docs/releases/README.md#安装勘误)。[联验基线](repositories.tsv) 记录上次跨仓验证，修复后的组合待复验。以下为当日现场记录。
+02:37（北京时间）Science CI、Lab quality 和 Pages 成功，公网 `version.json` 与 `958fc06` 一致。Lab 主 CI 已通过单图及原跳过七步中的前五步，另两步待确认。[联验基线](repositories.tsv) 固定本轮源码。Lab 和 Pages 使用注册表 Science `0.6.0`。两份 Mooncakes `0.6.0` 归档的 README 均有旧版指引，见[安装勘误](docs/releases/README.md#安装勘误)。下文保留各阶段现场记录。
 
 ## P6.2 月赛快照收尾（未推、未部署）· 12 月 30 日
 

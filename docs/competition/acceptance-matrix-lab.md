@@ -2,28 +2,55 @@
 
 [申报与验收清单](checklist.md) · [Science 验收矩阵](acceptance-matrix-science.md) · [项目进度](../../PROGRESS.md) · [Lab 仓库](https://github.com/pu-007/gaborsight-lab)
 
-2026-12-31 独立复验的公开主线为 [`1ad8a5e1b2f41801da48cb389101339a5d883318`](https://github.com/pu-007/gaborsight-lab/tree/1ad8a5e1b2f41801da48cb389101339a5d883318)。**第 5、7 项未通过**。第 8 项核对注册表 `0.6.0`。下表记录项目自查，赛事终验待确认。[三仓起点](../../tasks/active/GS-021.md) · [安装勘误](../releases/README.md#安装勘误)
+2026-12-31 独立复验的公开主线为 [`958fc060f502d4197a9ab2d8fa047508c850eb0f`](https://github.com/pu-007/gaborsight-lab/tree/958fc060f502d4197a9ab2d8fa047508c850eb0f)。**02:37 第 5 项仍在运行，第 7 项仍有漏检**。第 8 项核对注册表 `0.6.0`。下表记录项目自查，赛事终验待确认。[三仓起点](../../tasks/active/GS-021.md) · [安装勘误](../releases/README.md#安装勘误)
 
 ## 公开提交的九项核查
 
 | 项目 | 结果 | 复跑方法与证据 |
 | --- | --- | --- |
-| 1. MoonBit 主实现与编译器 | 通过 | MoonBit + Rabbita 驱动消息、校准、会话、存储与导出，通过 JS FFI 调用浏览器。`moon version --all` 在独立复验与 CI 均报告 `moonc v1.0.0-rc3+59b6157b9`。[入口](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/cmd/web/main.mbt#L659) · [导入](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/cmd/web/moon.pkg) · [版本日志](https://github.com/pu-007/gaborsight-lab/actions/runs/52807759704/job/163461386740) |
-| 2. 公开仓库和历史 | 通过 | 可公开克隆。检出上列 SHA 后 `git rev-list --count HEAD` 得 125。[提交历史](https://github.com/pu-007/gaborsight-lab/commits/1ad8a5e1b2f41801da48cb389101339a5d883318) · [从发布源到复验提交](https://github.com/pu-007/gaborsight-lab/compare/12fa03529962718606214f534bcd47a3a263fad4...1ad8a5e1b2f41801da48cb389101339a5d883318) |
-| 3. 结构和核心功能 | 1440 档流程通过 | 单图从校准、练习、失焦重试到恢复、导出、复算可跑。五模式的业务状态、历史、备份和浏览器适配可分别核查。1920 档缺口见第 7 项。[应用结构](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/docs/application.md) · [质量作业](https://github.com/pu-007/gaborsight-lab/actions/runs/52807759715) |
-| 4. README 的安装与示例 | 可复现，版本文字有误 | GitHub 的构建、首次练习和下载示例可复现。两张图来自 [`0db2a58`](https://github.com/pu-007/gaborsight-lab/tree/0db2a58472328058abbb7af893ebf5375ab56050)。第 11、93 行的「本机未推送」和旧部署说明已过时。包内第 64 行仍链接 `0.5.0`。[本地运行](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/README.md#L39) · [截图说明](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/README.md#L11) · [版本说明](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/README.md#L93) · [包内原文](https://github.com/pu-007/gaborsight-lab/blob/12fa03529962718606214f534bcd47a3a263fad4/README.md#L64) |
-| 5. 同提交 CI | **未通过** | 严格检查、构建、JS 测试、站点检查、视觉审计、子路径冒烟与预览成功。单图训练与下载回放失败，后续 7 个功能步骤跳过。[工作流](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/.github/workflows/ci.yml#L46) · [失败作业](https://github.com/pu-007/gaborsight-lab/actions/runs/52807759704/job/163461386740) |
-| 6. 可运行示例 | 通过 | `moon build` 后 `python -B tests/preview.py`，360 与 1200 宽度的预览、校准通过。公网版见下方 Pages 记录。[预览脚本](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/tests/preview.py) · [在线体验](https://pu-007.github.io/gaborsight-lab/) |
-| 7. 核心测试与反例 | **未通过** | `moon test --target js --deny-warn` 为 110/110。独立单图复验在 1920×1080 DPR2 退出全屏时失败，该档下载复算未完成。[白盒测试](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/cmd/web/backup_wbtest.mbt) · [焦点断言](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/tests/single-demo.mbtx#L216) · [复算](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/tests/recompute_single_session.py) |
+| 1. MoonBit 主实现与编译器 | 通过 | MoonBit + Rabbita 驱动消息、校准、会话、存储与导出，通过 JS FFI 调用浏览器。`moon version --all` 在独立复验中报告 `moonc v1.0.0-rc3+59b6157b9`。[入口](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/cmd/web/main.mbt#L659) · [导入](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/cmd/web/moon.pkg) · [同提交工作流](https://github.com/pu-007/gaborsight-lab/actions/runs/52812660592/job/163478116691) |
+| 2. 公开仓库和历史 | 通过 | 可公开克隆。检出上列 SHA 后 `git rev-list --count HEAD` 得 129。[提交历史](https://github.com/pu-007/gaborsight-lab/commits/958fc060f502d4197a9ab2d8fa047508c850eb0f) · [从发布源到复验提交](https://github.com/pu-007/gaborsight-lab/compare/12fa03529962718606214f534bcd47a3a263fad4...958fc060f502d4197a9ab2d8fa047508c850eb0f) |
+| 3. 结构和核心功能 | 两档通过 | 单图从校准、练习、失焦重试到恢复、导出、复算可跑。五模式的业务状态、历史、备份和浏览器适配可分别核查。[应用结构](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/docs/application.md) · [质量作业](https://github.com/pu-007/gaborsight-lab/actions/runs/52812660453) |
+| 4. README 的安装与示例 | 通过，归档有勘误 | GitHub 的构建、首次练习和下载示例可复现。两张图来自 [`0db2a58`](https://github.com/pu-007/gaborsight-lab/tree/0db2a58472328058abbb7af893ebf5375ab56050)。主线已标明截图来源和部署版本入口。包内第 64 行仍链接 `0.5.0`。[本地运行](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/README.md#L44-L58) · [截图说明](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/README.md#L11) · [版本说明](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/README.md#L102) · [包内原文](https://github.com/pu-007/gaborsight-lab/blob/12fa03529962718606214f534bcd47a3a263fad4/README.md#L64) |
+| 5. 同提交 CI | 运行中 | 02:37 单图和后续五步通过，最后两项功能检查待确认。[工作流](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/.github/workflows/ci.yml#L46-L113) · [作业](https://github.com/pu-007/gaborsight-lab/actions/runs/52812660592/job/163478116691) |
+| 6. 可运行示例 | 通过 | `moon build` 后 `python -B tests/preview.py`，360 与 1200 宽度的预览、校准通过。公网版见下方 Pages 记录。[预览脚本](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/tests/preview.py) · [在线体验](https://pu-007.github.io/gaborsight-lab/) |
+| 7. 核心测试与反例 | 部分通过 | `moon test --target js --deny-warn` 为 110/110。两档单图复算、焦点切换、旧版兼容通过。隐藏焦点轮廓时单图脚本仍返回成功。[白盒测试](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/cmd/web/backup_wbtest.mbt) · [焦点断言](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/tests/single-demo.mbtx#L219-L242) · [复算](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/tests/recompute_single_session.py) |
 | 8. Mooncakes | 通过 | `moon add pu-007/gaborsight-lab@0.6.0` 下载源码。`moonx scripts/release.mbtx verify 0.6.0` 在仓库根核对并独立构建。ZIP 206 文件、4,371,898 字节，SHA-256 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`。发布包 JS 98/98，两档单图与复算通过。[包](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.0) · [发布源 `12fa035`](https://github.com/pu-007/gaborsight-lab/tree/12fa03529962718606214f534bcd47a3a263fad4) · [发布 CI](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934533) · [quality](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934499) |
-| 9. 许可和来源 | 仓库范围通过 | Lab、Science 为 MIT，Rabbita 0.18.0 为 Apache-2.0。线上依赖许可与原文一致。`moon tree` 另列传递依赖 async 0.22.10、moonback 0.8.11、x 0.5.9，模块均声明 Apache-2.0。未逐符号审计编译产物。截图和夹具来自合成数据。[许可](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/LICENSE) · [第三方](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/docs/third-party.md) · [站点装配](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/scripts/build-site.mbtx#L665) |
+| 9. 许可和来源 | 仓库范围通过 | Lab、Science 为 MIT，Rabbita 0.18.0 为 Apache-2.0。线上依赖许可与原文一致。`moon tree` 另列传递依赖 async 0.22.10、moonback 0.8.11、x 0.5.9，模块均声明 Apache-2.0。未逐符号审计编译产物。截图和夹具来自合成数据。[许可](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/LICENSE) · [第三方](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/docs/third-party.md) · [站点装配](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/scripts/build-site.mbtx#L665) |
 
 ### 单图失败与工作流范围
 
-- **主 CI**　退出全屏后等待 `#enter` 获焦，5 秒内未通过。后续跳过移图与拥挤、旧版 0.1.0 升级、三图与 4K 下载、清晰图像与五模式恢复、完整自适应模式、失败恢复与有效次数边界、备份独立复算。[步骤和命令](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/.github/workflows/ci.yml#L46) · [焦点处理](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/cmd/web/calibration_view.mbt#L107)
-- **独立复验**　WSL Linux 无头 Chromium，使用隔离上下文和合成记录。1440×900 DPR1 通过，槽 a 有效 7 次、失焦 1 次，拒绝 39 个会话和 192 个校准篡改样本。1920×1080 DPR2 完成后按 Enter，检查框上、下沿分别为 −416.6875 和 −366.6875 CSS px，未生成该档 `a.json`。脚本当时按瞬时焦点选择断言目标，未记录失败时的元素 ID，稳定焦点仍需复核。[测试指南](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/docs/testing.md) · [断言](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/tests/single-demo.mbtx#L219)
-- **quality**　quick、concurrency、integration、history、config、backup 成功。手动 full 跳过。[工作流](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/.github/workflows/quality.yml) · [运行](https://github.com/pu-007/gaborsight-lab/actions/runs/52807759715)
-- **Pages**　build、deploy、verify-public 成功。12 月 31 日 02:09（北京时间）公网 `version.json` 返回 `1ad8a5e` 和注册表 Science `0.6.0` 的摘要 `3d93a390…64ffc`。复查时以实际返回的完整 SHA 定位站点源码。[部署](https://github.com/pu-007/gaborsight-lab/actions/runs/52807759719) · [动态版本](https://pu-007.github.io/gaborsight-lab/version.json)
+[旧版 `1ad8a5e` 主 CI](https://github.com/pu-007/gaborsight-lab/actions/runs/52807759704/job/163461386740) 在退出全屏后等待 `#enter` 获焦，5 秒内失败，后续七步跳过。02:11（北京时间）独立复验的 1440 档通过，1920 档按 Enter 后轮廓上沿为 −416.6875 CSS px，未生成 `a.json`。旧脚本按瞬时焦点选断言目标，没有记录失败节点 ID。[旧断言](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/tests/single-demo.mbtx#L212-L223) · [退出回调](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/cmd/web/calibration_view.mbt#L107)
+
+在 `958fc06` 上，[单图脚本](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/tests/single-demo.mbtx#L147) 在进入全屏前识别配置区。新旧构建均用合成会话在独立 Chromium 上下文完成 1440×900 DPR1、1920×1080 DPR2 两档。另在退出时记录连续 12 帧和下一次 Tab，检查截图、活动元素、轮廓样式及边界。
+
+| 检查 | 结果 |
+| --- | --- |
+| 新版自然完成 | `#enter` 短暂停留后转到 `#session-result`，两档均连续 12 帧稳定。橙色实线 3 px，含偏移的上下沿为 25.89 和 383.58 CSS px。Tab 到 `#export-json`。 |
+| 下载与独立复算 | 每档 a 槽 7 次有效、1 次无效，分别为失焦、页面重启。阈值 0.282843，对比敏感度 3.535534。b 槽手动停止，0 次有效，无阈值。JSON 与 CSV 均已下载。每档 a、b 分别拒绝 39、4 个会话变异及 192、24 个校准变异。 |
+| [旧构建 `f43a27c`](https://github.com/pu-007/gaborsight-lab/tree/f43a27ca06af3fc129d0ceaa25ba3f06b16b0e3f) | 两档均稳定在 `#enter`，Tab 到「返回协议预览」。旧 Science 0.1.0 检查点升级、只读导出及复算通过，0.2.0 五个协议入口只读验证通过。[复跑命令](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/.github/workflows/ci.yml#L65-L78) |
+| 阻止结果区聚焦 | 两档都在等待 `#session-result` 时失败，退出码 1。 |
+| **隐藏轮廓仍漏检** | 仅在 1440 档完成后、按 Enter 前注入 `#session-result:focus { outline: none !important; outline-offset: 0 !important }`。截图中橙框消失，`:focus-visible` 仍为真，计算样式为 `none`。脚本仅检查矩形与边距，退出码 0。此负例只在单图测试注入。[断言位置](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/tests/single-demo.mbtx#L227-L237) |
+
+旧版拥挤模式偶发找不到 `#trial-session`、三图 4K 截图后读取 `singleFrame` 失败，在本次独立专项复验中均未复现，根因待查。[模式导航](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/tests/modes-browser.mbtx#L29-L44) · [三图取帧](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/tests/triplet-browser.mbtx#L108)
+
+### 同提交工作流
+
+12 月 31 日 02:37（北京时间）读取 [verify 作业](https://github.com/pu-007/gaborsight-lab/actions/runs/52812660592/job/163478116691)。单图第 24 步于 02:29:33 成功。对照旧版跳过的七步，作业仍在运行。
+
+| 步骤 | 检查 | 当时状态 |
+| --- | --- | --- |
+| 25 | 移图与拥挤 | 通过 |
+| 26 | 旧版 0.1.0 检查点与升级 | 通过 |
+| 27 | 三图、4K 与下载回放 | 通过 |
+| 28 | 清晰图像与五模式恢复 | 通过 |
+| 29 | 完整自适应三图与清晰图像 | 通过 |
+| 30 | 完整模式失败、恢复与有效次数边界 | 02:36:15 开始，运行中 |
+| 31 | 备份独立复算 | 等待执行 |
+
+[quality](https://github.com/pu-007/gaborsight-lab/actions/runs/52812660453) 的 quick、concurrency、integration、history、config、backup 成功，手动 full 跳过。[Pages](https://github.com/pu-007/gaborsight-lab/actions/runs/52812660461) 的 build、deploy、verify-public 成功。02:09 [公网版本](https://pu-007.github.io/gaborsight-lab/version.json) 为旧版 `1ad8a5e`，02:37 已返回页首完整提交和注册表 Science `0.6.0` 摘要 `3d93a390…64ffc`。
+
+### 单图复跑
 
 复跑单图时在 Lab 根使用 RC3、Python 虚拟环境、Playwright 1.66.0 和 Linux Chromium Headless Shell，设置 `CHROMIUM_PATH` 指向可执行文件。分别核对两档下载和篡改拒绝结果。
 
@@ -40,9 +67,9 @@ python -B tests/recompute_single_session.py "$out/single/1440x900-dpr1" "$out/si
 
 ### 语言统计
 
-- **GitHub 实测**　12 月 31 日北京时间 02:08 读取 [Languages](https://api.github.com/repos/pu-007/gaborsight-lab/languages)，Python 863,882、MoonBit 859,495、CSS 123,454、HTML 62,213、JavaScript 6,664 字节。02:10 同查默认分支与语言的 GraphQL 结果一致。API 随仓库更新。
-- **固定提交**　`git ls-tree -rl HEAD` 共 339 个文件、15,842,031 字节。70 个 `.mbt` 共 926,030 字节，48 个生产文件含平台 FFI 共 709,424 字节，22 个白盒测试 216,606 字节。16 个 `.mbtx` 脚本 230,847 字节。37 个 Python 文件 1,141,123 字节，其中浏览器测试与独立下载复算等 `tests/` 文件 1,123,161 字节，画廊资产工具 17,962 字节。[实现分工](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/README.md#L78) · [测试目录](https://github.com/pu-007/gaborsight-lab/tree/1ad8a5e1b2f41801da48cb389101339a5d883318/tests)
-- **估算**　沿用旧口径，若把全部 `.mbtx` 计入 MoonBit，则 926,030 + 1,241（清单）+ 230,847 = 1,158,118 字节。`git check-attr linguist-language -- tests/single-demo.mbtx` 可核对属性。实测仍与旧基线相同，路径排除和属性的实际影响待核。[规则](https://github.com/pu-007/gaborsight-lab/blob/1ad8a5e1b2f41801da48cb389101339a5d883318/.gitattributes) · [旧快照与分账决策](../decisions/0003-moonbit-first.md)
+- **GitHub 实测**　12 月 31 日北京时间 02:33 读取 [Languages](https://api.github.com/repos/pu-007/gaborsight-lab/languages)，Python 863,882、MoonBit 859,495、CSS 123,454、HTML 62,213、JavaScript 6,664 字节。与 02:08 的旧快照相同。接口按仓库返回统计，不绑定 SHA。
+- **固定提交**　`git ls-tree -rl HEAD` 共 339 个文件、15,843,719 字节。70 个 `.mbt` 共 926,030 字节，48 个生产文件含平台 FFI 共 709,424 字节，22 个白盒测试 216,606 字节。16 个 `.mbtx` 脚本 231,513 字节。37 个 Python 文件 1,142,432 字节，其中浏览器测试与独立下载复算等 `tests/` 文件 1,124,439 字节，画廊资产工具 17,993 字节。[实现分工](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/README.md#L87) · [测试目录](https://github.com/pu-007/gaborsight-lab/tree/958fc060f502d4197a9ab2d8fa047508c850eb0f/tests)
+- **预测**　沿用旧口径，若把全部 `.mbtx` 计入 MoonBit，则 926,030 + 1,241（清单）+ 231,513 = 1,158,784 字节。`git check-attr linguist-language -- tests/single-demo.mbtx` 可核对属性。只有 16 个 `.mbtx` 命中，路径排除和属性的实际影响待核。[规则](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/.gitattributes) · [旧快照与分账决策](../decisions/0003-moonbit-first.md)
 
 ## 历史阶段
 

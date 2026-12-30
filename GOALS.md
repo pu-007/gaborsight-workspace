@@ -4,7 +4,7 @@
 
 ## 当前阶段验收
 
-12 月 31 日核对公开主线，Science `b9a7f75` 默认证明通过，附加机器整数模型仍有 2 个超时。Lab `1ad8a5e` 已部署，主 CI 在单图退出全屏时失败。下一步先复查证明超时和单图焦点反例，再按修复提交核对工作流和跨仓联验。[GS-021](tasks/active/GS-021.md) · [两仓九项核查](docs/competition/evidence-navigation.md)
+12 月 31 日，Science `28e1445` 两种整数模型通过，Lab `958fc06` 两档单图下载与旧版兼容通过。下一步在 Lab 最终提交上确认单图测试能拒绝隐藏焦点轮廓的负例，复跑联验并核对同提交工作流和公网版本。[GS-021](tasks/active/GS-021.md) · [两仓九项核查](docs/competition/evidence-navigation.md)
 
 ## 12 月 23 日至 30 日阶段记录
 
