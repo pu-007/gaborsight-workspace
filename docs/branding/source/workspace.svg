@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">GaborSight — From visual science to interactive experiments</title>
+  <desc id="cover-desc">Social preview for GaborSight Workspace. Left: GaborSight, from visual science to interactive experiments. Right: a Science Gabor stimulus feeding an actual Lab 2IFC preview crop, showing the shared open-source visual psychophysics stack.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans', sans-serif; }
+      .serif { font-family: 'Noto Serif', serif; }
+      .mono { font-family: 'Noto Sans Mono', monospace; }
+      .tile { image-rendering: auto; }
+    </style>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#F5F1E6" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <clipPath id="mark-clip"><circle cx="18" cy="18" r="18"/></clipPath>
+    <g id="brand-mark">
+      <g clip-path="url(#mark-clip)">
+        <rect width="36" height="36" fill="#101826"/>
+        <rect x="3.2" y="9.5" width="3.1" height="17" rx="1.55" fill="#2FB5B2" opacity="0.35"/>
+        <rect x="9.1" y="6.5" width="3.6" height="23" rx="1.8" fill="#2FB5B2" opacity="0.80"/>
+        <rect x="15.4" y="4.2" width="4.2" height="27.6" rx="2.1" fill="#E7A33C"/>
+        <rect x="22.3" y="6.5" width="3.6" height="23" rx="1.8" fill="#2FB5B2" opacity="0.80"/>
+        <rect x="28.7" y="9.5" width="3.1" height="17" rx="1.55" fill="#2FB5B2" opacity="0.35"/>
+      </g>
+      <circle cx="18" cy="18" r="17.5" fill="none" stroke="#F5F1E6" stroke-opacity="0.35"/>
+    </g>
+    <g id="brand-mark-on-paper">
+      <g clip-path="url(#mark-clip)">
+        <rect width="36" height="36" fill="#101826"/>
+        <rect x="3.2" y="9.5" width="3.1" height="17" rx="1.55" fill="#2FB5B2" opacity="0.40"/>
+        <rect x="9.1" y="6.5" width="3.6" height="23" rx="1.8" fill="#2FB5B2" opacity="0.88"/>
+        <rect x="15.4" y="4.2" width="4.2" height="27.6" rx="2.1" fill="#E7A33C"/>
+        <rect x="22.3" y="6.5" width="3.6" height="23" rx="1.8" fill="#2FB5B2" opacity="0.88"/>
+        <rect x="28.7" y="9.5" width="3.1" height="17" rx="1.55" fill="#2FB5B2" opacity="0.40"/>
+      </g>
+    </g>
+  </defs>
+  <rect x="0" y="0" width="452" height="640" fill="#F3F0E7"/>
+  <use href="#brand-mark-on-paper" x="56" y="40" width="36" height="36"/>
+  <text x="104" y="65" font-size="22.5" font-weight="600" fill="#142F34" letter-spacing="-0.5">GaborSight</text>
+  <text x="396" y="64" text-anchor="end" class="mono" font-size="11.5" fill="#155D52" letter-spacing="1.1">OPEN SOURCE</text>
+  <line x1="56" y1="92" x2="396" y2="92" stroke="#142F34" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="56" y="152" class="mono" font-size="11.5" fill="#155D52" letter-spacing="2.1">OPEN-SOURCE ECOSYSTEM</text>
+  <text x="55" y="224" font-size="56" font-weight="700" fill="#142F34" letter-spacing="-1.8">GaborSight</text>
+  <text x="55" y="279" class="serif" font-size="57" font-weight="700" fill="#155D52" letter-spacing="-1.4">Workspace</text>
+  <text x="56" y="358" font-size="25" fill="#526562">From visual science</text>
+  <text x="56" y="391" font-size="25" fill="#526562">to interactive</text>
+  <text x="56" y="424" font-size="25" fill="#526562">experiments</text>
+  <line x1="56" y1="500" x2="396" y2="500" stroke="#142F34" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="56" y="527" class="mono" font-size="11.5" fill="#155D52">pu-007 / gaborsight-workspace</text>
+  <text x="56" y="550" font-size="12" fill="#526562">Architecture · verification · story</text>
+  <rect x="452" y="0" width="828" height="640" fill="#101826"/>
+  <rect x="452" y="0" width="828" height="640" fill="url(#grid)"/>
+  <text x="506" y="56" class="mono" font-size="11.5" fill="#94A9B7" letter-spacing="1.7">FIG. 03 / SCIENCE → LAB</text>
+  <text x="1230" y="56" text-anchor="end" class="mono" font-size="11.5" fill="#94A9B7" letter-spacing="1.5">OPEN SOURCE / MIT</text>
+  <clipPath id="ws-gabor-clip"><rect x="510" y="192" width="260" height="260" rx="5"/></clipPath>
+  <g clip-path="url(#ws-gabor-clip)"><image href="assets/science-gabor-2p5cpd-30deg.png" x="510" y="192" width="260" height="260" preserveAspectRatio="xMidYMid slice"/></g>
+  <rect x="510" y="192" width="260" height="260" rx="5" fill="none" stroke="#F5F1E6" stroke-opacity="0.20"/>
+  <clipPath id="ws-lab-clip"><rect x="822" y="249" width="400" height="153" rx="10"/></clipPath>
+  <g clip-path="url(#ws-lab-clip)"><image href="assets/lab-preview-cards.png" x="822" y="249" width="400" height="153" preserveAspectRatio="xMidYMid slice"/></g>
+  <rect x="822" y="249" width="400" height="153" rx="10" fill="none" stroke="#F5F1E6" stroke-opacity="0.18"/>
+  <line x1="780" y1="325" x2="808" y2="325" stroke="#E7A33C" stroke-width="1.5"/>
+  <polygon points="816,325 806,320.5 806,329.5" fill="#E7A33C"/>
+  <text x="510" y="174" class="mono" font-size="12.5" fill="#F5F1E6" letter-spacing="1.6">SCIENCE</text>
+  <text x="822" y="229" class="mono" font-size="12.5" fill="#F5F1E6" letter-spacing="1.6">LAB</text>
+  <text x="510" y="482" font-size="14" fill="#F5F1E6">Stimuli · geometry</text>
+  <text x="510" y="502" font-size="14" fill="#94A9B7">Photometry · psychophysics</text>
+  <text x="822" y="432" font-size="14" fill="#F5F1E6">2IFC · five modes</text>
+  <text x="822" y="452" font-size="14" fill="#94A9B7">History · export</text>
+  <line x1="510" y1="524" x2="1230" y2="524" stroke="#F5F1E6" stroke-opacity="0.16"/>
+  <text x="510" y="554" font-size="14.5" fill="#94A9B7">Science generates the stimulus. Lab presents it,</text>
+  <text x="510" y="578" font-size="14.5" fill="#94A9B7">records the session and exports the data.</text>
+</svg>

@@ -1,0 +1,147 @@
+{
+  "chromium": "161.0.8219.4",
+  "covers": {
+    "lab": {
+      "budget_ok": true,
+      "bytes": 95705,
+      "embedded_images": [
+        {
+          "h": 268,
+          "href": "assets/lab-preview-cards.png",
+          "w": 700,
+          "x": 516,
+          "y": 88
+        },
+        {
+          "h": 188,
+          "href": "assets/lab-history-staircase.png",
+          "w": 486,
+          "x": 726,
+          "y": 410
+        }
+      ],
+      "fonts": [
+        "\"Noto Sans Mono\", monospace",
+        "\"Noto Sans\", sans-serif",
+        "\"Noto Serif\", serif"
+      ],
+      "hard_limit_ok": true,
+      "image_count": 2,
+      "missing_images": [],
+      "path": "docs/branding/social/gaborsight-lab.png",
+      "scroll": [
+        1280,
+        640
+      ],
+      "size": [
+        1280,
+        640
+      ],
+      "text_count": 18,
+      "text_ok": true,
+      "text_overlaps": [],
+      "text_violations": [],
+      "viewport": [
+        1280,
+        640
+      ]
+    },
+    "science": {
+      "budget_ok": true,
+      "bytes": 109879,
+      "embedded_images": [
+        {
+          "h": 208,
+          "href": "assets/science-gabor-2cpd-0deg.png",
+          "w": 208,
+          "x": 524,
+          "y": 100
+        },
+        {
+          "h": 208,
+          "href": "assets/science-gabor-4cpd-90deg.png",
+          "w": 208,
+          "x": 762,
+          "y": 100
+        },
+        {
+          "h": 208,
+          "href": "assets/science-gabor-2p5cpd-30deg.png",
+          "w": 208,
+          "x": 1000,
+          "y": 100
+        }
+      ],
+      "fonts": [
+        "\"Noto Sans Mono\", monospace",
+        "\"Noto Sans\", sans-serif",
+        "\"Noto Serif\", serif"
+      ],
+      "hard_limit_ok": true,
+      "image_count": 3,
+      "missing_images": [],
+      "path": "docs/branding/social/gaborsight-science.png",
+      "scroll": [
+        1280,
+        640
+      ],
+      "size": [
+        1280,
+        640
+      ],
+      "text_count": 30,
+      "text_ok": true,
+      "text_overlaps": [],
+      "text_violations": [],
+      "viewport": [
+        1280,
+        640
+      ]
+    },
+    "workspace": {
+      "budget_ok": true,
+      "bytes": 101862,
+      "embedded_images": [
+        {
+          "h": 260,
+          "href": "assets/science-gabor-2p5cpd-30deg.png",
+          "w": 260,
+          "x": 510,
+          "y": 192
+        },
+        {
+          "h": 153,
+          "href": "assets/lab-preview-cards.png",
+          "w": 400,
+          "x": 822,
+          "y": 249
+        }
+      ],
+      "fonts": [
+        "\"Noto Sans Mono\", monospace",
+        "\"Noto Sans\", sans-serif",
+        "\"Noto Serif\", serif"
+      ],
+      "hard_limit_ok": true,
+      "image_count": 2,
+      "missing_images": [],
+      "path": "docs/branding/social/gaborsight-workspace.png",
+      "scroll": [
+        1280,
+        640
+      ],
+      "size": [
+        1280,
+        640
+      ],
+      "text_count": 20,
+      "text_ok": true,
+      "text_overlaps": [],
+      "text_violations": [],
+      "viewport": [
+        1280,
+        640
+      ]
+    }
+  }
+}
