@@ -35,9 +35,9 @@
 | P5 Release 记录 | Workspace | `.worktrees/wt-19` | `p5-github-release` / `c2a32ba` | 干净，待集成；新增 `docs/releases/github/*` |
 | P6-A 首页 | Lab | `.worktrees/p6-lab-home` | `p6-lab-home` / `48de18a` | 开发中：改 `main.mbt`、`pkg.generated.mbti`、`index.html`，新增 `home_*.mbt`、`home.css`，未提交 |
 | P6-B UI | Lab | `.worktrees/p6-lab-ui` | `p6-lab-ui` / `48de18a` | 干净，暂无改动/提交 |
-| P6-C 画廊 | Lab | `.worktrees/p6-lab-gallery` | `p6-lab-gallery` / `48de18a` | 干净，暂无改动/提交 |
+| P6-C 画廊 | Lab | `.worktrees/p6-lab-gallery` | `p6-lab-gallery` / `48de18a` | 刚启动：未跟踪 `scripts/gallery-assets.py`，未提交 |
 | P6-D 视觉审计 | Lab | `.worktrees/p6-lab-visual-qa` | `p6-lab-visual-qa` / `48de18a` | 仅未跟踪 `tests/visual_audit_capture.py`、`tests/visual_audit_gate.py` |
-| P6-E 公开导航 | Workspace | `.worktrees/wt-24` | `p6-workspace-public` / `0be6601` | 已合并 P5 两分支初版；17 文件已暂存未提交，且 README、docs/README、docs/branding/README 仍在修改；待纳入品牌返工最终 SHA |
+| P6-E 公开导航 | Workspace | `.worktrees/wt-24` | `p6-workspace-public` / `0be6601` | 已合并 P5 两分支初版；17 文件已暂存未提交，工作树继续推进；待纳入品牌返工最终 SHA |
 | 空闲占位 | Workspace | `.worktrees/wt-20`…`wt-23` | detached `3253e4a` | 干净，保留不动；`wt-1..3` 空目录保留 |
 
 完整所有权与验收门槛见 [GS-018](../../tasks/active/GS-018.md)；各仓开发约定见
