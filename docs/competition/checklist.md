@@ -43,6 +43,8 @@
 
 ## 交付核查
 
+**12 月 31 日复核**　以下勾选保留 12 月 23 日自查状态。公开提交的九项结果分别见 [Science](acceptance-matrix-science.md) 和 [Lab](acceptance-matrix-lab.md)。Science 默认 22 个证明目标通过，附加机器整数模型有 2 个超时。Lab 主 CI 单图失败，7 个后续功能步骤跳过。两仓 `0.6.0` 的安装和发布证据见[版本索引](../releases/README.md#安装勘误)。
+
 - [x] 两仓均为公开 `main`，根目录有 MIT 许可，提交历史和来源说明可追溯。本人仍需在表单核对账号和实际贡献。
 - [x] 首发提交均以 MoonBit 实现核心功能，`moon check`、`moon build`、`moon test`、严格警告、格式及[两仓主线 CI](../engineering/release.md#首次发布)通过。CI 不覆盖所有隔离演示。
 - [ ] 独立克隆 Science，照 README 跑刺激和应答示例；再核 Lab 默认预览和固定源码演示中的恢复、导出。检查无阈值时的原因。逐项列出申报范围变化和未完成项。

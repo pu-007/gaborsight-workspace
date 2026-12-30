@@ -4,9 +4,30 @@
 
 先选一条可能出错的运行路径。例如对行优先索引，除了证明最后一个合法像素落在缓冲内，还要检查调用者怎样排除空尺寸、越界行列和乘法溢出。把最后一列误写成 `column + 1`，用末行末列验证错误会被发现。记录生产函数、调用前提、有效目标数、反例结果与未证部分。只有模型通过时，单列模型与实现之间尚未验证的对应关系。
 
-## 下一轮先查什么
+## 12 月 31 日的两种整数模型
 
-按[单帧报告](../../tasks/active/GS-007.md)分别重跑两种整数模型。优先拆查 `pixel_in_buffer` 的 5 个超时目标：行起点、下一行起点、行末、下标与长度关系和最终后置条件。先排除工具链和环境问题，再检查极端尺寸、末行末列、乘法与加法溢出、前提是否能由调用者保证。能构造反例就先写黑盒失败用例再修实现。暂未找到反例时，拆解引理或补循环不变量，保留原契约强度。超时只说明未证成，不能直接归因为实现错误。
+[Science `b9a7f75949ed75535c64bcc38fb297b44d4dbb18`](https://github.com/pu-007/gaborsight-science/tree/b9a7f75949ed75535c64bcc38fb297b44d4dbb18) 的独立复验使用 WSL2 Linux x86_64、`moon 0.1.20261218`、`moonc v1.0.0-rc3+59b6157b9` 和 Z3 4.15.4。各轮使用新的输出目录。
+
+| 模型 | 结果 | 证据与范围 |
+| --- | --- | --- |
+| 默认数学整数 | 通过 | `moon prove --deny-warn` 和[门禁脚本](https://github.com/pu-007/gaborsight-science/blob/b9a7f75949ed75535c64bcc38fb297b44d4dbb18/validation/prove.mbtx) 均为 frame 18、staircase 2、two_interval 2，共 22 个有效目标。[同提交 CI](https://github.com/pu-007/gaborsight-science/actions/runs/52807739703/job/163461317142) |
+| 附加机器整数 | **未通过** | 全仓 65 个有效、2 个超时。两次单独复跑 frame 各 54 个有效、2 个超时，均落在 [`pixel_in_buffer`](https://github.com/pu-007/gaborsight-science/blob/b9a7f75949ed75535c64bcc38fb297b44d4dbb18/frame/index.mbtp#L122-L158) 的断言。另两包单跑分别通过 2 和 9 个目标。 |
+
+`pixel_in_buffer` 要求宽高为正、面积可用 Int32 表达，缓冲长度等于面积且至多 4,194,304，行列合法。求解器会拆分目标。此次未复现[此前 RC3 机器整数 19 + 2 + 9 全过的记录](https://github.com/pu-007/gaborsight-science/blob/b9a7f75949ed75535c64bcc38fb297b44d4dbb18/docs/proof.md#L27)，也未发现满足前提却越界的输入。[GS-007](../../tasks/active/GS-007.md) 的 5 个超时属于更早一轮。
+
+在固定提交的 Science 根启动新的 Bash 会话，确认 `MOON_HOME` 指向 RC3 工具链，`MOON_PROVE_PRELUDE_OVERRIDE` 初始为空。对照各目录 `verif/frame/frame.proof.json` 和生成的 WhyML，单独记录每次退出码与超时位置。
+
+```sh
+moon version --all
+z3 --version
+out=$(mktemp -d)
+moon prove --deny-warn --target-dir "$out/default"
+moonx validation/prove.mbtx
+export MOON_PROVE_PRELUDE_OVERRIDE="${MOON_HOME:?}/lib/prelude_proof_machine_int"
+moon prove --deny-warn --target-dir "$out/machine"
+moon prove frame --deny-warn --target-dir "$out/frame"
+unset MOON_PROVE_PRELUDE_OVERRIDE
+```
 
 新增证明优先覆盖阶梯清零与反转、无效作答不改变状态、恢复后同一试次至多计分一次。用 `moon ide` 核对生产调用，按 `moonbit-spec-test-development` 先写可执行规格，再用 `moonbit-proof` 查非空目标、负对照和前提。浮点、图像、浏览器事件另测。Lab `deb7b03` 的 `moon prove` 退出 0 但没有证明目标，实际证据来自状态测试和浏览器操作。
 

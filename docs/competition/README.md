@@ -2,10 +2,11 @@
 
 [填写格式与 Moon ELK 样本](proposal.md) · [申报与验收清单](checklist.md) · [技术素材](brief.md) · [评审证据导航](evidence-navigation.md) · [三分钟项目介绍](three-minute-introduction.md) · [十分钟现场演示](ten-minute-demo.md) · [四维证据对照](quarterly-evidence.md) · [项目进度](../../PROGRESS.md) · [Science 验收矩阵](acceptance-matrix-science.md) · [Lab 验收矩阵](acceptance-matrix-lab.md) · [在线 Demo](https://pu-007.github.io/gaborsight-lab/) · [品牌与社交封面](../branding/README.md) · [发布与版本](../releases/README.md)
 
-## 评审展示材料（P3 补齐）
+## 评审展示材料
 
 | 材料 | 用途 |
 |---|---|
+| [Science 九项核查](acceptance-matrix-science.md) · [Lab 九项核查](acceptance-matrix-lab.md) | 12 月 31 日的主线、同提交工作流、失败反例与 [0.6.0 安装勘误](../releases/README.md#安装勘误) |
 | [三分钟项目介绍](three-minute-introduction.md) | 用自然语言说明实际问题的来源、MoonBit 选择、Science/Lab 分工、最难技术点、交付边界和生态价值 |
 | [十分钟现场演示路线](ten-minute-demo.md) | 可直接照做的分段时间、命令、页面、预期输出和失败时的固定证据 |
 | [季度评选四维证据对照](quarterly-evidence.md) | Science 与 Lab 分开整理工程深度、技术贡献、生态增量和开发验证能力，每条含实现位置、复跑方式、结果与限制 |

@@ -4,6 +4,10 @@
 
 ## 当前阶段验收
 
+12 月 31 日核对公开主线，Science `b9a7f75` 默认证明通过，附加机器整数模型仍有 2 个超时。Lab `1ad8a5e` 已部署，主 CI 在单图退出全屏时失败。下一步先复查证明超时和单图焦点反例，再按修复提交核对工作流和跨仓联验。[GS-021](tasks/active/GS-021.md) · [两仓九项核查](docs/competition/evidence-navigation.md)
+
+## 12 月 23 日至 30 日阶段记录
+
 12 月 23 日的单图源码演示、当时的三仓文档与原 Science 单项目参考稿已完成复核。两仓 `0.1.0` 已发布，下载后的独立安装也已验证。当时应用反馈完成 1/3，现已完成 3/3（详见下方及[应用反馈](docs/feedback/README.md)）。[历史验证](PROGRESS.md#12-月-23-日验证记录) · [原排期](https://github.com/pu-007/gaborsight-workspace/blob/b24bb88eeff9a2957300604ec50e99264b031fab/GOALS.md)
 
 2026 年 12 月 28 日，负责人确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。后续由仅可在 Windows 运行的 MoonBit 365 接手。赛事终验按[交付核查](docs/competition/checklist.md#交付核查)及正式承诺另行记录。
@@ -15,7 +19,7 @@
 - Lab `dc345df` 已正式接入 Science `0.1.0`。修订版 `1a09fca` 通过单图、4K、两档下载复算及校准重入的复验。[Lab 接包与单图复验](tasks/active/GS-014.md#lab-接包与单图复验)。
 - Science 三图与配对能力已有主线源码。Lab 联合候选通过独立工程复核，视觉发现停止会话后历史焦点在首屏外，修复和复验阻断合入。[候选证据](tasks/active/GS-014.md#三模式候选与-windows-迁移)。
 - Windows 原生分支 `continue/lab-focus` 提交 `76f97a1` 已修复停止后历史焦点不可见，五模式两档与键盘历史/下载、返回隔离、普通单图及组合验收复算通过；已通过独立工程与视觉复核（无阻断），待与恢复验收分支一起合入。[复测记录](tasks/active/GS-014.md)。
-- 恢复验收分支 `work/lab-recovery` 提交 `0404b84` 补齐五模式失败/恢复浏览器流程与两槽下载复算，Windows 原生与 WSL 复跑通过，并通过独立工程复核（无阻断）；已快进推送 Lab `main` 到 `0404b84`，同提交 CI [52332548603](https://github.com/pu-007/gaborsight-lab/actions/runs/52332548603) 成功。[复核与恢复验收](tasks/active/GS-014.md#独立复核恢复验收与-science-020-候选)。
+- 恢复验收分支 `work/lab-recovery` 提交 `0404b84` 补齐五模式失败/恢复浏览器流程与两槽下载复算，Windows 原生与 WSL 复跑通过，并通过独立工程复核（无阻断）；已快进推送 Lab `main` 到 `0404b84`，同提交 CI [52332548603](https://github.com/pu-007/gaborsight-lab/actions/runs/52332548603) 成功。[复核与恢复验收](tasks/active/GS-014.md#独立复核恢复验收与-science-020-候选--12-月-28-日)。
 - Science `0.2.0` 已发布（2026-12-29 01:38 北京时间）：源提交 `f2a2544`、同提交 CI [52346547076](https://github.com/pu-007/gaborsight-science/actions/runs/52346547076)、注册表摘要 `303d302d…`、166 个文件；预检 202、正式上传 200、临时消费者安装与独立 `moon view` 回查通过。[发布记录](docs/engineering/release.md#science-020-发布--2026-12-29)。
 - Lab `b53ca07` 将依赖升级为 Science `0.2.0`，普通构建启用三图与清晰图像，五模式恢复/历史验收和独立复算通过，同提交 CI [52352107043](https://github.com/pu-007/gaborsight-lab/actions/runs/52352107043) 成功。[接入提交](tasks/active/GS-014.md#lab-接入-science-020)。
 - Science `0.3.0` 已发布（2026-12-29 01:54 北京时间）：源提交 `af3f654`、同提交 CI [52351510576](https://github.com/pu-007/gaborsight-science/actions/runs/52351510576)、注册表摘要 `b2720daf…`、173 个文件；包含确定性几何阶梯会话、停止原因、阈值估计与示例，预检 202、正式上传 200、消费者安装回查通过。[发布记录](docs/engineering/release.md#science-030-发布--2026-12-29)。
@@ -38,9 +42,11 @@
 
 - **P6 产品视觉升级、视觉科学画廊与 Orca 验收交接完成（2026-12-30）。** Lab 合入 P6-B 设计系统（`3eb89ad`）、P6-A 首页（`9d21e6b`）、P6-C 视觉科学画廊（`a77b8dc`）、P6-D 独立视觉审计（`d777509`），主对话集成提交 `85dfdac`、single-demo 兼容提交 `24409af`、清晰演示首页导航适配 `5983b86` 与 clear-demo Tab 预算 `dc51642`；最终 Lab `main` 与 GitHub Pages 部署提交为 `dc51642a6f02f0f83c5c0793de14243a4c234667`，在线站点含 `/gaborsight-lab/gallery/`。静态站点 33 文件白名单（12 基础 + 画廊 21）；首页/设计系统/画廊/结果/历史/备份覆盖 1440×900、1920×1080 DPR2、390×844、200% 缩放与深浅色；Windows 单测 99/99、WSL 完整十组质量矩阵 263.4s 全过、`visual_audit_gate.py` 0 硬失败/399 advisory；同提交 Lab CI/quality/Pages 与公网验证见 [GS-018](tasks/active/GS-018.md) 与 [P6 Orca 交接](docs/agents/handoffs/P6-orca-review.md)。Workspace 合入 P5 两分支与 P6-E 公开展示文档，采纳 wt-17 未提交品牌返工到 `fe5ce38` 并重跑品牌重建；三张最终封面与画廊链接已公开。P6 未改 Science、测量像素/显示几何/校准/时序/随机种子/阶梯/旧存储/导出语义；未发布新版本、未移动标签、未清理工作树/分支/原始证据。等待 Orca gs-lead 独立验收；交接后不自行启动下一阶段。
 
-- **P6.1 主对话本地集成（未推、未部署，2026-12-30）。** 核验并合入 A 首页 (`ab2eb01`)、B 训练 (`8c7417e`)、C 画廊 (`5f46f86`)、D 门禁 (`d32e057`) 四个交回单到 Lab 本地 `main`，主对话完成历史趋势窄屏、配置拒绝焦点/上下界、Workspace 文档勘误/现网 SHA/§11.4、B 接线与旧测试适配；Lab 本地最终提交 `73aa49b`（领先 `origin/main` `dc51642` 11 个提交，未推）。Windows 单测 105/105、build-site 4/4；WSL 完整质量矩阵十组 ok（268.21s）、单图/模式/三图/清晰演示/完整模式/边界/配置/站点回归与四项下载复算通过；D 门禁 0 硬失败/254 advisory（修前 107 硬失败/748 advisory）。未部署 Pages、未发布、未清理工作树或证据；证据见 [GS-019](tasks/active/GS-019.md) 与 `.local/orca-handoff/P61/`。
+- **P6.1 主对话本地集成（未推、未部署，2026-12-30）。** 核验并合入 A 首页 (`ab2eb01`)、B 训练 (`8c7417e`)、C 画廊 (`5f46f86`)、D 门禁 (`d32e057`) 四个交回单到 Lab 本地 `main`，主对话完成历史趋势窄屏、配置拒绝焦点/上下界、Workspace 文档勘误/现网 SHA/§11.4、B 接线与旧测试适配；Lab 本地最终提交 `73aa49b`（领先 `origin/main` `dc51642` 11 个提交，未推）。Windows 单测 105/105、build-site 4/4；WSL 完整质量矩阵十组 ok（268.21s）、单图/模式/三图/清晰演示/完整模式/边界/配置/站点回归与四项下载复算通过；D 门禁 0 硬失败/254 advisory（修前 107 硬失败/748 advisory）。未部署 Pages、未发布、未清理工作树或证据；证据见 [GS-019](tasks/active/GS-019.md)。
 
 ## 后续规划
+
+12 月 31 日的复核目标见[当前阶段验收](#当前阶段验收)。下列规划按原阶段保留。
 
 1. **完成三模式源码候选验收。** 焦点修订与恢复验收均通过独立复核，Lab `main` 已推送 `0404b84` 且同提交 CI 成功。
 2. **接入三模式的正式依赖。** Lab `b53ca07` 已把依赖升级到 Science `0.2.0`，Lab `77917bc` 接入 Science `0.3.0` 并关闭反馈 02，Lab `0.3.0` 已发布（`2d651a6`）；Lab `ef2a7aa` 已加入移图与拥挤演示并关闭反馈 03 的导出回放验证。Science `0.4.0` 已新增 `crowding`/`moving_gabor` 协议包，Lab `0.4.0`（`25ddfb8`）已改用发布包并发布；后续补齐移图/拥挤阈值估计、拥挤方向识别协议与可配置阶梯/恒定刺激，再发布下一版本。Science 0.5.0 与 Lab 0.5.0 已补齐线性步长、移图/拥挤阈值估计和拥挤方向识别协议。

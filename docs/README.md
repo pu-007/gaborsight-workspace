@@ -4,13 +4,13 @@
 
 ## 按任务找入口
 
-- **第一次进入：** [项目首页](../README.md) → [在线 Demo](https://pu-007.github.io/gaborsight-lab/) → [视觉科学画廊](https://pu-007.github.io/gaborsight-lab/gallery/) → [品牌与封面](branding/README.md)。状态：0.6.0 已发布；P6 视觉升级与品牌返工已集成，三张封面为最终稿，Lab 视觉画廊已上线；P6.1 与 P6.2 本地候选尚未推送/部署，见[任务记录](../tasks/README.md)。
-- **核对正式版本、标签和产物：** [发布与版本](releases/README.md) → [GitHub Release 溯源](releases/github/release-manifest.md) → [工程发布记录](engineering/release.md)。Science/Lab `0.6.0`、annotated `v0.6.0`、GitHub Release、Lab Pages 实际部署 `dc51642`（P5 当时部署 `48de18a`）。
+- **第一次进入：** [项目首页](../README.md) → [在线 Demo](https://pu-007.github.io/gaborsight-lab/) → [视觉科学画廊](https://pu-007.github.io/gaborsight-lab/gallery/) → [品牌与封面](branding/README.md)。
+- **核对版本与安装**　[两份 0.6.0 包内 README 勘误](releases/README.md#安装勘误) → [GitHub Release 溯源](releases/github/release-manifest.md) → [工程发布记录](engineering/release.md)。12 月 31 日[公开快照](../tasks/active/GS-021.md)记录 Science `b9a7f75` 和 Lab `1ad8a5e` 的主线检查、Pages 实际部署与待复验项。
 - **品牌规范与科学图版：** [品牌与 Social Preview](branding/README.md) → [视觉设计规范](branding/design-guide.md) → [重建脚本](../tools/branding/README.md) → [项目与术语](project/README.md)。三张最终社交封面、组合预览、真实素材溯源；[Lab 视觉科学画廊](https://pu-007.github.io/gaborsight-lab/gallery/) 已随 P6 部署上线。
 - **使用 Science 或 Lab：** [组合架构](architecture/README.md) → [Science 文档](https://github.com/pu-007/gaborsight-science/blob/main/docs/README.md) / [中文入口](https://github.com/pu-007/gaborsight-science/tree/main/docs/zh-CN) → [Lab 首页](https://github.com/pu-007/gaborsight-lab#readme) / [训练说明](https://github.com/pu-007/gaborsight-lab/blob/main/docs/training.md)。发布包 `0.6.0` 安装与示例、Lab 本地构建和在线 Demo。
-- **刚接触项目，为什么四个仓库：** [条纹、间距与术语图解](project/README.md) → [范围决策](decisions/README.md) → [版本清单](../repositories.tsv)。
+- **刚接触项目，为什么四个仓库：** [条纹、间距与术语图解](project/README.md) → [范围决策](decisions/README.md) → [上次联验基线](../repositories.tsv)。
 - **理解项目为何这样演进：** [项目演进](story/evolution.md) → [工程案例](cases/README.md) → [问题簿](verification/incidents.md)。保留失败反例、修复与未验证边界。
-- **核对科学方法、证明与数值：** [验证矩阵](verification/README.md) → [数值验证](verification/numerical.md) → [证明范围与 Windows 限制](moonbit/proof.md) → [视觉复核](verification/visual.md)。22 个 Z3 目标、独立 Python/NumPy 参考、合成数据边界。
+- **核对科学方法、证明与数值：** [验证矩阵](verification/README.md) → [数值验证](verification/numerical.md) → [证明范围与 Windows 限制](moonbit/proof.md) → [视觉复核](verification/visual.md)。默认 22 个 Z3 目标通过、机器整数模型 2 个超时、独立 Python/NumPy 参考、合成数据边界。
 - **评审证据与赛事展示：** [评审证据导航](competition/evidence-navigation.md) → [三分钟介绍](competition/three-minute-introduction.md) → [十分钟演示](competition/ten-minute-demo.md) → [四维证据](competition/quarterly-evidence.md) → [验收矩阵 Science](competition/acceptance-matrix-science.md) / [Lab](competition/acceptance-matrix-lab.md)。公网在线体验、发布与 Release 已补齐；终验与外部采用未确认。
 - **回查赛事申报与历史材料：** [赛事目录](competition/README.md) → [申报与验收清单](competition/checklist.md) → [格式与 Moon ELK 样本](competition/proposal.md)。12 月申报已完成（本人撰稿）；正式稿不由 AI 代写。
 - **用 MoonBit / AI Agent 协作：** [MoonBit 定位与分层验证](decisions/0003-moonbit-first.md) → [官方 Skills 与 AI 原生开发](moonbit/ai-native.md) → [协作方式](collaboration.md) → [任务与工作树](agents/workflow.md) → [MoonBit 工具](moonbit/README.md)。固定版本技能、唯一写入者、Windows/WSL 分工。

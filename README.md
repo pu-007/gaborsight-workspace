@@ -18,7 +18,7 @@ GaborSight 是面向视觉心理物理实验与实验性视觉训练的开源 Mo
 - **[GaborSight Lab](https://github.com/pu-007/gaborsight-lab)**：MoonBit + Rabbita 本地浏览器应用。完成五种训练模式、全屏校准、练习隔离、正式作答、失焦/超时/重载恢复、实验配置与不可变快照、历史中心、趋势与条件对照、本地备份恢复、跨标签保存协调和 JSON/CSV 导出。已发布 `0.6.0`：[Mooncakes](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.0) · [GitHub Release v0.6.0](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0) · [在线 Demo](https://pu-007.github.io/gaborsight-lab/) · [源码](https://github.com/pu-007/gaborsight-lab)
 - **Workspace（本仓）**：记录跨仓架构、设计取舍、失败样本、独立复算、验证证据、发布溯源与赛事材料，不参与 Science/Lab 构建。旧版 TypeScript + Vue 代码只保存在只读的 [Archive](https://github.com/pu-007/gaborsight-archive)，用于追溯历史。
 
-截至 2026-12-30，Science `0.6.0` 与 Lab `0.6.0` 均已正式发布到 Mooncakes，并分别创建 annotated `v0.6.0` 标签与 GitHub Release。完整标签、源提交、注册表归档摘要、发布后 `main` 与 Pages 部署提交见[发布与版本记录](docs/releases/README.md)。
+Science 和 Lab 均已发布 `0.6.0`。两个 Mooncakes 包内的 README 仍有 `0.5.0` 指引。请在消费者模块执行 `moon add pu-007/gaborsight-science@0.6.0` 或 `moon add pu-007/gaborsight-lab@0.6.0`。Lab 还需单独构建下载的应用源码。[安装勘误和固定发布源](docs/releases/README.md#安装勘误)
 
 ## 真实应用画面
 
@@ -79,7 +79,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 - `Spacing` 显式区分角度、波长倍数和标准差倍数；抽象类型通过受检构造函数创建，非法输入返回具体错误而不是静默裁剪。
 - 阶梯用状态类型表达连对、反转、停止原因和估计缺失原因；同一份计划可在中断后重放，重复提交只计一次。
 - 计算与宿主时钟、浏览器存储和界面分离；Lab 通过已发布的 Science 包调用公开接口，不在前端复制公式。
-- 离散规则用 Z3 形式化证明（当前 22 个目标，限 Linux/WSL）；浮点帧生成、阶梯会话和拟合另用独立 Python/NumPy/SciPy 参考与四端测试核对。
+- Linux/WSL 上 Z3 默认数学整数模型通过 22 个目标。附加机器整数模型有 2 个超时，见[索引契约与复测](docs/moonbit/proof.md)。浮点帧生成、阶梯会话和拟合另用独立 Python/NumPy/SciPy 参考与四端测试核对。
 - 生成式 `.mbti` 接口、`moon ide` 导航和官方 Skills 让不同模型/开发者只读固定提交即可重复检查，而不必重建整个应用。
 - **分层验证（2026-12-30 定位调整）：** 生产路径、开发工具与外部参考分开说明：构建/清单优先复用 MoonBit `.mbtx` 脚本，科学数值与拟合保留独立 Python/NumPy/SciPy 参考，Playwright 只在浏览器测试边界使用；白盒或格式测试通过不等于整页通过，界面结论必须验真实浏览器页面。独立 Python 参考不削弱 MoonBit 定位，验证也不由同一实现单独证明自己。[决策 0003](docs/decisions/0003-moonbit-first.md)
 
@@ -93,7 +93,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 - **Lab `0.6.0`：** [GitHub Release `v0.6.0`](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0) · 正式发布源 [`12fa035`](https://github.com/pu-007/gaborsight-lab/tree/12fa03529962718606214f534bcd47a3a263fad4) · Mooncakes 正式归档 206 文件、压缩 4,371,898 字节，SHA-256 `4dcd82a0…97ef5`。
 
 - **区分产物：** 正式发布源码固定在上述提交与各仓 annotated `v0.6.0` 标签；**Mooncakes 正式 ZIP** 才是注册表发行归档，摘要以上述为准；GitHub 自动生成的 `Source code (zip/tar.gz)` 只是标签源码快照，不是 Mooncakes 包；两个 Release 都没有上传本机候选 ZIP、验证日志或构建产物作为自定义资产。
-- **发布后主线：** Science `main` 为 `dc0dd313d01a21616919078bc8cda85b620ba326`（P6 未修改 Science）；Lab `main` 为 `dc51642a6f02f0f83c5c0793de14243a4c234667`（P6 集成 `85dfdac` → `24409af` single-demo 兼容 → `5983b86` 清晰演示首页导航适配 → `dc51642` clear-demo Tab 预算），也是 GitHub Pages **实际部署提交**（页脚与 `version.json` 显示）。P6 产品视觉升级（首页、设计系统、视觉科学画廊、独立视觉审计）均已合入并通过同提交 CI/Pages；发布后的文档、站点与视觉提交不属于 Mooncakes `0.6.0` 源码包。
+- **12 月 31 日公开快照**　[Science `b9a7f75`](docs/competition/acceptance-matrix-science.md) 同提交 CI 通过。[Lab `1ad8a5e`](docs/competition/acceptance-matrix-lab.md) 已部署到 Pages，quality 通过，主 CI 在单图退出全屏后的焦点检查失败。[部署版本](https://pu-007.github.io/gaborsight-lab/version.json) · [上次联验基线](repositories.tsv)
 - **历史与详情：** [发布与版本记录](docs/releases/README.md) · [GitHub Release 溯源表](docs/releases/github/release-manifest.md) · [工程发布记录](docs/engineering/release.md) · 发布说明：[Science 0.6.0](docs/releases/science-0.6.0-draft.md) · [Lab 0.6.0](docs/releases/lab-0.6.0-draft.md)。
 - P5 主任务（GS-017）自身未执行标签/Release 创建；项目已由 P5-B 于 2026-12-30 完成两个仓库的 annotated `v0.6.0` 标签和 GitHub Release。
 
@@ -124,7 +124,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 
 GaborSight is an open-source MoonBit project for visual psychophysics and experimental vision training. [Science](https://github.com/pu-007/gaborsight-science) is the standalone calculation library (display geometry, photometry, Gabor/Tumbling-E/crowding/moving layouts, deterministic trial plans, staircase sessions, simulated observers, Weibull fitting); [Lab](https://github.com/pu-007/gaborsight-lab) is the local Rabbita browser application for five training modes, calibration, practice/formal trials, recovery, experiment configuration, history/trends, backup/restore, and JSON/CSV export. Workspace records architecture, failure cases, independent verification, release provenance, and competition material.
 
-**Try it now:** [Lab online demo](https://pu-007.github.io/gaborsight-lab/) (GitHub Pages static site built from post-release `main`; the deployed commit is shown in the footer and `version.json`). **Release status:** Science `0.6.0` (release source `9687f4c`, current `main` `dc0dd31`, Mooncakes ZIP SHA-256 `3d93a390…64ffc`) and Lab `0.6.0` (release source `12fa035`, current `main` and Pages deployment `dc51642` (P5 deployment `48de18a`), Mooncakes ZIP SHA-256 `4dcd82a0…97ef5`, depending on published Science `0.6.0`) are both published to Mooncakes, with annotated `v0.6.0` tags and [GitHub Releases](docs/releases/README.md). The P5 main task itself did not execute release creation; a separate P5-B task created both releases.
+Both [Mooncakes releases](docs/releases/README.md) are at `0.6.0` (Science `9687f4c`, Lab `12fa035`). The bundled READMEs still mention `0.5.0`. Use the [pinned installation commands](docs/releases/README.md#安装勘误). On 31 December, [Science `b9a7f75`](docs/competition/acceptance-matrix-science.md) passed CI with two timeouts in an additional machine-integer proof run. The [online demo](https://pu-007.github.io/gaborsight-lab/) served [Lab `1ad8a5e`](docs/competition/acceptance-matrix-lab.md). Its main CI failed a focus assertion after fullscreen exit. Check [version.json](https://pu-007.github.io/gaborsight-lab/version.json) for the deployed commit.
 
 Start with the [online demo](https://pu-007.github.io/gaborsight-lab/), the [fixed-seed psychometric example](https://github.com/pu-007/gaborsight-science/blob/main/docs/examples.md), or [build Lab locally](https://github.com/pu-007/gaborsight-lab/blob/main/README.md#本地运行). See [branding and social previews](docs/branding/README.md), the [docs map](docs/README.md), the [release hub](docs/releases/README.md), the [verification baselines](repositories.tsv), and the [progress log](PROGRESS.md). All software evidence uses synthetic inputs; physical luminance/timing, real screen readers, physical multi-window focus, third-party adoption, and clinical effectiveness remain unverified. Not a medical device.
 

@@ -1,8 +1,14 @@
-# 进度 · 2026-12-30
+# 进度 · 2026-12-31
 
 [任务和待办](tasks/README.md) · [阶段验收](GOALS.md#当前阶段验收) · [申报清单](docs/competition/checklist.md)
 
 负责人于 12 月 24 日确认十二月申报已完成，12 月 28 日亲自确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。两项的通知细节、赛事终验和奖励状态待确认。[申报与验收清单](docs/competition/checklist.md)。
+
+## 月赛公开快照复核 · 12 月 31 日
+
+[GS-021](tasks/active/GS-021.md) 记录三仓公开起点和同提交工作流。Science `b9a7f75` 四端各 139/139，默认 22 个证明目标通过，附加机器整数模型在 `pixel_in_buffer` 有 2 个超时。Lab `1ad8a5e` JS 110/110，主 CI 单图焦点断言失败，后续 7 个功能步骤跳过。quality 与 Pages 成功，公网 `version.json` 返回该提交及注册表 Science `0.6.0` 摘要。[Science 矩阵](docs/competition/acceptance-matrix-science.md) · [Lab 矩阵](docs/competition/acceptance-matrix-lab.md)
+
+两份 Mooncakes `0.6.0` 归档的 README 均有旧版指引，见[安装勘误](docs/releases/README.md#安装勘误)。[联验基线](repositories.tsv) 记录上次跨仓验证，修复后的组合待复验。以下为当日现场记录。
 
 ## P6.2 月赛快照收尾（未推、未部署）· 12 月 30 日
 
