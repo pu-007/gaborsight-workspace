@@ -8,6 +8,8 @@
 
 2026 年 12 月 28 日，负责人确认 GaborSight 项目初审通过，并授权启动多模式训练阶段。后续由仅可在 Windows 运行的 MoonBit 365 接手。赛事终验按[交付核查](docs/competition/checklist.md#交付核查)及正式承诺另行记录。
 
+2026-12-30 定位调整（[决策 0003](docs/decisions/0003-moonbit-first.md)）：Science 是可独立安装、跨端复现的 MoonBit 视觉心理物理工具箱；Lab 是使用正式包并实际运行完整训练流程的 MoonBit + Rabbita 应用；Workspace 组织协议、复现、决策与跨仓证据。**核心算法与业务规则优先用 MoonBit 表达，验证不能只让同一份实现证明自己。** 生产路径、开发工具与外部参考分层说明，不靠语言占比或代码行数打分；独立 Python 参考不削弱这一定位。
+
 本阶段让使用者在 Lab 逐个完成五种训练，从校准、练习和正式作答走到恢复、结果与导出。Science 按这些流程暴露的需要完善布局、刺激与测量。各项开工和验证见[任务记录](tasks/README.md)。
 
 - Lab `dc345df` 已正式接入 Science `0.1.0`。修订版 `1a09fca` 通过单图、4K、两档下载复算及校准重入的复验。[Lab 接包与单图复验](tasks/active/GS-014.md#lab-接包与单图复验)。

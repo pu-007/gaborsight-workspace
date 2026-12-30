@@ -204,16 +204,21 @@ export CHROMIUM_PATH=/home/pu/.cache/ms-playwright/chromium_headless_shell-1260/
 export TMPDIR=$(mktemp -d /var/tmp/gs.XXXXXX)
 STAMP=/mnt/c/Users/zion/gabor-sight-workspace/.local/orca-handoff/P6/manifests/science-stamp.json
 python -B tests/preview.py
-python -B tests/public_demo.py --site _site --prefix /gaborsight-lab/
+python -B tests/home_fix_browser.py
 python -B tests/home_browser.py
 python -B tests/ui_controls.py
-python -B tests/gallery_site.py
-python -B tests/visual_audit_gate.py
+python -B tests/public_demo.py --site _site --prefix /gaborsight-lab/
+python -B tests/gallery_site.py --site _site --prefix /gaborsight-lab/
+ROOT="$PWD"
+OUT="$(mktemp -d /var/tmp/gs-audit.XXXXXX)"
+python -B tests/visual_audit_gate.py "$ROOT" "$OUT"
 moonx tests/single-demo.mbtx "$PWD" /tmp/gs-single-final "$(command -v python)" "$CHROMIUM_PATH" "$STAMP"
 python -B tests/quality_all.py "$PWD" /tmp/gs-quality-final2 --stamp "$STAMP" --groups all --parallel 2
 ```
 
-**P6.1 命令勘误（2026-12-30 复核补记）：** 原稿误写 `public_demo.py … --stamp "$STAMP"` 与 `quality_all.py --root "$PWD" … --output …`。实际 `tests/public_demo.py` 不接受 `--stamp`（本地子路径和公网版本同样不接受）；公网复验用 `python -B tests/public_demo.py https://pu-007.github.io/gaborsight-lab/ --expect-commit <完整 40 位 SHA>`。`tests/quality_all.py` 使用 `root destination` 位置参数而非 `--root`/`--output`，`--stamp` 是脚本实际选项，按组合需要必填；上面命令已改为可原样复跑的形式。原运行结果与历史记录不变。
+**P6.1 命令勘误（2026-12-30 复核补记，P6.2 再校）：** 原稿误写 `public_demo.py … --stamp "$STAMP"`、`quality_all.py --root "$PWD" … --output …` 与 `visual_audit_gate.py` 缺位置参数；实际：`tests/public_demo.py` 不接受 `--stamp`（本地子路径和公网版本同样不接受），公网复验用 `python -B tests/public_demo.py https://pu-007.github.io/gaborsight-lab/ --expect-commit <完整 40 位 SHA>`；`tests/quality_all.py` 使用 `root destination` 位置参数而非 `--root`/`--output`，`--stamp` 按组合需要必填；`tests/visual_audit_gate.py` 需要 `ROOT OUT` 两个位置参数（或 `--base-url URL OUT`），只给 `ROOT` 会 argparse 退出 2；`tests/gallery_site.py` 本地站用 `--site _site --prefix /gaborsight-lab/`。上面命令已改为可原样复跑的形式。原运行结果与历史记录不变。
+
+**P6.1/P6.2 计数勘误：** §8.2 的 Lab 单测在 P6.1 为 **105/105**、`build-site` 脚本单测为 **4/4**（原稿 99/99、2/2 是 P6 数字，保留为历史）；P6.2 最终候选数字以 §13 为准。P6.1 独立复验还发现 preview.py 在候选上因首页按钮改名“试用校准”超时（P6.2 A 线修复）、候选表单脚本格式在 WSL RC3 退出 255（P6.2 D 线修复）；相关四项在 P6.2 一并回归。
 
 **实际结果（本地证据见私有目录）：**
 

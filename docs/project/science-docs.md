@@ -2,7 +2,7 @@
 
 [文档地图](../README.md) · [阶段验收](../../GOALS.md#当前阶段验收) · [Science 源码](https://github.com/pu-007/gaborsight-science)
 
-这是给维护者的改版规格。Science 站点面向写实验程序的人，收录库的使用、原理和验证。Lab 操作放在 Lab，协作、项目故事、比赛和内部进度留在 Workspace。
+这是给维护者的改版规格。Science 是可独立安装、跨端复现的 MoonBit 视觉心理物理工具箱；站点面向写实验程序的人，收录库的使用、原理和验证。独立 Python/NumPy/SciPy 参考用于外部数值核对，不削弱 MoonBit 定位（[决策 0003](../decisions/0003-moonbit-first.md)）。Lab 操作放在 Lab，协作、项目故事、比赛和内部进度留在 Workspace。
 
 ## 第一屏：先跑出一张图
 

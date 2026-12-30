@@ -32,6 +32,10 @@ Science 发布前可在隔离副本固定两仓提交，预演公开接口。只
 
 涉及子仓约束时按仓安排同步。Science 文档保留英文默认和中文入口，Lab 的五模式范围与发布依赖按实际验收进展更新。
 
+## 定位调整与语言分账
+
+2026-12-30 的[决策 0003](../decisions/0003-moonbit-first.md) 规定：核心算法与业务规则优先用 MoonBit 表达，验证不能只让同一份实现证明自己。交接时说明改动所在层（生产 MoonBit 路径 / `.mbtx` 工具 / 独立 Python 参考 / Playwright 浏览器测试）与真实接口证据；组件或格式测试通过而页面未显示时按界面实测修复。语言分账按固定提交的 Git blob 字节给出全仓与生产路径两套口径，并对 GitHub Languages API 与 Linguist 定义核对；只有证实 `.mbtx` 等真实 MoonBit 脚本漏判才加最窄 `linguist-language=MoonBit` 规则，不把 Markdown、配置、Python 或生成物改算 MoonBit。不按语言占比打分，不要求删除独立参考，不把待实施试点写成成果。
+
 ## 发布交接
 
 主线推送、Mooncakes 发布、应用接入分别验收。项目作者维护各仓 `scripts/release.mbtx` 和 `AGENTS.md`；交回模块名、版本、完整 SHA、CI、实包清单及离线反例。审核者不触发上传。协调者按[固定脚本](../engineering/release.md#固定脚本)逐仓记录授权范围和结果。

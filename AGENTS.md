@@ -30,6 +30,8 @@
 | 语义重构与拆包 | `moonbit-refactoring` |
 | 独立 C 绑定与 ABI | `moonbit-c-binding` |
 
+定位（[决策 0003](docs/decisions/0003-moonbit-first.md)）：核心算法与业务规则优先用 MoonBit 表达，验证不能只让同一份实现证明自己。生产路径、开发工具与外部参考分层；构建/清单优先复用 `.mbtx`，数值与拟合保留独立 Python/NumPy/SciPy 参考，Playwright 留在浏览器测试边界。白盒格式测试通过不等于整页通过，界面结论必须验真实浏览器页面。语言分账以固定提交的 Git blob 字节分列全仓与生产路径，不把 Markdown、配置、Python 或生成物改算 MoonBit；只有证实 `.mbtx` 等真实脚本被 GitHub Linguist 漏判时才加最窄 `linguist-language=MoonBit` 规则。定位调整不按语言占比打分，不作为删除独立参考或测试的依据。
+
 1. 在目标仓运行 `moon version --all` 和 `moon tree`，读 `moon.mod`、目标 `moon.pkg` 和 `pkg.generated.mbti`。用 `moon ide doc`、`peek-def` 或 `find-references` 核对实际类型和调用。重命名先用 `moon ide rename` 预览。遇诊断先用 `moon check --explain`。[语义导航](docs/moonbit/ide.md)
 2. 先定输入域、单位、错误和可观察结果。公开接口优先黑盒测试，文档示例用 `mbt check`。数值对照先定容差，以解析算例或独立实现核对。修改时用显式类型表达状态与单位，用受检错误处理非法输入。新增开发自动化用 `.mbtx` 和 `moonx`，脚本显式检查子进程退出码。[语言与脚本](docs/moonbit/language.md) · [数值验证](docs/verification/numerical.md)
 3. 从窄测试开始。软件交付在目标仓执行 `moon fmt`、`moon fmt --check`、`moon check --deny-warn`、`moon build`、`moon test --deny-warn` 和 `moon info`，检查生成的 `.mbti` 差异。Science 验证 `--target all`。Windows 原生验证从 x64 MSVC 开发环境执行，先查 `where.exe cl.exe` 和 `where.exe link.exe`，再运行 `moon test --target native --deny-warn`。Lab 验证 JS。[构建与环境](docs/engineering/build.md) · [MSVC 实测](PROGRESS.md#windows-原生-msvc-验证--12-月-29-日)

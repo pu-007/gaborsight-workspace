@@ -2,7 +2,7 @@
 
 [在线体验](https://pu-007.github.io/gaborsight-lab/) · [视觉画廊](https://pu-007.github.io/gaborsight-lab/gallery/) · [Science](https://github.com/pu-007/gaborsight-science) · [Lab](https://github.com/pu-007/gaborsight-lab) · [品牌与图版](docs/branding/README.md) · [发布与版本](docs/releases/README.md) · [文档地图](docs/README.md) · [English](#english)
 
-GaborSight 是面向视觉心理物理实验与实验性视觉训练的开源 MoonBit 项目：**Science** 提供可独立使用的科学计算库，**Lab** 提供可在浏览器完成完整实验流程的本地应用，**Workspace** 记录架构、验证证据与公开展示材料。
+GaborSight 是面向视觉心理物理实验与实验性视觉训练的开源 MoonBit 项目：**Science** 是可独立安装、跨端复现的 MoonBit 视觉心理物理工具箱；**Lab** 是使用已发布 Science 包并实际运行完整训练流程的 MoonBit + Rabbita 应用；**Workspace** 组织协议、复现、决策与跨仓证据。核心算法与业务规则优先用 MoonBit 表达，验证由独立实现和真实界面分别核对，不靠语言占比打分——详见[决策 0003](docs/decisions/0003-moonbit-first.md)。
 
 ## 在线体验
 
@@ -81,6 +81,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 - 计算与宿主时钟、浏览器存储和界面分离；Lab 通过已发布的 Science 包调用公开接口，不在前端复制公式。
 - 离散规则用 Z3 形式化证明（当前 22 个目标，限 Linux/WSL）；浮点帧生成、阶梯会话和拟合另用独立 Python/NumPy/SciPy 参考与四端测试核对。
 - 生成式 `.mbti` 接口、`moon ide` 导航和官方 Skills 让不同模型/开发者只读固定提交即可重复检查，而不必重建整个应用。
+- **分层验证（2026-12-30 定位调整）：** 生产路径、开发工具与外部参考分开说明：构建/清单优先复用 MoonBit `.mbtx` 脚本，科学数值与拟合保留独立 Python/NumPy/SciPy 参考，Playwright 只在浏览器测试边界使用；白盒或格式测试通过不等于整页通过，界面结论必须验真实浏览器页面。独立 Python 参考不削弱 MoonBit 定位，验证也不由同一实现单独证明自己。[决策 0003](docs/decisions/0003-moonbit-first.md)
 
 - **独立复算与证明：** 四端共享 139 项测试；独立 Python 参考逐字节核对 42,461 个 gray8 帧字节与 226,367 个三图字节；17 场景 benchmark、内存/帧审计与可选 NumPy/SciPy 同目标对照；两个项目自带消费者示例在注册表 `0.6.0` 上分别 7/7 与 6/6（不是第三方采用）。
 - **浏览器与失败驱动：** WSL/Linux 隔离无头 Chromium 实际按键、校准、恢复、下载并读图；Lab 十组质量矩阵覆盖五模式、配置/历史/备份、跨标签、可访问性、视觉与故障恢复，单字段篡改由独立 Python 参考拒绝。
@@ -114,7 +115,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 |---|---|
 | 在线体验与发布状态 | [在线 Demo](https://pu-007.github.io/gaborsight-lab/) · [发布与版本](docs/releases/README.md) · [当前进度](PROGRESS.md) |
 | 品牌、图版与素材来源 | [品牌与社交封面](docs/branding/README.md) · [视觉设计规范](docs/branding/design-guide.md) · [科学图版](docs/project/README.md) |
-| 项目整体与架构 | [项目与术语](docs/project/README.md) · [组合架构](docs/architecture/README.md) · [决策记录](docs/decisions/README.md) |
+| 项目整体与架构 | [项目与术语](docs/project/README.md) · [组合架构](docs/architecture/README.md) · [决策记录](docs/decisions/README.md) · [MoonBit 定位与分层验证](docs/decisions/0003-moonbit-first.md) |
 | 科学方法与数值验证 | [数值验证](docs/verification/numerical.md) · [证明范围与 Windows 限制](docs/moonbit/proof.md) · [视觉复核](docs/verification/visual.md) |
 | 发布、环境与协作 | [发布记录](docs/engineering/release.md) · [构建与环境](docs/engineering/build.md) · [开发约定](AGENTS.md) · [贡献指南](CONTRIBUTING.md) |
 | 历史与只读归档 | [Archive](https://github.com/pu-007/gaborsight-archive) · [阶段进度](PROGRESS.md) · [阶段目标](GOALS.md) |
