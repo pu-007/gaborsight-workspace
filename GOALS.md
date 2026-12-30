@@ -36,6 +36,8 @@
 
 - **P6 产品视觉升级、视觉科学画廊与 Orca 验收交接完成（2026-12-30）。** Lab 合入 P6-B 设计系统（`3eb89ad`）、P6-A 首页（`9d21e6b`）、P6-C 视觉科学画廊（`a77b8dc`）、P6-D 独立视觉审计（`d777509`），主对话集成提交 `85dfdac`、single-demo 兼容提交 `24409af`、清晰演示首页导航适配 `5983b86` 与 clear-demo Tab 预算 `dc51642`；最终 Lab `main` 与 GitHub Pages 部署提交为 `dc51642a6f02f0f83c5c0793de14243a4c234667`，在线站点含 `/gaborsight-lab/gallery/`。静态站点 33 文件白名单（12 基础 + 画廊 21）；首页/设计系统/画廊/结果/历史/备份覆盖 1440×900、1920×1080 DPR2、390×844、200% 缩放与深浅色；Windows 单测 99/99、WSL 完整十组质量矩阵 263.4s 全过、`visual_audit_gate.py` 0 硬失败/399 advisory；同提交 Lab CI/quality/Pages 与公网验证见 [GS-018](tasks/active/GS-018.md) 与 [P6 Orca 交接](docs/agents/handoffs/P6-orca-review.md)。Workspace 合入 P5 两分支与 P6-E 公开展示文档，采纳 wt-17 未提交品牌返工到 `fe5ce38` 并重跑品牌重建；三张最终封面与画廊链接已公开。P6 未改 Science、测量像素/显示几何/校准/时序/随机种子/阶梯/旧存储/导出语义；未发布新版本、未移动标签、未清理工作树/分支/原始证据。等待 Orca gs-lead 独立验收；交接后不自行启动下一阶段。
 
+- **P6.1 主对话本地集成（未推、未部署，2026-12-30）。** 核验并合入 A 首页 (`ab2eb01`)、B 训练 (`8c7417e`)、C 画廊 (`5f46f86`)、D 门禁 (`d32e057`) 四个交回单到 Lab 本地 `main`，主对话完成历史趋势窄屏、配置拒绝焦点/上下界、Workspace 文档勘误/现网 SHA/§11.4、B 接线与旧测试适配；Lab 本地最终提交 `73aa49b`（领先 `origin/main` `dc51642` 11 个提交，未推）。Windows 单测 105/105、build-site 4/4；WSL 完整质量矩阵十组 ok（268.21s）、单图/模式/三图/清晰演示/完整模式/边界/配置/站点回归与四项下载复算通过；D 门禁 0 硬失败/254 advisory（修前 107 硬失败/748 advisory）。未部署 Pages、未发布、未清理工作树或证据；证据见 [GS-019](tasks/active/GS-019.md) 与 `.local/orca-handoff/P61/`。
+
 ## 后续规划
 
 1. **完成三模式源码候选验收。** 焦点修订与恢复验收均通过独立复核，Lab `main` 已推送 `0404b84` 且同提交 CI 成功。

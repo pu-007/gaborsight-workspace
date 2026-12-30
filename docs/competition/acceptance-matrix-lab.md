@@ -95,9 +95,9 @@
 
 ### 8. 发布到 Mooncakes
 
-- **状态**：Lab 0.6.0 已发布（2026-12-30，并已创建 annotated `v0.6.0` 标签与 GitHub Release）；此前 0.5.0 仍可安装；GitHub Pages 在线 Demo 已部署（最终部署提交 `48de18a`）。
+- **状态**：Lab 0.6.0 已发布（2026-12-30，并已创建 annotated `v0.6.0` 标签与 GitHub Release）；此前 0.5.0 仍可安装；GitHub Pages 在线 Demo 已部署（P5 当时部署提交 `48de18a`；P6 后当前 main 与 Pages 部署为 `dc51642`，现网以 `version.json` 为准）。
 - **证据**：`pu-007/gaborsight-lab@0.6.0` 已正式发布（206 文件、压缩 4,371,898 字节、SHA-256 `4dcd82a0…97ef5`，依赖 Science 0.6.0 与 Rabbita 0.18.0；发布源 `12fa035`）；P5 部署了 GitHub Pages 在线 Demo，不创建独立演示仓库。GitHub [Release v0.6.0](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0) 指向同一发布源；0.5.0（100 文件，SHA-256 `657243c7…`）保留为历史版本。
-- **提交**：0.6.0 发布源 `12fa03529962718606214f534bcd47a3a263fad4`（tag `v0.6.0` 目标）；发布后 `main` 与 GitHub Pages 部署 `48de18a3a90efa7e776783b99bcbd5843ff641f4`；0.5.0 源 `6a0af3a`。
+- **提交**：0.6.0 发布源 `12fa03529962718606214f534bcd47a3a263fad4`（tag `v0.6.0` 目标）；P5 发布后 main 与部署 `48de18a3a90efa7e776783b99bcbd5843ff641f4`；P6 后当前 main 与 GitHub Pages 部署 `dc51642a6f02f0f83c5c0793de14243a4c234667`（历史部署链 `24409af`、`5983b86`）；0.5.0 源 `6a0af3a`。
 - **复现命令**：`moonx scripts/release.mbtx verify 0.6.0`；`moonx scripts/release.mbtx verify 0.5.0`；发布前 `moonx scripts/release.mbtx check`（后续版本仍需授权）。
 - **公开链接**：<https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.0> · <https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0> · <https://pu-007.github.io/gaborsight-lab/>。
 - **仍存问题**：无发布阻塞；Mooncakes 正式归档摘要已核对为 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`（206 文件、4,371,898 字节）；Windows 本地候选 ZIP `76d2a757…` 不是正式发行摘要。发布后 `main` 的站点/文档提交不属于 0.6.0 包。

@@ -7,8 +7,12 @@
 首页有首次使用说明、版本/部署提交页脚；数据仅保存在当前浏览器本地）。备用：准备一个
 Linux / WSL 终端（装有 MoonBit `0.1.20261218` / RC3、Python 3、Node.js、
 Linux Chromium Headless Shell）和一个已构建的 Lab 静态服务；演示前记录当前完整
-SHA 和工作树状态。任何命令若因环境或网络失败，立即切换到本节给出的固定截图或
-文档证据，不现场修改依赖、不执行发布/上传。
+SHA 和工作树状态。**演示前准备（合成状态）：** 离线演示在 Lab 仓库根执行（不是 Workspace 根）；
+历史中心多条趋势需要预先在全新浏览器上下文中导入合成备份
+`tests/fixtures/backup/current-backup.json`（固定 Lab SHA 链接见下文），或使用已准备的合成会话；
+重型证明/四端/冷缓存下载命令不保证现场耗时，直接用已保存报告与固定截图替代。
+任何命令若因环境或网络失败，立即切换到本节给出的固定截图或文档证据，不现场修改依赖、不执行发布/上传。
+**路径勘误（P6.1 复核）：** 下文原写的 `docs/images/...` 位于 Lab 仓而非 Workspace 根，已改为固定提交的可点击链接；Workspace 副本 `docs/images/backup-preview.webp` 与 `docs/images/full-spacing-result.webp` 可直接打开。
 
 ## 时间分配总览
 
@@ -16,12 +20,12 @@ SHA 和工作树状态。任何命令若因环境或网络失败，立即切换�
 |---|---|---|---|
 | 0:00–1:00 | 项目是什么 | Workspace 首页、架构图 | `docs/images/architecture.svg`、README |
 | 1:00–2:30 | Science 第一张图 | Science 源码根运行 spacing、generate_stimulus | 首页 GIF/WebP、Quickstart 预期输出 |
-| 2:30–4:00 | 四端与局部渲染 | 换 target 运行 frame；看 benchmark/内存图 | `docs/benchmarks.md`、benchmark-*.svg |
-| 4:00–5:30 | Lab 五种模式与配置 | 打开 Lab 首页、配置页 | `docs/images/quality/single-1440x900-dpr1-entry.webp`、`config-page-default.webp` |
-| 5:30–7:00 | 校准、作答、历史趋势 | Lab 训练入口或历史路由 | `history-detail-1440.webp`、`full-spacing-result.webp` |
-| 7:00–8:30 | 备份恢复与下载复算 | `?mode=backup` 或本地 backup 回归 | backup 浏览器测试、`docs/backup-and-restore.md` |
+| 2:30–4:00 | 四端与局部渲染 | 换 target 运行 frame；看 benchmark/内存图 | [Science benchmarks](https://github.com/pu-007/gaborsight-science/blob/main/docs/benchmarks.md)、benchmark-*.svg |
+| 4:00–5:30 | Lab 五种模式与配置 | 打开 Lab 首页、配置页 | [Lab 单图入口图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/quality/single-1440x900-dpr1-entry.webp)、[Lab 配置页图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/config-page-default.webp) |
+| 5:30–7:00 | 校准、作答、历史趋势 | Lab 训练入口或历史路由 | [Lab 历史详情图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/history/history-detail-1440.webp)、[Workspace 三图结果图](../images/full-spacing-result.webp) |
+| 7:00–8:30 | 备份恢复与下载复算 | `?mode=backup` 或本地 backup 回归 | [Lab 备份测试](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/backup-and-restore.md)、[Lab 合成备份夹具](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/tests/fixtures/backup/current-backup.json) |
 | 8:30–9:30 | MoonBit 类型、证明、AI 反例 | `moon test`/`moonx validation/prove.mbtx`/P3 反例 | proof 文档、质量矩阵、工程案例 |
-| 9:30–10:00 | 两个独立消费者 | 运行 `consumers/` 两个模块测试 | `docs/independent-consumers.md` |
+| 9:30–10:00 | 两个独立消费者 | 运行 `consumers/` 两个模块测试 | [Science 独立消费者](https://github.com/pu-007/gaborsight-science/blob/main/docs/independent-consumers.md) |
 
 ## 1. 0:00–1:00 项目定位（1 分钟）
 
@@ -57,7 +61,7 @@ Exact gray8 matches: 42461
 讲解：同一个“3”在 `Wavelengths(3.0)` 和 `Sigmas(3.0)` 中走不同分支；七个合成
 场景的 42,461 个 gray8 字节由独立 Python 参考逐字节匹配，比较的是原始缓冲而非
 截图。打开 [Science README](https://github.com/pu-007/gaborsight-science#readme)
-里的 `oblique` 图和 `docs/quickstart.md` 的灰度 `218`/`188` 解释。
+里的 `oblique` 图和 [Science Quickstart](https://github.com/pu-007/gaborsight-science/blob/main/docs/quickstart.md) 的灰度 `218`/`188` 解释。
 
 失败备用：直接打开 `gaborsight-science-frame/README.mbt.md` 的图与诊断，或
 [Science Quickstart](https://github.com/pu-007/gaborsight-science/blob/main/docs/quickstart.md)。
@@ -83,7 +87,7 @@ moon run examples/benchmark --target native --backend native | head -5
 4K 画布上只生成 512×512 局部窗口、Bayer 相位和局部/全帧一致性的独立审计；强调
 这些是开发机性能/内存与公式级审计，不是屏幕发光时序测量。
 
-失败备用：展示 `gaborsight-science/docs/benchmarks.md` 的表格和负对照说明。
+失败备用：展示 [Science benchmarks](https://github.com/pu-007/gaborsight-science/blob/main/docs/benchmarks.md) 的表格和负对照说明。
 
 ## 4. 4:00–5:30 Lab 五种模式和配置（1.5 分钟）
 
@@ -95,8 +99,8 @@ Lab 的 `http://127.0.0.1:4178/`：指出「第一次使用？」说明与快速
   自定义实验”，展示参数校验和配置摘要；说明非默认配置保存不可变
   `config_snapshot` 并使用 `:cfg:<fingerprint>` 独立存储键，不会覆盖旧历史。
 - 若没有可用服务，打开固定截图：
-  `docs/images/quality/single-1440x900-dpr1-entry.webp` 和
-  `docs/images/config-page-default.webp`。
+  [Lab 单图入口图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/quality/single-1440x900-dpr1-entry.webp) 和
+  [Lab 配置页图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/config-page-default.webp)（均在 Lab 仓，链接固定到 Lab `dc51642`）。
 
 讲解：四题演示与完整实验有自己的协议 ID、存储键和结果字段；短阶梯用于流程/
 教学，完整流程更长反转上限，侧翼间距标为探索性估计。
@@ -114,16 +118,17 @@ px、视距 500 mm），说明练习不写入正式记录；正式作答后的�
 或类型不会被强行合并为一条趋势。
 
 演示时间不够时，直接打开：
-`docs/images/history/history-detail-1440.webp`、
-`docs/images/history/history-trend-1440.webp`、
-`docs/images/full-spacing-result.webp`（三图完整实验 2.738613λ，7 次有效、0 次无效）。
+[Lab 历史详情图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/history/history-detail-1440.webp)、
+[Lab 历史趋势图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/history/history-trend-1440.webp)、
+[Workspace 三图结果图](../images/full-spacing-result.webp)（三图完整实验 2.738613λ，7 次有效、0 次无效）。
+预演准备：在 Lab 根打开 `tests/fixtures/backup/current-backup.json`（合成备份夹具）导入全新上下文，再查看历史趋势，避免现场因为冷缓存或空历史无法展示多条记录。
 
 失败备用：用 `tests/full_modes.py`、`tests/integration_acceptance.py` 的记录和
 [Lab 历史文档](https://github.com/pu-007/gaborsight-lab/blob/main/docs/history.md)。
 
 ## 6. 7:00–8:30 备份恢复与下载复算（1.5 分钟）
 
-打开 `https://pu-007.github.io/gaborsight-lab/?mode=backup`（本地：`http://127.0.0.1:4178/?mode=backup`），选择一个合成备份（例如 `tests/fixtures/backup/current-backup.json`；也可先用「备份本地记录」导出当前合成会话再在全新浏览器上下文导入）：
+打开 `https://pu-007.github.io/gaborsight-lab/?mode=backup`（本地：`http://127.0.0.1:4178/?mode=backup`），选择一个合成备份（例如 [Lab 合成备份夹具](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/tests/fixtures/backup/current-backup.json)；也可先用「备份本地记录」导出当前合成会话再在全新浏览器上下文导入）：
 
 1. 预览显示记录总数、可导入/已存在/冲突/损坏计数；取消不修改任何键。
 2. 确认后只写入只读导入命名空间，不覆盖实时训练槽位；再次导入幂等。
@@ -137,7 +142,7 @@ python -B tests/quality_all.py "$PWD" "$PWD/_build/backup-demo" \
   --stamp /path/to/science-stamp.json --groups backup
 ```
 
-结果预期：`backup: ok`。展示 `docs/images/backup-preview.webp`（若现场无服务）；
+结果预期：`backup: ok`。展示 [Workspace 备份预览图](../images/backup-preview.webp)（若现场无服务）；
 说明导入失败会逆序回滚、隔离原件不进入趋势/恢复、同标识不同内容不覆盖。
 
 ## 7. 8:30–9:30 MoonBit 类型、证明和 AI 发现的反例（1 分钟）

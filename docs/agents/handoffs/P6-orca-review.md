@@ -23,7 +23,7 @@ GaborSight 由三个公开仓库组成：
 | 本轮基线 | `dc0dd31`（P6 未改） | `48de18a` | `3253e4a`（合入前） |
 | 本轮最终实现/主线提交 | `dc0dd313d01a21616919078bc8cda85b620ba326` | `dc51642a6f02f0f83c5c0793de14243a4c234667` | 本交接文档所在提交（父提交 `fe5ce38ae3fc571dcd7c3940836025141f62fc70`；最终 SHA 见聊天回复与 `repositories.tsv`） |
 | 最新远端 `main` | 同最终实现 | 同最终实现 | 同本交接提交（普通快进推送） |
-| 同提交 CI | [52688191281](https://github.com/pu-007/gaborsight-science/actions/runs/52688191281) 成功 | Lab [52714439406](https://github.com/pu-007/gaborsight-lab/actions/runs/52714439406)、quality [52714439333](https://github.com/pu-007/gaborsight-lab/actions/runs/52714439333)、Pages [52714439375](https://github.com/pu-007/gaborsight-lab/actions/runs/52714439375)（`dc51642` 同提交均成功；此前 `24409af` 的 CI 因 `clear_demo` 旧首页选择器失败，`5983b86` 修复后 CI 又因 `tab_to` 30 次上限失败，`dc51642` 提高到 120 并重跑） | 同提交 Workspace docs CI（`moonx scripts/docs.mbtx` 与技能校验）见最终回复 |
+| 同提交 CI | [52688191281](https://github.com/pu-007/gaborsight-science/actions/runs/52688191281) 成功 | Lab [52714439406](https://github.com/pu-007/gaborsight-lab/actions/runs/52714439406)、quality [52714439333](https://github.com/pu-007/gaborsight-lab/actions/runs/52714439333)、Pages [52714439375](https://github.com/pu-007/gaborsight-lab/actions/runs/52714439375)（`dc51642` 同提交均成功；此前 `24409af` 的 CI 因 `clear_demo` 旧首页选择器失败，`5983b86` 修复后 CI 又因 `tab_to` 30 次上限失败，`dc51642` 提高到 120 并重跑） | 同提交 Workspace docs CI [52720420749](https://github.com/pu-007/gaborsight-workspace/actions/runs/52720420749) 成功（Orca 复核时从 GitHub API 确认；原交接记“见最终回复”） |
 | 正式发布版本 | Mooncakes `0.6.0` | Mooncakes `0.6.0` | 无软件版本 |
 | 发布源提交 | `9687f4c82bc9e3dfa822293c0aaa899fa19de201` | `12fa03529962718606214f534bcd47a3a263fad4` | —（发布/交接记录） |
 | Mooncakes ZIP SHA-256 | `3d93a390fec88943ae62afce25046cdbdcfb6a5d40a143d06a079dd14ca64ffc` | `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5` | — |
@@ -44,7 +44,7 @@ GaborSight 由三个公开仓库组成：
 
 | 任务/分支 | 仓库 | 分支与基线 | 最终提交 | 合入提交 | 主要文件与内容 | 验证/限制 |
 | --- | --- | --- | --- | --- | --- | --- |
-| P6-A 首页 | Lab | `p6-lab-home`；基线 `48de18a` | `9d21e6b00d3d0e7034c72f473fe3397ea023f9a7`（含 `e37a68c`） | merge `745ad85` | 首页 `home_view.mbt`、`home.catalog.mbt`、`home.css`、`main.mbt` 首页分支、`tests/home_browser.py`；品牌导航、三步指南、五模式大厅、三图/配置 `<details>`、首页测试与截图 | 首页浏览器 10 项/7 视口+深色通过；P6-A 不具备最终公共接线，需主对话开关 `home_gallery_ready` 与 `build-site` |
+| P6-A 首页 | Lab | `p6-lab-home`；基线 `48de18a` | `9d21e6b00d3d0e7034c72f473fe3397ea023f9a7`（含 `e37a68c`） | merge `745ad85` | 首页 `home_view.mbt`、`cmd/web/home_catalog.mbt`、`home.css`、`main.mbt` 首页分支、`tests/home_browser.py`；品牌导航、三步指南、五模式大厅、三图/配置 `<details>`、首页测试与截图 | 首页浏览器 10 项/7 视口+深色通过；P6-A 不具备最终公共接线，需主对话开关 `home_gallery_ready` 与 `build-site` |
 | P6-B 设计系统 | Lab | `p6-lab-ui`；基线 `48de18a` | `3eb89ad959bc79500f673c6fb9fcc18a469e843f` | merge `a6b67a7` | `ui-tokens.css`、`lab.css`/`history.css` token 化、按钮/表单/焦点/深浅色、配置/历史/备份/训练/校准展示；`tests/ui_controls.py`；测量区域固定浅色 token | `ui_controls` 通过；真实读屏未跑；只改视觉 token/布局，不改 Canvas 像素/校准几何 |
 | P6-C 视觉科学画廊 | Lab | `p6-lab-gallery`；基线 `48de18a` | `a77b8dc9c115c7478cbe73f32a778acc83541cc8` | merge `77e8543` | `gallery/` 画廊页面（`index.html`、CSS、JS）、17 个固定提交资产与 `manifest.json`、`scripts/gallery-assets.py`、`tests/gallery_site.py`、`docs/visual-gallery.md` | 六视口、17 资产、灯箱焦点恢复、8 路由+历史/返回链路通过；品牌资产最终以 Workspace `fe5ce38` 重建，Gallery 的 Lab/Science 固定为 `48de18a`/`9687f4c` |
 | P6-D 独立视觉审计 | Lab | `p6-lab-visual-qa`；基线 `48de18a` | `d777509ef97ac952fa52726c28915303de1138df`（含 `f8d0924`） | merge `ed543cd` | 独立基线报告与截图、`tests/visual_audit_capture.py`、`tests/visual_audit_gate.py`、报告 JSON；不修改产品源码 | 最终门禁 0 硬失败 / 399 advisory（small-target 381、link-wall 9、premature-result-panel 9）；硬阈值未放宽 |
@@ -66,7 +66,7 @@ GaborSight 由三个公开仓库组成：
 
 | 范围 | 旧问题 | 本次修改 | 用户体验 | 主要代码/证据 | 不足/边界 |
 | --- | --- | --- | --- | --- | --- |
-| 首页与导航 | 旧首页偏“协议预览 + 训练链接墙”，首屏没有明确的主要行动，五模式入口缺少解释 | 新首页“探索视觉感知”：品牌导航、主标题/副标题/导语、双主按钮（开始快速体验→`?mode=single&session=a`、浏览实验模式→`#modes`）、首页预览卡（2AFC 两时段/配置/全屏校准）、三步指南、五模式实验大厅、项目探索卡片、统一页脚 | 首屏明确“开始快速体验”，可滚动到五种模式；模式卡显示任务说明与预览，三图/配置收在可展开 `<details>`，主次按钮有序 | `cmd/web/home_view.mbt`、`home.catalog.mbt`、`home.css`、`main.mbt` 首页分支；`docs/home.md`；`tests/home_browser.py` | 首页全长约 2987px（1440x900）/4905px（390）；长页面是否显冗长供复核；旧训练页底部仍保留 `nav.tools.training-entry` 21 个链接（未在本轮收敛） |
+| 首页与导航 | 旧首页偏“协议预览 + 训练链接墙”，首屏没有明确的主要行动，五模式入口缺少解释 | 新首页“探索视觉感知”：品牌导航、主标题/副标题/导语、双主按钮（开始快速体验→`?mode=single&session=a`、浏览实验模式→`#modes`）、首页预览卡（2AFC 两时段/配置/全屏校准）、三步指南、五模式实验大厅、项目探索卡片、统一页脚 | 首屏明确“开始快速体验”，可滚动到五种模式；模式卡显示任务说明与预览，三图/配置收在可展开 `<details>`，主次按钮有序 | `cmd/web/home_view.mbt`、`cmd/web/home_catalog.mbt`、`home.css`、`main.mbt` 首页分支；`docs/home.md`；`tests/home_browser.py` | 首页全长约 2987px（1440x900）/4905px（390）；长页面是否显冗长供复核；旧训练页底部仍保留 `nav.tools.training-entry` 21 个链接（未在本轮收敛） |
 | 首次引导 | 引导不完整、藏在旧布局中 | 三步指南（选实验、校准屏幕、作答查看结果）；首次引导 `<details>` 与首页布局一致；指南链接高度 ≥24px | 新用户先知道流程再进入实验；可折叠减少干扰 | `home_view.mbt` `home_guide`；`home.css` `.gs-guide-links` | 真实首次用户可用性未做人工测试 |
 | 五模式大厅 | 占位/链接堆叠，模式差异不直观 | 5 张模式卡：单图检测（2AFC·两时段）、三图实验（2AFC·侧向掩蔽）、清晰图像（2AFC·相对对比度）、移图实验（1AFC·四方向）、拥挤实验（2AFC/4AFC·拥挤）；每卡有编号、kicker、视觉示意、标题、描述、主操作与配置/协议展开 | 模式区分更直观；三图三组协议与配置按需展开；清晰图像保留演示与完整实验，拥挤保留存在性与方向识别两个独立入口 | `home_mode_single/triplet/clear/moving/crowding`、`home_triplet_protocol_rows`；`tests/home_browser.py` 五模式卡片与主按钮 5 项断言 | 展开项对键盘/触屏的体验需实际点验；说明文字较长 |
 | 拥挤链接墙重构 | P6-D 基线审计发现 link-wall advisory 9 条（主要在历史/首页等） | 首页把 21 个训练链接收进模式卡与 `<details>`；导航只保留品牌、实验大厅、历史记录、备份与恢复、视觉画廊、使用说明、GitHub；训练页仍保留底部链接栏 | 首页不再直接铺 21 个链接；主要入口从 3 类快速动作可达 | `home_view.mbt`、`home.css`；P6-D 报告 `link-wall: 9` 残留 | 残留 9 条 link-wall advisory 在历史/详情等页面；旧训练页底部导航未收敛 |
@@ -204,14 +204,16 @@ export CHROMIUM_PATH=/home/pu/.cache/ms-playwright/chromium_headless_shell-1260/
 export TMPDIR=$(mktemp -d /var/tmp/gs.XXXXXX)
 STAMP=/mnt/c/Users/zion/gabor-sight-workspace/.local/orca-handoff/P6/manifests/science-stamp.json
 python -B tests/preview.py
-python -B tests/public_demo.py --site _site --prefix /gaborsight-lab/ --stamp "$STAMP"
+python -B tests/public_demo.py --site _site --prefix /gaborsight-lab/
 python -B tests/home_browser.py
 python -B tests/ui_controls.py
 python -B tests/gallery_site.py
 python -B tests/visual_audit_gate.py
 moonx tests/single-demo.mbtx "$PWD" /tmp/gs-single-final "$(command -v python)" "$CHROMIUM_PATH" "$STAMP"
-python -B tests/quality_all.py --root "$PWD" --stamp "$STAMP" --groups all --parallel 2 --output /tmp/gs-quality-final2
+python -B tests/quality_all.py "$PWD" /tmp/gs-quality-final2 --stamp "$STAMP" --groups all --parallel 2
 ```
+
+**P6.1 命令勘误（2026-12-30 复核补记）：** 原稿误写 `public_demo.py … --stamp "$STAMP"` 与 `quality_all.py --root "$PWD" … --output …`。实际 `tests/public_demo.py` 不接受 `--stamp`（本地子路径和公网版本同样不接受）；公网复验用 `python -B tests/public_demo.py https://pu-007.github.io/gaborsight-lab/ --expect-commit <完整 40 位 SHA>`。`tests/quality_all.py` 使用 `root destination` 位置参数而非 `--root`/`--output`，`--stamp` 是脚本实际选项，按组合需要必填；上面命令已改为可原样复跑的形式。原运行结果与历史记录不变。
 
 **实际结果（本地证据见私有目录）：**
 
@@ -250,7 +252,7 @@ python -B tests/quality_all.py --root "$PWD" --stamp "$STAMP" --groups all --par
 | --- | --- | --- | --- | --- | --- |
 | 1 | 首页旧版（Before） | 首页 1440×900 DPR1，浅色 | P6-A 基线 `48de18a` | `gaborsight-lab/docs/images/home/before-1440x900.webp` | 是（关键图） |
 | 2 | 首页新版首屏（After） | 首页 1440×900 DPR1 首屏 | P6-A `9d21e6b` / 最终集成 | `gaborsight-lab/docs/images/home/after-1440x900-first-screen.webp`；私有 `home-1440x900-dpr1-viewport.png` | 是（首屏） |
-| 3 | 首页桌面首屏最终候选 | 1440×900 DPR1，最终构建 | Lab `24409af`/`5983b86`/`dc51642` 内容 | 私有 `screenshots/home-1440x900-dpr1-viewport.png`；公开压缩 `docs/images/p6-home-1440.webp` | 是 |
+| 3 | 首页桌面首屏最终候选 | 1440×900 DPR1，最终构建 | Lab `24409af`/`5983b86`/`dc51642` 内容 | 私有 `screenshots/home-1440x900-dpr1-viewport.png`；公开压缩 `docs/images/p6-home-1440.webp`、`gaborsight-lab/docs/images/online-demo-home.webp` | 是 |
 | 4 | 完整实验大厅 | 首页 1440×900 DPR1 长图 | 最终集成 | `gaborsight-lab/docs/images/home/modes-1440x900.webp`；私有 `home-1440x900-dpr1-full.png` | 是（关键区） |
 | 5 | 三图协议选择展开 | 首页/三图卡 `<details>` 1440×900 | P6-A | `gaborsight-lab/docs/images/home/modes-triplet-expanded-1440x900.webp` | 是 |
 | 6 | 配置界面（前后） | 配置页 1440×900 DPR1，浅色 | P6-B `3eb89ad` | `gaborsight-lab/docs/images/ui/config-before-1440.webp`、`config-after-1440.webp` | 是（after） |
@@ -258,7 +260,7 @@ python -B tests/quality_all.py --root "$PWD" --stamp "$STAMP" --groups all --par
 | 8 | 正式实验与结果 | 训练/结果页 1440×900 | 最终集成 | `gaborsight-lab/docs/images/ui/training-after-result.webp`、`training-after-result-dark.webp`；公网 `public-full/full-result-1440x900.png`、`single-result-1440x900.png` | 否（自动检查；部分公网图仅生成） |
 | 9 | 历史趋势/中心 | 历史页 1440×900、详情 | P6-B/集成 | `gaborsight-lab/docs/images/history/history-trend-1440.webp`、`history-detail-1440.webp`、`docs/images/ui/history-after-1440.webp`、私有 `public-full/history-1440x900.png` | 是（部分 after 图） |
 | 10 | 备份与恢复 | 备份页 1440×900、390、长文件名 | P6-B/集成 | `gaborsight-lab/docs/images/ui/backup-before-1440.webp`、`backup-after-1440.webp`、`backup-after-390.webp`、`docs/images/visual-audit/18-backup-long-filename-390.webp` | 是（after-1440） |
-| 11 | 视觉科学画廊 | 画廊桌面 1440×900；公网六视口 | 最终集成 `fe5ce38` 品牌资产 | 私有 `screenshots/gallery-1440x900-dpr1-viewport.png`、`public-gallery-*.png`；`docs/images/p6-gallery-1440.webp`、`gaborsight-lab/docs/images/online-demo-home.webp` | 是（桌面首屏） |
+| 11 | 视觉科学画廊 | 画廊桌面 1440×900；公网六视口 | 最终集成 `fe5ce38` 品牌资产 | 私有 `screenshots/gallery-1440x900-dpr1-viewport.png`、`public-gallery-*.png`；`docs/images/p6-gallery-1440.webp`（`gaborsight-lab/docs/images/online-demo-home.webp` 为首页截图，已列在第 3 行） | 是（桌面首屏） |
 | 12 | 三仓品牌封面 | 1280×640 PNG 三张 + 组合预览 | Workspace `fe5ce38` / wt-17 返工 | `docs/branding/social/{science,lab,workspace}.png`、`previews/comparison.webp`；Lab 画廊 asset 同源 | 是三张封面与组合图 |
 | 13 | 手机 390×844 | 首页 390×844 DPR1 长图 | 最终集成 | `gaborsight-lab/docs/images/home/after-390x844-full.webp`；私有 `home-390x844-full.png`；`public-full/home-390x844.png` | 是（私有 390 长图） |
 | 14 | 200% 缩放 | 首页 720×450 DPR2（zoom 200） | P6-A/最终集成 | `gaborsight-lab/docs/images/quality/zoom-200-home.webp`、`zoom-200-single-prompt.webp`、`zoom-200-calibration-confirmed.webp`；公网 `public-full/home-zoom-200.png` | 否（自动检查） |
@@ -301,16 +303,44 @@ python -B tests/quality_all.py --root "$PWD" --stamp "$STAMP" --groups all --par
 
 ### 11.4 赛事与开源评审对照（不虚构评分、采用、奖项、临床）
 
-| 维度/条目 | 已完成与最有力证据 | 不足 | 提升方向 |
+**口径说明（2026-12-30 复核补记）：** 未重新取得可公开引用的现行章程全文。主办方 2026-11-13 官方站点固定源码逐字支持“工程深度与实现强度、技术贡献与攻关、生态增量、开发与验证能力”四个历史维度及当时每项 25 分；当前 12 月公开站点直接展示的是六条验收概述，章程链接匿名访问跳转飞书登录，无法直接确认 12 月章程原文、九项全文或当月评分权重。仓内[申报与验收清单](../../competition/checklist.md)亦注明此前季度权重不作为 12 月硬性规则。因此下表的四个维度按 **2026-11-13 历史口径** 排列并标明日期，正式评分、现行九项口径与通过状态仍未核实；项目内部的“科学性/创新性/工程性/社会价值/可用性”展示角度不是主办方四维。九项逐条证据分别见 [Science 验收矩阵](../../competition/acceptance-matrix-science.md) 与 [Lab 验收矩阵](../../competition/acceptance-matrix-lab.md)。
+
+| 维度（2026-11-13 历史口径，非现行章程确认） | 已完成与最有力证据 | 不足 | 提升方向 |
 | --- | --- | --- | --- |
-| MoonBit 九项：语言与库实现 | Lab MoonBit + Rabbita，Science 0.6.0 独立库；`moon test --deny-warn` 99/99、Science 发布与 CI `52688191281` | P6 主要是前端视觉/静态画廊，非新科学算法 | 下阶段可继续 Science 可复现实验与估计器扩展 |
-| 工具链与构建 | 四端/Windows RC3/WSL、`moon fmt/check/build/info`、`build-site.mbtx` 33 文件、发布脚本测试 | WSL moon RC2 与 registry 缓存需固定 stamp；CI 最终一次重跑待确认 | 保持同提交 CI 与版本化构建证据 |
-| 测试与验证 | 十组质量矩阵 263s 全过、visual audit 0 硬失败、公网 287 请求、single-demo 两档 | advisory 399、真实读屏/实体显示器未测、clear_demo 修复后需 CI 再确认 | 降低 small-target、补真实读屏轨迹、收敛 V-03/V-05 |
-| 文档与可复现 | 三语文档/科学图版/`docs/testing.md`/`releases`/交接与私有证据 | P6-D 基线图与部分前后图未逐张人工读图 | 给关键图补人工审阅记录与可复现命令 |
-| 开源与发布规范 | 0.6.0 Mooncakes 发布、annotated tag/Release、MIT、固定源与 ZIP 摘要、README/品牌 | 三张 Social Preview 尚未由负责人在 GitHub Settings 上传；第三方采用未验证 | 完成设置页上传、补外部消费者示例与反馈 |
-| 赛事四维：科学性 | 合成观察者、Weibull、阶梯与校准、Science 独立验证、P6 不改测量路径 | 无人类数据、非临床、探索性侧翼间距；本页不宣称临床效果 | 保持边界声明，后续做方法学与验证扩展 |
-| 赛事四维：创新性 | 浏览器可复现视觉心理物理实验 + 视觉科学画廊 + 统一设计系统/品牌 | 视觉升级不等于新科学发现；Gallery 是展示层 | 强化“刺激生成—实验—拟合—可视化”闭环示例 |
-| 赛事四维：工程性 | 三仓分层、构建/部署/质量门禁、跨视口与离线静态站点、可独立验收证据 | 历史图表取舍、旧训练页布局与 advisory 待收敛 | 把 warning 分层清理，补可访问性实测 |
-| 赛事四维：社会价值/可用性 | 公开在线体验、本地优先存储、中文界面与文档、低门槛演示/配置/导出 | 未做真实用户研究或临床评估，不虚构使用数据 | 补用户测试与长期可用性证据，保持非医疗声明 |
+| 工程深度与实现强度 | Lab MoonBit + Rabbita 与 Science 0.6.0 独立库；Lab 99/99、release 7/7、build-site 2/2、33 文件静态站点；P6 首页/设计系统/视觉科学画廊/独立视觉审计；三仓 CI 与 Pages 部署 | 恒定刺激法、多阶段步长、拟合不确定度未实现；P6 主要改前端视觉/展示，非新科学算法；历史图表取舍与 advisory 待收敛 | 继续 Science 可复现实验与估计器扩展，分层清理 advisory 与可访问性实测 |
+| 技术贡献与攻关 | 单位/状态类型表达、独立 Python/NumPy 参考、22 个 Z3 目标、4K 局部窗口；校准/恢复/跨标签协调、配置快照、历史/趋势/备份 v1；P6 视觉门禁与品牌返工 | 证明不覆盖浮点/渲染/设备；模拟只描述给定 Weibull 模型；P6 没有外部性能/内存基准 | 补外部同口径对照、性能与环境测量并如实报告 |
+| 生态增量 | Science/Lab 0.6.0 均已发布 Mooncakes（固定源/ZIP 摘要/tag/Release），Lab 是公开包真实下游；两个项目自带消费者在注册表 0.6.0 上 7/7 与 6/6；GitHub Pages 在线 Demo 与画廊可访问 | 尚无外部第三方采用记录；在线站点是发布后 main 的静态站点，与 0.6.0 源码包非逐字节相同；Archive 不重新发布 | 补外部消费者示例、采用证据与反馈；保持内部采用与第三方采用分开 |
+| 开发与验证能力 | 三仓同提交 CI、Windows RC3 与 WSL 隔离无头 Chromium 分工、十组质量矩阵、视觉门禁 0 硬失败、公网完整 `public_demo` 287 请求、失败反例与独立复核记录 | advisory 399、真实读屏与实体显示器/亮度/时序/多窗口物理焦点未测；P6-D 基线与部分前后图未逐张人工读图 | 补人工读图记录、真实读屏轨迹与可复现命令，保持未验边界 |
+
+**九项与发布边界：** 九项按两份验收矩阵逐条核对（官方当前章程原文与最终验收结论待核）。0.6.0 包源与当前主线/Pages 必须区分：Science 发布源 `9687f4c`、当前 main `dc0dd31`；Lab 发布源 `12fa035`、当前 main 与 GitHub Pages 部署 `dc51642`（P6 阶段）；三张 Social Preview 封面已交付到仓库与站内展示，但 GitHub 自定义分享图（Open Graph）目前未上传，未修改仓库设置。
 
 **建议验收顺序：** 1) 核对远端 SHA/CI/Pages 与私有 manifests；2) 复跑 Lab Windows 单测与 `build-site`；3) WSL `clear_demo --combined`、`single-demo`、`quality_all` 与 `visual_audit_gate`；4) 公网 `version.json`/画廊/完整 `public_demo.py` smoke；5) 按 11.2 体验路径与 11.3 十二维度看图、点键盘/深色/390/200%；6) 对照 11.4 与不足清单给反馈；7) 在收到 Orca 反馈前主对话不启动下一阶段、不清理工作树或原始证据。
+
+## 12. P6.1 本地集成结果（2026-12-30，未推、未部署）
+
+按 `GaborSight-P6.1/MAIN.md`，主对话已完成 P6.1 四个交回单的核验/合入与主对话任务，并在本地完成完整回归。**本轮不推送、不部署、不发布、不清理**：`origin/main` 与在线 Pages 仍为 `dc51642a6f02f0f83c5c0793de14243a4c234667`；Lab 本地 `main` 为 `73aa49b2cb973a1695546d815756cfe5d8279db2`（领先 11 个提交），Workspace 本轮文档提交本地未推。记录见 [GS-019](../../../tasks/active/GS-019.md)，私有证据在 `.local/orca-handoff/P61/`（README、inventory、logs、reports、screenshots、manifests）。
+
+### 交回单与本地提交
+
+| 线 | 分支 / worktree（保留） | 交回 SHA | 合入 Lab 本地 main |
+| --- | --- | --- | --- |
+| A 首页/共享页头 | `p6-fix-home` / `.worktrees/p6-fix-home` | `ab2eb0180eb7c31f46d428d0a38b00fcec223ddf` | `7943c36384db7a18c7a1624e8b365ef31d93d021` |
+| B 训练校准 | `p6-fix-session` / `.worktrees/p6-fix-session` | `8c7417e793bfa6e06f6cd18ce2247c71488d04d6` | `04bda154195ce039b4dcedf76f31494413a6b43a` |
+| C 画廊 | `p61-lab-gallery-c` / `.worktrees/p61-lab-gallery-c` | `5f46f86dff12d58c99ed10dee44bf946050b0a66` | `cc083dd5e0f44cb86cc5fb2cf1b8026f4af5c237` |
+| D 构建/门禁 | `p6-fix-gates` / `.worktrees/p6-fix-gates` | `d32e057ff99a40d0178d40ea41e84e824193f3b9` | `5cf58ef0ed08805e2240bb16fd12d13364c57d46` |
+
+主对话自有提交 `f831227027e40e233691f50085556296d8ab0be4`（历史趋势窄屏与配置拒绝焦点/上下界）、`7d469f1241df1827283b0759751530c8aa1d6881`（密集趋势点标签抽稀），最终本地集成提交 `73aa49b2cb973a1695546d815756cfe5d8279db2`（19 文件，+280/−177）。
+
+### 集成要点
+
+- **历史趋势窄屏**：单点图按容器适宽（最大 560px）、图外摘要含精确阈值/单位与数据表入口；多点图横向滚动容器可聚焦并支持 ←/→/Home/End，图外有滚动提示；密集点标签相邻 `<76` 抽稀；阈值表格数值列不拆行。
+- **配置拒绝**：按当前 min/max 实时给出允许范围；`SaveAndOpen` 被拒时聚焦首个错误字段并展开其 details；其它拒绝聚焦 `#config-apply-error`；错误概要为 `ul > li[data-field]`。
+- **B 接线与旧测试适配**：`main.mbt` 接入 `training_task_card`、折叠 `training_links(slot=, current=)`（按当前槽生成链接）、`training_config_panel`、`session_history`（新会话紧凑空态 id `session-empty-state`、导出面板、存储阻断态）与独立 `stop_control`。适配仅按新语义调整选择器/等待，不删除断言：`single-demo.mbtx` 展开详情计数新 UI 10/7（旧构建 8/5）；`triplet-browser.mbtx` 通过折叠训练导航/首页协议组导航、按需显式切槽，并在「退出全屏查看历史与导出」后等待 `#session-result` 取得焦点（B 的异步退出聚焦）；`clear_demo.py` 打开模式时展开目标所在 `details`、按需切槽，并将停止退出焦点轮廓断言改到 `#session-result`。
+- **D 门禁**：`visual_audit_gate.py` 选择器与训练状态检查随新首页/折叠导航/空态更新；修前红线为新脚本基线 107 硬失败/748 advisory（旧脚本 0/399），合入未配套时 40 硬失败/114 advisory，修后 **0 硬失败 / 254 advisory / 329 exceptions**（advisory = small-target 217 + link-wall 37）。
+
+### 验证
+
+- Windows Lab：`moon fmt --check`（含 mbtx 脚本）、`moon check --deny-warn`、`moon build`、`moon test --deny-warn` 105/105、`moon test scripts/build-site.mbtx --target wasm --deny-warn` 4/4。
+- WSL 隔离无头 Chromium：`public_demo.py`（287 请求与历史导航诊断）、`home_fix_browser.py` 6/6、`home_browser.py` 10 项、`training_b_fix.py`、`ui_controls.py`、`gallery_site.py`、`config_browser.py`、`build_site_allowlist.py`、`single-demo.mbtx`、`modes-browser.mbtx`、`triplet-browser.mbtx`、`clear_demo.py --combined`（三视口）、`full_modes.py`、`full_mode_edges.py` 全部通过；`quality_all.py --groups all --parallel 2` 十组全部 exit 0（268.21s）；四项下载复算（单图/模式/三图/清晰演示）exit 0。
+- 实际查看截图：`390/720` 趋势单点与多点、`1440/1920` 配置拒绝（见 `.local/orca-handoff/P61/screenshots/`）。
+- 未验证与限制：真实读屏、实体显示器亮度/时序/物理多窗口焦点、第三方采用、长期训练/临床效果；WSL 本地 `moonx` 使用私有固定 Science 戳，真实 registry stamp 由 CI 执行。等待复核与推送/部署授权；在此之前公开站点仍展示 P6 的 `dc51642`。

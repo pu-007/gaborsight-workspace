@@ -9,7 +9,7 @@
 > MIT、未弃用、`latest_version=0.6.0`，依赖 `pu-007/gaborsight-science@0.6.0` 与 Rabbita `0.18.0`。
 > 独立只读 `verify 0.6.0` 与下载源码构建/预览/单图两档复算通过。
 > 公开在线 Demo：<https://pu-007.github.io/gaborsight-lab/>（GitHub Pages 静态站点，
-> 由发布后 main 构建，最终部署提交 `48de18a`；详见 [Lab 在线 Demo 文档](https://github.com/pu-007/gaborsight-lab/blob/main/docs/pages.md)）。
+> 由发布后 main 构建；P5 发布时部署提交为 `48de18a`，P6 之后当前 main 与 Pages 部署为 `dc51642`，现网以站点 `version.json` 和页脚为准；详见 [Lab 在线 Demo 文档](https://github.com/pu-007/gaborsight-lab/blob/main/docs/pages.md)）。
 > P5 主任务未执行 Release 创建；随后 P5-B 创建 annotated `v0.6.0` 标签与 [GitHub Release](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0)（标签指向本发布源）。文件名保留 `-draft` 兼容既有链接。
 
 ## 版本定位
@@ -47,7 +47,7 @@ Lab `0.6.0` 把 Lab 从单图/多模式演示推进为可完整走通“配置 �
   非适用协议与缺失/非法阈值给出明确原因。结果页 `#contrast-sensitivity`、JSON 四字段与
   CSV 末尾四列；新增「查看 0.5.0 旧会话」只读入口，旧 0.5.0 导出缺少对比敏感度字段可导入，
   0.6.0 导出强制校验。
-- **测试与证据**：JS 单元测试 98 项（含对比敏感度换算/适用范围/导出/备份兼容）；新增跨模式 13 路由、故障恢复、跨标签 11
+- **测试与证据**：JS 单元测试 98 项（含对比敏感度换算/适用范围/导出/备份兼容；该数字对应 `0.6.0` 发布源，发布后 P6 主线当前为 99 项）；新增跨模式 13 路由、故障恢复、跨标签 11
   场景、配置/历史/备份、可访问性、视觉、集成 A–E、完整模式两档视口与边界回归；
   P3 补并发归档、页面卸载竞争、无 Web Locks、丢失存储事件、备份同 ID 冲突与
   隔离原件配额回滚反例；P4 将浏览器与独立 Python 参考升级到 Science 0.6.0 并校验新导出字段。
