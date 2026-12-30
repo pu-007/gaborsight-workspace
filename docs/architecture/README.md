@@ -15,7 +15,7 @@
 
 ![组合架构：Workspace 记录决策与证据；Lab 通过已发布的 Mooncakes 包依赖 Science；Science 提供独立科学计算；Archive 只读历史。](../images/architecture.svg)
 
-*图注：依赖方向为 Lab → 已发布的 Science；Workspace 不参与构建，Archive 只作历史参照。0.6.0 候选接口未发布前，Lab 主线仍只调用 Science 0.5.0。*
+*图注：依赖方向为 Lab → 已发布的 Science；Workspace 不参与构建，Archive 只作历史参照。Science 0.6.0 已发布，Lab 0.6.0 候选通过公开包调用 Science 0.6.0（含 `photometry.contrast_sensitivity`）。*
 
 ## 刺激生成与实验数据流
 

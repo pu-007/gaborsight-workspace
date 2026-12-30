@@ -80,7 +80,7 @@
   表格和示例容易失真；外部使用者不知道公开 API 是否足够完成真实任务。
 - **技术方案：** 以 Quickstart/User Guide/API Reference/Examples Gallery/Methods &
   Validation 五类任务组织英中文文档，建立链接/锚点/图/表格/代码块/翻译对校验；
-  17 场景 benchmark + 内存探针；两个独立消费者模块只通过已发布 `0.5.0` 包构建；
+  17 场景 benchmark + 内存探针；两个独立消费者模块已切到通过已发布 `0.6.0` 包构建（0.5.0 兼容记录保留）；
   heavy 工作流覆盖外部 NumPy/SciPy 和内存套件。
 - **关键实现位置：** `scripts/docs.mbtx`、`docs/translations.tsv`、`docs/topics.md`、
   `validation/benchmark.py`/`benchmark_figures.py`、`validation/memory_suite.py`、
@@ -98,7 +98,7 @@
   复算；性能和内存数字区分进程峰值、V8 堆与理论字节点载荷，不混写成一个“内存”。
 - **尚未解决：** 消费者是项目自带示例，不是第三方采用；外部 SciPy/内存/扩展
   benchmark 在手动 heavy 工作流，不随每次 push；`photometry.contrast_sensitivity`
-  仍是未发布 `0.6.0` 候选接口。
+  已于 2026-12-30 随 `0.6.0` 正式发布并可由公开包调用。
 
 ## 二、Science：技术贡献与攻关（25 分维度）
 
@@ -133,20 +133,18 @@
   `observer`、`fit`；根包保持零外部依赖；通过 Mooncakes 发布并提供中英文文档、
   示例和独立消费者；Lab 作为同一作者的真实下游按版本消费公开包。
 - **关键实现位置：** 各根目录包与 `moon.pkg`、`moon.mod`、`docs/independent-consumers.md`、
-  `consumers/`；Lab `moon.mod` 固定 `pu-007/gaborsight-science@0.5.0`，构建时用
+  `consumers/`；Lab `moon.mod` 固定 `pu-007/gaborsight-science@0.6.0`，构建时用
   `scripts/science-stamp.mbtx` 核对 ZIP SHA-256。
 - **可复跑验证：** 在临时消费者模块执行
-  `moon add pu-007/gaborsight-science@0.5.0` 后运行间距示例；
-  `moonx scripts/release.mbtx verify 0.5.0`（只读回查）；两个 `consumers/` 的
+  `moon add pu-007/gaborsight-science@0.6.0` 后运行间距示例；
+  `moonx scripts/release.mbtx verify 0.6.0`（只读回查）；两个 `consumers/` 的
   `moon test --deny-warn`。
-- **实际结果：** Mooncakes 已按版本发布 `0.1.0`→`0.5.0`；Lab `0.5.0` 通过公开包运行
-  五种模式并保留旧版本只读入口；`0.6.0` 候选四端 139/139，消费者在已发布 `0.5.0`
-  和候选源码 workspace 均构建/测试通过；P3 干净环境复验注册表来源戳为
-  `44739b47…fa869`。
+- **实际结果：** Mooncakes 已按版本发布 `0.1.0`→`0.6.0`（0.6.0 于 2026-12-30 发布，源提交 `9687f4c`，ZIP SHA-256 `3d93a390…64ffc`，362 文件；独立 verify 与全新消费者安装通过）；Lab `0.5.0` 通过公开包运行
+  五种模式并保留旧版本只读入口，Lab `0.6.0` 候选已升级到注册表 `0.6.0` 并调用 `photometry.contrast_sensitivity`；
+  Science `0.6.0` 四端 139/139，两个消费者在注册表 `0.6.0` 上分别 7/7 与 6/6；WSL 独立来源戳复验 `3d93a390…64ffc`。
 - **相对已有方案增加：** 提供的是可被其他 MoonBit 程序按需导入的库接口，不是只能
   在 Lab 内运行的一段页面代码；中英文文档、示例和两个独立消费者降低接入成本。
-- **尚未解决：** 尚无外部第三方采用记录；`0.6.0` 尚未发布；Lab 主线仍依赖
-  `0.5.0`；`photometry.contrast_sensitivity` 等候选接口不能通过已发布包调用。
+- **尚未解决：** 尚无外部第三方采用记录；Science `0.6.0` 已发布，但 Lab `0.6.0` 候选尚未发布（Lab Mooncakes 最新仍为 `0.5.0`），需单独授权。
 
 ## 四、Science：开发与验证能力（25 分维度）
 
@@ -304,7 +302,7 @@
 
 - **具体问题：** 一个库如果只有自测而没有真实应用消费，很难知道接口是否足够；
   MoonBit 生态也缺少带校准、恢复、持久化和可访问性证据的完整 Web 应用样本。
-- **技术方案：** Lab 通过 Mooncakes 依赖 Science `0.5.0`，用来源戳核对实际 ZIP；
+- **技术方案：** Lab 通过 Mooncakes 依赖 Science `0.6.0`，用来源戳核对实际 ZIP；
   只通过公开 API 调用几何、刺激、阶梯、拥挤/移图协议；保留旧会话只读入口和
   版本迁移；把配置、历史、备份、跨标签桥接拆为同包模块和独立测试；文档给出
   从构建、无头回归到下载复算的完整路径。
@@ -314,10 +312,10 @@
 - **可复跑验证：** `MOON_WORK=off moonx scripts/science-stamp.mbtx check-registry "$PWD" stamp.json`；
   干净环境 `moon update && moon check --deny-warn && moon test --deny-warn && moon build`；
   `python -B tests/quality_all.py ... --groups all`；发布脚本 `check`（不上传）。
-- **实际结果：** 干净克隆解析注册表 Science `0.5.0`，ZIP SHA-256 为
-  `44739b47b25f5a021ca83d9e1c8a21d313e17820ea76297964e2ee13eadfa869`；JS 93 项
-  测试通过；P2/P3 质量组覆盖跨模式 13 路由、配置/历史/备份、跨标签 11 场景、
-  可访问性/视觉/恢复；本地发布检查候选 ZIP 通过（见 P3 记录）。
+- **实际结果：** P4 在 WSL 隔离环境解析注册表 Science `0.6.0`，ZIP SHA-256 为
+  `3d93a390fec88943ae62afce25046cdbdcfb6a5d40a143d06a079dd14ca64ffc`（362 文件）；JS 98 项
+  测试通过；质量组覆盖跨模式 13 路由、配置/历史/备份、跨标签 11 场景、
+  可访问性/视觉/恢复，并复跑单图/三图/移图/清晰图像下载与对比敏感度字段；本地发布检查候选 ZIP 通过（206 文件、4,368,601 字节、SHA-256 `76d2a757…`，见 P4 记录）。
 - **相对已有方案增加：** Lab 既是实际应用，也是可阅读的 Rabbita 工程范例：展示
   如何划分纯状态、浏览器适配器、持久化冲突和可验证恢复，而不是把逻辑堆在组件里。
 - **尚未解决：** 是同一作者的下游，不等同外部第三方采用；站点未部署、候选未发布；
@@ -351,8 +349,7 @@
 
 ## 五、Lab：验证与发布边界（补充）
 
-P3 的实验室干净环境结果：从 GitHub 固定提交克隆、不配置源码 workspace、全新
-Moon 主目录解析注册表依赖；`moon check`、`moon build`、`moon test`（93 项）、
-`science-stamp` 来源校验、预览和质量组通过。跨标签浏览器证据限同一个隔离
+P4 的 WSL 隔离环境结果：解析注册表 Science `0.6.0`（`3d93a390…64ffc`）；
+`moon check`、`moon build`、`moon test`（98 项）、`science-stamp` 来源校验、预览、质量十组、单图/三图/移图/清晰图像/完整模式浏览器回归与独立复算通过；发布检查候选 ZIP 206 文件、4,368,601 字节、SHA-256 `76d2a757…`，但 Lab `0.6.0` 尚未发布。跨标签浏览器证据限同一个隔离
 Chromium 上下文；AX 报告明确 `screen_reader: NOT RUN`；所有夹具和截图为合成
 数据。任何正式发布或部署都需负责人另行授权，候选 ZIP 检查不等于已发布。

@@ -25,7 +25,7 @@ SHA 和工作树状态。任何命令若因环境或网络失败，立即切换�
 
 打开 [Workspace README](../../README.md) 或[架构图](../images/architecture.svg)，
 用一句话说明：Science 是独立心理物理库，Lab 是 MoonBit + Rabbita 浏览器应用，
-Workspace 记录证据；当前已发布最新为 `0.5.0`，主线是未发布的 `0.6.0` 候选。
+Workspace 记录证据；Science `0.6.0` 已于 2026-12-30 发布，Lab 最新发布仍为 `0.5.0`，主线是依赖 Science `0.6.0` 的未发布 `0.6.0` 候选。
 
 可展示：`repositories.tsv`、Lab 的五模式表、[验收矩阵](acceptance-matrix-science.md)。
 
@@ -166,7 +166,7 @@ SciPy 管线缺少示例输入、内存探针名称与 Linux 产物不符（已�
 moon test --deny-warn
 ```
 
-预期各自通过 7 项和 6 项单元测试；它们依赖已发布 `0.5.0` 包，不导入 Lab、浏览器
+预期各自通过 7 项和 6 项单元测试；它们已切到已发布 `0.6.0` 包（历史 `0.5.0` 验证记录保留），不导入 Lab、浏览器
 或私有源码。强调这是项目自带的消费者示例，不是第三方采用；它证明公开 API 能
 离开主仓单独构建和运行。证据见
 [Science 独立消费者](https://github.com/pu-007/gaborsight-science/blob/main/docs/independent-consumers.md)。
@@ -174,6 +174,6 @@ moon test --deny-warn
 ## 结束口播
 
 “这就是 GaborSight：一个可独立核对、跨四端运行的 MoonBit 心理物理库，加一个能
-真实完成五种训练和长期记录流程的浏览器应用。当前 `0.5.0` 已发布，`0.6.0` 在
-主线候选，代码、失败反例和复跑证据都在三个公开仓库里。”不要把候选说成已发布，
+真实完成五种训练和长期记录流程的浏览器应用。Science `0.6.0` 已发布，Lab `0.5.0` 已发布、`0.6.0` 在
+主线候选并依赖 Science `0.6.0`，代码、失败反例和复跑证据都在三个公开仓库里。”不要把候选说成已发布，
 也不要声称临床有效性或第三方采用。

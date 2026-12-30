@@ -22,7 +22,7 @@
 
   <line x1="360" y1="322" x2="360" y2="364" stroke="#0072b2" stroke-width="3"/>
   <polygon points="352,358 368,358 360,372" fill="#0072b2"/>
-  <text x="360" y="347" font-size="13" font-weight="600" fill="#0072b2" text-anchor="middle">Mooncakes 发布包依赖：Lab → Science（当前 0.5.0）</text>
+  <text x="360" y="347" font-size="13" font-weight="600" fill="#0072b2" text-anchor="middle">Mooncakes 发布包依赖：Lab 0.6.0 候选 → Science 0.6.0（已发布）</text>
 
   <rect x="40" y="376" width="456" height="160" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
   <text x="60" y="406" font-size="17" font-weight="700" fill="#111827">Science · 可独立使用的心理物理库</text>
@@ -40,5 +40,5 @@
   <text x="526" y="496" font-size="12" fill="#374151">不恢复未授权素材</text>
   <text x="526" y="518" font-size="12" fill="#6b7280">不作为正确性基准</text>
 
-  <text x="40" y="566" font-size="12" fill="#6b7280">注：0.6.0 候选的新接口尚未发布，Lab 主线仍只调用已发布的 Science 0.5.0；详见发布记录与证据导航。</text>
+  <text x="40" y="566" font-size="12" fill="#6b7280">注：Science 0.6.0 已发布，Lab 0.6.0 候选已升级到该版本并调用 contrast_sensitivity；Lab 0.6.0 尚未发布，详见发布记录与证据导航。</text>
 </svg>
