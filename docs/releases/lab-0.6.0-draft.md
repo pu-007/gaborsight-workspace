@@ -1,11 +1,16 @@
-# GaborSight Lab 0.6.0 发布说明（候选草稿）
+# GaborSight Lab 0.6.0 发布说明
 
-> **状态：候选草稿，尚未发布。** Lab Mooncakes 最新版本仍为 `0.5.0`；本文件不是
-> 已发布公告，不代表已执行 dry-run、publish、创建 GitHub Release 或部署站点。
-> Science `0.6.0` 已于 2026-12-30 正式发布，Lab `0.6.0` 候选已升级到注册表 Science `0.6.0`
-> 并接入对比敏感度；Lab 正式发布必须获得维护者对版本和完整提交 SHA 的明确授权，并按
-> [Lab 发布手册](https://github.com/pu-007/gaborsight-lab/blob/main/docs/release.md)
-> 与 Workspace 发布记录执行。
+> **状态：已于 2026-12-30 正式发布到 Mooncakes。** [pu-007/gaborsight-lab@0.6.0](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.0)
+> 由发布源提交 `12fa03529962718606214f534bcd47a3a263fad4`（同提交 CI
+> [52678934533](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934533) 与 quality
+> [52678934499](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934499)）发布，
+> 注册表 `created_at` 为 `2026-12-30T05:08:54.771532+00:00`，206 个文件、压缩 4,371,898 字节、
+> 解压 6,240,865 字节、SHA-256 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`，
+> MIT、未弃用、`latest_version=0.6.0`，依赖 `pu-007/gaborsight-science@0.6.0` 与 Rabbita `0.18.0`。
+> 独立只读 `verify 0.6.0` 与下载源码构建/预览/单图两档复算通过。
+> 公开在线 Demo：<https://pu-007.github.io/gaborsight-lab/>（GitHub Pages 静态站点，
+> 由发布后 main 构建，最终部署提交 `48de18a`；详见 [Lab 在线 Demo 文档](https://github.com/pu-007/gaborsight-lab/blob/main/docs/pages.md)）。
+> 未创建 GitHub Release 或 Git 标签。文件名保留 `-draft` 兼容既有链接。
 
 ## 版本定位
 
@@ -54,8 +59,9 @@ Lab `0.6.0` 把 Lab 从单图/多模式演示推进为可完整走通“配置 �
   四个 `contrast_sensitivity*` 字段允许缺省，当前 0.6.0 导出强制校验。
 - 默认标准配置保持原存储键和导出字段；自定义/非默认配置追加 `config_snapshot`
   与 `:cfg:` 键。导入只读记录不写入实时训练槽位。
-- 当前候选已依赖已发布的 Science `0.6.0`，来源戳与 JS/浏览器/质量矩阵复验已完成；
-  Lab `0.6.0` 尚未发布到 Mooncakes，需维护者另行授权 dry-run/publish。
+- `0.6.0` 已按固定脚本发布到 Mooncakes（发布源 `12fa035`，注册表摘要 `4dcd82a0…`），
+  依赖已发布 Science `0.6.0`，来源戳与 JS/浏览器/质量矩阵/独立 verify 复验完成；
+  发布后 main 追加 GitHub Pages 与文档改动，不与源码包逐字节相同。
 
 ## 性能、验证与检查依据
 
@@ -69,9 +75,17 @@ Lab `0.6.0` 把 Lab 从单图/多模式演示推进为可完整走通“配置 �
   `result` 精确相等断言不再成立；`12fa035` 将 `science-upgrade`、`legacy_registry`、
   `recompute-single-demo` 改为保留原结果字段并显式核对新增四字段（`clear_demo` 历史三图路径同步），
   重新通过同一提交 CI。
-- 本地发布检查 `moonx scripts/release.mbtx check`（不上传、不发布）通过，实际
-  候选 ZIP 为 206 个文件、4,368,601 字节、解压 6,235,182 字节、SHA-256
-  `76d2a757aaa212b9f6fa27041e82f04d7cceea405a7ff2a898ce6a9031cfc053`；内容为
+- 本地发布检查 `moonx scripts/release.mbtx check` 通过：Windows 工作树候选 ZIP 为
+  206 个文件、4,368,601 字节、解压 6,235,182 字节、SHA-256
+  `76d2a757aaa212b9f6fa27041e82f04d7cceea405a7ff2a898ce6a9031cfc053`；Linux 发布用
+  `git archive` 取固定提交，`AGENT.md` 符号链接解引用为 `AGENTS.md` 内容（5,692 字节），
+  其余 205 文件逐字节一致，注册表发布包为 206 文件、压缩 4,371,898 字节、解压 6,240,865 字节、
+  SHA-256 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`。
+  发布前 check 通过，dry-run 返回 HTTP 202，publish 预检 202/正式 200 并回查一致；独立
+  verify 在全新 Moon home（无登录、`MOON_WORK=off`）通过，下载源码构建 `web.js` 3,411,260
+  字节，`science-stamp check-registry`、`preview.py`、两档 `single-demo` 与
+  `recompute_single_session.py --mutations` 通过（a 槽阈值 0.282843、对比敏感度 3.535534；
+  b 槽 `threshold_missing`；每档拒绝 39 session + 192 calibration 篡改）。内容为
   `cmd/web/`、`docs/`、`scripts/`、`tests/` 与根入口/样式/许可文件，不含
   `_build/`、缓存、临时日志或个人路径；包含新增的 `cmd/web/contrast_sensitivity.mbt`、
   `cmd/web/contrast_sensitivity_wbtest.mbt` 与 `tests/contrast_reference.py`。
@@ -82,7 +96,7 @@ Lab `0.6.0` 把 Lab 从单图/多模式演示推进为可完整走通“配置 �
 
 ## 安装与运行
 
-正式发布后的源码包安装与本地构建：
+已发布的源码包安装与本地构建：
 
 ```sh
 moon add pu-007/gaborsight-lab@0.6.0
@@ -91,9 +105,12 @@ moon build
 python3 -m http.server 4178 --bind 127.0.0.1
 ```
 
-当前未发布时请按[仓库 README](https://github.com/pu-007/gaborsight-lab#本地运行)
-克隆源码运行。Mooncakes 分发源码、文档与回归脚本；部署 Web 站点需要另行组装
-静态入口、样式、构建产物和第三方许可，当前没有部署站点。
+也可直接打开[在线 Demo](https://pu-007.github.io/gaborsight-lab/)（GitHub Pages 静态站点，
+首页有首次使用说明、版本页脚与部署提交；数据只保存在当前浏览器本地）。在线站点由
+`.github/workflows/pages.yml` 在检查、测试与 `/gaborsight-lab/` 子路径浏览器验证通过后部署，
+静态入口/编译 JS/样式/第三方许可/版本信息由 `scripts/build-site.mbtx` 打包；它由发布后
+main 构建，含首页引导与站点脚本，**不与 Mooncakes 0.6.0 源码包逐字节相同**，实际部署版本
+以站点 `version.json` 和页脚为准。详见 [在线 Demo 与 GitHub Pages](https://github.com/pu-007/gaborsight-lab/blob/main/docs/pages.md)。
 
 ## 已知限制
 
@@ -104,4 +121,6 @@ python3 -m http.server 4178 --bind 127.0.0.1
   多窗口焦点、实际亮度/发光时序、真实读屏、真实用户长期训练数据和外部第三方
   采用未验证。
 - 仅 localStorage 单浏览器配置，无加密/云同步；导入是整文件校验与逆序回滚，
-  不是大规模数据库事务；候选尚未发布，也未部署。
+  不是大规模数据库事务。在线 Demo 为静态站点；GitHub Pages 可能保留访问日志，同一
+  `github.io` 账号项目共享 origin，localStorage 不是敏感数据的安全隔离边界；应用不收集
+  真实身份信息，页面提示不要保存敏感个人数据。未创建 GitHub Release 或 Git 标签。

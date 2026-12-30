@@ -7,6 +7,12 @@
 有效性。Science 与 Lab 是两个独立申报项目，下面的贡献分开整理；每条都写出可复跑
 入口和未解决限制。
 
+> **2026-12-30 P5 更新：** Science `0.6.0` 与 Lab `0.6.0` 均已正式发布（Lab 发布源
+> `12fa035`，注册表 206 文件、SHA-256 `4dcd82a0…`）；Lab 在线 Demo 已部署 GitHub Pages：
+> <https://pu-007.github.io/gaborsight-lab/>（自动构建/部署门禁、公网 HTTPS 验证、首页
+> 首次使用说明与版本页脚）。下方保留各阶段的方法、数值与限制；Lab 发布与在线 Demo
+> 细节见 [GS-017](../../tasks/active/GS-017.md)。
+
 ## 一、Science：工程深度与实现强度（25 分维度）
 
 ### S1. 单位、误差和抽象类型进入库边界
@@ -139,12 +145,13 @@
   `moon add pu-007/gaborsight-science@0.6.0` 后运行间距示例；
   `moonx scripts/release.mbtx verify 0.6.0`（只读回查）；两个 `consumers/` 的
   `moon test --deny-warn`。
-- **实际结果：** Mooncakes 已按版本发布 `0.1.0`→`0.6.0`（0.6.0 于 2026-12-30 发布，源提交 `9687f4c`，ZIP SHA-256 `3d93a390…64ffc`，362 文件；独立 verify 与全新消费者安装通过）；Lab `0.5.0` 通过公开包运行
-  五种模式并保留旧版本只读入口，Lab `0.6.0` 候选已升级到注册表 `0.6.0` 并调用 `photometry.contrast_sensitivity`；
+- **实际结果：** Mooncakes 已按版本发布 `0.1.0`→`0.6.0`（Science 0.6.0 源提交 `9687f4c`，ZIP SHA-256 `3d93a390…64ffc`，362 文件；Lab 0.6.0 源提交 `12fa035`，206 文件、SHA-256 `4dcd82a0…`；均独立 verify 与全新消费者安装通过）；
+  已发布 Lab `0.6.0` 通过公开包运行五种模式、保留旧版本只读入口，并调用 `photometry.contrast_sensitivity`；
+  在线 Demo <https://pu-007.github.io/gaborsight-lab/> 已部署 GitHub Pages 并通过公网浏览器验证；
   Science `0.6.0` 四端 139/139，两个消费者在注册表 `0.6.0` 上分别 7/7 与 6/6；WSL 独立来源戳复验 `3d93a390…64ffc`。
 - **相对已有方案增加：** 提供的是可被其他 MoonBit 程序按需导入的库接口，不是只能
   在 Lab 内运行的一段页面代码；中英文文档、示例和两个独立消费者降低接入成本。
-- **尚未解决：** 尚无外部第三方采用记录；Science `0.6.0` 已发布，但 Lab `0.6.0` 候选尚未发布（Lab Mooncakes 最新仍为 `0.5.0`），需单独授权。
+- **尚未解决：** 尚无外部第三方采用记录；Science 与 Lab `0.6.0` 已发布，在线 Demo 已部署，但真实第三方采用与实体显示器/临床验证仍需独立用户和实测；在线 Demo 为静态站点，不与源码包逐字节相同。
 
 ## 四、Science：开发与验证能力（25 分维度）
 
@@ -349,7 +356,6 @@
 
 ## 五、Lab：验证与发布边界（补充）
 
-P4 的 WSL 隔离环境结果：解析注册表 Science `0.6.0`（`3d93a390…64ffc`）；
-`moon check`、`moon build`、`moon test`（98 项）、`science-stamp` 来源校验、预览、质量十组、单图/三图/移图/清晰图像/完整模式浏览器回归与独立复算通过；发布检查候选 ZIP 206 文件、4,368,601 字节、SHA-256 `76d2a757…`，但 Lab `0.6.0` 尚未发布。跨标签浏览器证据限同一个隔离
+P5 的 WSL 隔离环境结果：Lab `0.6.0` 已从授权源提交 `12fa035` 发布（206 文件、压缩 4,371,898 字节、SHA-256 `4dcd82a0…`、`created_at` `2026-12-30T05:08:54Z`、依赖 Science `0.6.0`），独立 verify 在全新 Moon home 通过，下载源码构建 `web.js` 3,411,260 字节，`science-stamp check-registry`、`preview.py`、两档 `single-demo` 与独立复算/篡改拒绝通过。GitHub Pages 在线 Demo 已部署至 <https://pu-007.github.io/gaborsight-lab/>（`build_type=workflow`、build/deploy 权限分离、main SHA 门禁、10 文件静态 allowlist、本地子路径/公网 HTTPS 完整浏览器回归；205 请求同源 GET、无上传；截图实际查看）。P4 的 JS 98/98、质量十组、十组质量矩阵、旧版本兼容与独立复算记录保留。跨标签浏览器证据限同一个隔离
 Chromium 上下文；AX 报告明确 `screen_reader: NOT RUN`；所有夹具和截图为合成
-数据。任何正式发布或部署都需负责人另行授权，候选 ZIP 检查不等于已发布。
+数据。GitHub Pages 可能保留访问日志，同一 github.io 账号项目共享 origin；未创建 GitHub Release/标签，未改权限/可见性。

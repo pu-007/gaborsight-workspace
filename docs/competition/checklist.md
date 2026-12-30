@@ -52,6 +52,6 @@
 
 ## 下一阶段验收矩阵 · 2026-12-29
 
-分别为两个项目建立可逐项核对的验收矩阵：[Science](acceptance-matrix-science.md) · [Lab](acceptance-matrix-lab.md)。每个矩阵记录阶段三九项标准与季度四项维度的当前状态、已有证据、对应提交、复现命令、公开链接、仍存问题、解决办法和验收条件。P4（2026-12-30）Science `0.6.0` 已按授权正式发布并独立 verify；Lab Mooncakes 最新仍为 `0.5.0`，Lab `0.6.0` 候选已升级到注册表 Science `0.6.0` 并接入对比敏感度，Lab 发布待负责人授权且未执行 Lab dry-run/publish。
+分别为两个项目建立可逐项核对的验收矩阵：[Science](acceptance-matrix-science.md) · [Lab](acceptance-matrix-lab.md)。每个矩阵记录阶段三九项标准与季度四项维度的当前状态、已有证据、对应提交、复现命令、公开链接、仍存问题、解决办法和验收条件。P4（2026-12-30）Science `0.6.0` 已按授权正式发布并独立 verify；P5（2026-12-30）Lab `0.6.0` 已从授权固定源 `12fa035` 正式发布（注册表 206 文件、压缩 4,371,898 字节、SHA-256 `4dcd82a0…`），并启用/部署 GitHub Pages 在线 Demo：<https://pu-007.github.io/gaborsight-lab/>（`build_type=workflow`、自动构建部署与公网验证）；三仓 About/Website/Topics/README 已更新，旧工作树已按规范安全清理。未创建 GitHub Release 或标签，未提交赛事终验/获奖申请。[P5 记录](../../tasks/active/GS-017.md)。
 
 季度评审可参考此前公布的四项维度整理证据。工程深度看可用流程，技术贡献看科学设计与 MoonBit 实现，生态增量看独立复用，验证能力看失败反例、修正和自动化结果。先前季度的权重不作为 12 月硬性规则。

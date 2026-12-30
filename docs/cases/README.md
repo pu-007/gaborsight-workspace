@@ -74,14 +74,14 @@
 ## 案例 5 发布包与源码依赖的区别
 
 - **实际背景**：早期 Lab 与 Science 在隔离工作区用本地路径组合（源码预演）；正式交付要求 Lab 通过 Mooncakes 依赖已发布 Science。两者解析上下文不同：本地工作区成员、Git 源码树和注册表压缩包不是同一个交付物。[发布记录](../engineering/release.md) · [区分正式安装和源码预演](../../tasks/active/GS-012.md#区分正式安装和源码预演)
-- **观察到的现象**：发布前注册表查询与 `moon add ... --dry-run` 找不到包，源码预演却可以运行；源码预演没有对应的 Lab 提交或 CI，只能说明库接口方向可行。正式发布后，Lab 从 `dc345df` 起依赖 Science `0.1.0`，再依次升级至 `0.2.0`–`0.5.0`。候选附件曾漏掉共享定义导致无法单独编译，报告测试数 83 与复核实测 82 也不一致；早期 0.1.0 包内 167 条本地链接在源码可读、解包后为 165/167，因为工作流文件不在包内。P3 时点 `contrast_sensitivity` 是 `0.6.0` 候选 API，在已发布 `0.5.0` 上调用会得到 `E4021`，Lab `0.6.0` 候选只调用已发布 `0.5.0` 公开 API；P4 起 Science `0.6.0` 已发布，Lab `0.6.0` 候选升级到该版本并调用 `contrast_sensitivity`。
+- **观察到的现象**：发布前注册表查询与 `moon add ... --dry-run` 找不到包，源码预演却可以运行；源码预演没有对应的 Lab 提交或 CI，只能说明库接口方向可行。正式发布后，Lab 从 `dc345df` 起依赖 Science `0.1.0`，再依次升级至 `0.2.0`–`0.5.0`。候选附件曾漏掉共享定义导致无法单独编译，报告测试数 83 与复核实测 82 也不一致；早期 0.1.0 包内 167 条本地链接在源码可读、解包后为 165/167，因为工作流文件不在包内。P3 时点 `contrast_sensitivity` 是 `0.6.0` 候选 API，在已发布 `0.5.0` 上调用会得到 `E4021`，当时 Lab 只调用已发布 `0.5.0` 公开 API；P4 起 Science `0.6.0` 已发布，Lab `0.6.0` 升级到该版本并调用 `contrast_sensitivity`；P5 起 Lab `0.6.0` 也已正式发布并部署在线 Demo。
 - **最小反例**：在只安装 `pu-007/gaborsight-science@0.5.0` 的空消费者中调用 `0.6.0` 候选的 `contrast_sensitivity`，得到 `E4021`；或在临时工作区用本地路径构建通过，再换成注册表版本构建失败/行为不同。预期是“发布包没有的 API 明确不可用”，而不是依赖本地源码偷偷存在。
 - **为什么原有测试没有发现**：仓库内 CI 在同一个工作树解析本地源码，不会自动覆盖注册表 ZIP 的内容与依赖解析；候选附件不是完整可编译提交；只在提交里跑测试会遗漏包边界和文档链接差异。
 - **根因**：依赖解析来源与构建产物边界没有被显式记录和验证；版本号、候选 API 与已发布 API、源码预演与正式安装混为一谈。
 - **修复**：两仓使用独立发布脚本与离线回归；发布后回查 `moon view`、摘要与文件数，在空消费者安装并运行示例或独立构建 `web.js`。Lab 构建记录实际解析的版本、方式和 ZIP SHA-256（`scripts/science-stamp.mbtx`），存储键带 `:registry:<SHA>` 来源戳，旧 `0.1.0`–`0.4.0` 记录保留只读入口。文档在 README/Quickstart/API 中标明 `contrast_sensitivity` 仅属 `0.6.0` 候选。
 - **防止回归的方式**：`moonx scripts/release.mbtx check` 检查候选清单；`verify <版本>` 在临时消费者安装并核对；Science CI 检查打包与发布脚本离线测试；Lab CI 运行来源戳核验与 `tests/legacy_registry.mbtx` 等旧记录兼容测试；本仓记录每次发布源提交、文件数、SHA-256 与同提交 CI。[发布手册](../engineering/release.md#固定脚本)
 - **可以独立运行的证据**：Science 根 `moonx validation/...` 与 `moon run examples/spacing`（发布包验证示例见 [首次发布](../engineering/release.md#首次发布)）；在空目录执行 `moon add pu-007/gaborsight-science@0.6.0` 后运行官方示例，或查看 `moonx scripts/release.mbtx verify 0.6.0` 的公开记录（0.5.0 历史记录保留）。Lab 侧在干净克隆运行 `MOON_WORK=off moonx scripts/science-stamp.mbtx check-registry "$PWD" "$stamp"` 与 `tests/legacy_registry.mbtx`，复跑说明见 [Lab 测试指南](https://github.com/pu-007/gaborsight-lab/blob/17271d44d1eca7e8c30133022195ef3247182ad2/docs/testing.md)。
-- **仍然存在的限制**：Lab 是本项目内部下游，不是外部第三方采用；P3 时点两仓 `0.6.0` 候选尚未发布；P4（2026-12-30）起 Science `0.6.0` 已正式发布，Lab `0.6.0` 候选已依赖注册表 Science `0.6.0`，但 Lab 发布仍需负责人授权；离线环境无法证明注册表后续可用性。
+- **仍然存在的限制**：Lab 是本项目内部下游，不是外部第三方采用；P3 时点两仓 `0.6.0` 候选尚未发布；P4（2026-12-30）起 Science `0.6.0` 已正式发布，P5 又正式发布 Lab `0.6.0`（发布源 `12fa035`，依赖注册表 Science `0.6.0`）并部署 GitHub Pages 在线 Demo；离线环境无法证明注册表后续可用性或第三方采用。
 
 ## 案例 6 完整实验备用文案与配置不一致
 
@@ -142,7 +142,7 @@
 - **最小反例**：固定一个种子与观察者配置，让短协议在 200 次模拟中出现无法估计（或 RMSE 偏大）的种子；用独立 Python 重放该种子的逐试次轨迹与停止原因，验证差异不是随机噪声或事后筛选。基线短配置的 42 个未估计种子就是完整分母中的真实失败样本。
 - **为什么原有测试没有发现**：单元测试检查单步转移、边界拒绝、几何/线性配置和确定性，不检查跨种子、跨观察者的估计率与误差；四题演示只要求流程能走通，原本并不声称能测量；之前的文档也没有把“能停止/能估计”与“估计可靠”分开。
 - **根因**：这是测量方案的设计限制，不是单一代码缺陷：少试次、少反转和粗步长在有限范围内会同时影响成功率、偏差与方差；侧翼间距较小时包络/载波叠加与三下一上的单调假设冲突，高对比度边界或越界阈值也会造成偏差。把演示协议当作测量方案会高估其可靠性。
-- **处理与修正**：保持短配置用于演示/流程，不把它宣传为可靠测量；新增稳健性示例、独立 Python 重放与 SVG 图，明确记录分母、失败种子和目标点；在 Lab 结果页与文档把自适应侧翼间距标为探索性估计，保存的协议 ID 与记录不变；用外部 SciPy 1.18.1 L-BFGS-B 在同一 Weibull 似然上独立对照（logL 差 `2.94e-12`、阈值差 `9.62e-8`、斜率差 `1.6e-6`），但把它作为可选复核；P3 时点对比敏感度 `1/C` 仅作为 `0.6.0` 候选 API 文档化，未在依赖 `0.5.0` 的 Lab 中提前调用；P4 起 Science `0.6.0` 已发布，Lab `0.6.0` 候选已通过公开 API 接入。
+- **处理与修正**：保持短配置用于演示/流程，不把它宣传为可靠测量；新增稳健性示例、独立 Python 重放与 SVG 图，明确记录分母、失败种子和目标点；在 Lab 结果页与文档把自适应侧翼间距标为探索性估计，保存的协议 ID 与记录不变；用外部 SciPy 1.18.1 L-BFGS-B 在同一 Weibull 似然上独立对照（logL 差 `2.94e-12`、阈值差 `9.62e-8`、斜率差 `1.6e-6`），但把它作为可选复核；P3 时点对比敏感度 `1/C` 仅作为 `0.6.0` 候选 API 文档化，未在依赖 `0.5.0` 的 Lab 中提前调用；P4 起 Science `0.6.0` 已发布，P5 起 Lab `0.6.0` 已发布并通过公开 API 接入对比敏感度展示/导出。
 - **防止回归的方式**：`examples/staircase_robustness` 与独立 Python 校验进入 CI；`examples/psychometric` 固定 7 个模拟试次、192 条观测与拟合阈值约 0.476011 的复算；`validation/lateral_masking.py` 与 `docs/lateral-masking.md` 固定计算支持重叠/相位翻转；Lab 文案与结果提示保留探索性标签；文档明确模拟仅描述给定模型，不是人体或临床证据。
 - **可以独立运行的证据**：Science 根运行 `moon run examples/staircase_robustness --target js | python3 validation/staircase_robustness.py`、`moon run examples/psychometric --target js | python3 validation/psychometric.py`；图由 `validation/staircase_robustness_figure.py` 从实际输出生成；固定提交 `ddcf32b` 的 CI `52537814982` 成功，数据与图源见 [Science 示例文档](https://github.com/pu-007/gaborsight-science/blob/ddcf32b159a00c14213122f7a21757ea053fb902/docs/examples.md) 与本仓副本（仅统一行尾为 LF）。
-- **仍然存在的限制**：模拟只描述所设定的 Weibull 观察者与固定种子集合，不能推断真实人群、训练效果或临床有效性；外部 SciPy 只核对同一似然，未与 PsychoPy/Psychtoolbox 做同口径运行对照，也未测时序；P3 时点 Lab `0.6.0` 候选仍依赖已发布 Science `0.5.0` 且未接入对比敏感度；P4 起已升级到 Science `0.6.0` 并通过公开 API 接入对比敏感度展示/导出；拟合置信区间/不确定度仍属未实现范围。
+- **仍然存在的限制**：模拟只描述所设定的 Weibull 观察者与固定种子集合，不能推断真实人群、训练效果或临床有效性；外部 SciPy 只核对同一似然，未与 PsychoPy/Psychtoolbox 做同口径运行对照，也未测时序；P3 时点 Lab `0.6.0` 候选仍依赖已发布 Science `0.5.0` 且未接入对比敏感度；P4 起已升级到 Science `0.6.0` 并通过公开 API 接入对比敏感度展示/导出，P5 起 Lab `0.6.0` 已发布并在 GitHub Pages 提供在线 Demo；拟合置信区间/不确定度仍属未实现范围。

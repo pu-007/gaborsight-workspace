@@ -56,7 +56,7 @@ moonx scripts/release.mbtx verify VERSION
 
 ## 版本计划
 
-下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`，Lab `b53ca07` 已接入并在同提交 CI 中通过五模式浏览器回归；Science `0.3.0` 已发布确定性阶梯会话与阈值估计，Lab `77917bc` 已接入并通过反馈 02 复测与同提交 CI，Lab `0.3.0` 已发布（`2d651a6`）。Science `0.4.0` 已发布 `crowding` 与 `moving_gabor` 协议包，Lab `25ddfb8` 已接入并发布 `0.4.0`（`25ddfb8`）。Science `0.5.0` 已发布线性阶梯步长域、确定性模拟观察者与 Weibull 拟合，Lab `6a0af3a` 已接入并发布 `0.5.0`（`6a0af3a`），补齐移图/拥挤阈值估计、拥挤方向识别独立协议、焦点裁切修复与截图清单自动登记。P4 已于 2026-12-30 发布 Science `0.6.0`（源提交 `9687f4c`，ZIP SHA-256 `3d93a390…64ffc`），Lab `0.6.0` 候选 `12fa035` 已升级到注册表 Science `0.6.0` 并接入对比敏感度，Lab 正式发布待授权。后续按[阶段目标](../../GOALS.md#后续规划)推进。[P4 复验](../../tasks/active/GS-016.md)。
+下表随已发布版本更新。Science `0.2.0` 已发布多目标布局与 `ContrastPair`，Lab `b53ca07` 已接入并在同提交 CI 中通过五模式浏览器回归；Science `0.3.0` 已发布确定性阶梯会话与阈值估计，Lab `77917bc` 已接入并通过反馈 02 复测与同提交 CI，Lab `0.3.0` 已发布（`2d651a6`）。Science `0.4.0` 已发布 `crowding` 与 `moving_gabor` 协议包，Lab `25ddfb8` 已接入并发布 `0.4.0`（`25ddfb8`）。Science `0.5.0` 已发布线性阶梯步长域、确定性模拟观察者与 Weibull 拟合，Lab `6a0af3a` 已接入并发布 `0.5.0`（`6a0af3a`），补齐移图/拥挤阈值估计、拥挤方向识别独立协议、焦点裁切修复与截图清单自动登记。P4 已于 2026-12-30 发布 Science `0.6.0`（源提交 `9687f4c`，ZIP SHA-256 `3d93a390…64ffc`），Lab `0.6.0` 候选 `12fa035` 已升级到注册表 Science `0.6.0` 并接入对比敏感度；P5（2026-12-30）又发布 Lab `0.6.0`（源提交 `12fa035`，ZIP SHA-256 `4dcd82a0…`）并部署 GitHub Pages 在线 Demo（<https://pu-007.github.io/gaborsight-lab/>，最终部署提交 `48de18a`）。后续按[阶段目标](../../GOALS.md#后续规划)推进。[P4 复验](../../tasks/active/GS-016.md) · [P5 记录](../../tasks/active/GS-017.md)。
 
 | 候选版本 | 独立价值 | 下游验收 |
 |---|---|---|
@@ -65,7 +65,7 @@ moonx scripts/release.mbtx verify VERSION
 | 0.3.0（已发布） | 确定性几何阶梯会话、显式停止原因与阈值估计 | Lab `77917bc` 单图阈值路径接入，反馈 02 同条件 2/4 cpd 复测与合成估计会话通过；Lab `0.3.0` 已发布 |
 | 0.4.0（已发布） | Science `crowding` 5×5 Tumbling E 阵列与 `moving_gabor` 三 Gabor 方向协议包；Lab 移图/拥挤接入、独立复算与旧 0.3.0 只读入口 | Science `b7f30bc`（发布源，191 文件）、Lab `25ddfb8`（99 文件）均已发布并同提交 CI 成功；四端各 126/126，Lab 46/46 与 WSL 全量回归通过；待补阈值估计与拥挤方向识别 |
 | 0.5.0（已发布） | Science 线性阶梯步长域、`observer` 模拟观察者与 `fit` Weibull 拟合；Lab 移图/拥挤线性阶梯阈值估计、拥挤方向识别 4AFC 独立协议、焦点裁切修复与证据清单 | Science `5422784`（发布源，205 文件，四端 134/134，证据提交 `c7e9549` CI [52462182595](https://github.com/pu-007/gaborsight-science/actions/runs/52462182595)）；Lab `6a0af3a`（100 文件，49/49，CI [52466398444](https://github.com/pu-007/gaborsight-lab/actions/runs/52466398444)，WSL 全量浏览器/复算/清单通过）均已发布并同提交 CI 成功 |
-| 0.6.0（Science 已发布；Lab 候选未发布） | Science：`photometry.contrast_sensitivity`、完整教程/文档索引、17 场景 benchmark 与内存/帧审计、项目自带消费者；Lab：完整实验模式、配置/历史/备份、跨标签协调，并升级到 Science `0.6.0` 接入对比敏感度 | Science `9687f4c`（362 文件、SHA-256 `3d93a390…64ffc`，独立 verify、全新消费者 `contrast_sensitivity` 冒烟、两个消费者在注册表 0.6.0 上 7/7 与 6/6；文档提交 `14b5a68` CI [52672502642](https://github.com/pu-007/gaborsight-science/actions/runs/52672502642) 成功）；Lab `12fa035` 候选（JS 98/98、十组质量矩阵与浏览器/复算通过、发布检查 206 文件 4,368,601 字节 SHA-256 `76d2a757…`，**未发布**） |
+| 0.6.0（Science 与 Lab 均已发布） | Science：`photometry.contrast_sensitivity`、完整教程/文档索引、17 场景 benchmark 与内存/帧审计、项目自带消费者；Lab：完整实验模式、配置/历史/备份、跨标签协调、Science `0.6.0` 与对比敏感度，以及 GitHub Pages 在线 Demo | Science `9687f4c`（362 文件、SHA-256 `3d93a390…64ffc`，独立 verify、全新消费者 `contrast_sensitivity` 冒烟、两个消费者 7/7 与 6/6；文档提交 `14b5a68`/`dc0dd31`，CI [52688191281](https://github.com/pu-007/gaborsight-science/actions/runs/52688191281) 成功）；Lab `12fa035`（206 文件、SHA-256 `4dcd82a0…`，独立 verify/下载源码构建与单图两档复算通过，**已发布**；在线 Demo 最终部署 `48de18a`，[Lab Pages 52689093155](https://github.com/pu-007/gaborsight-lab/actions/runs/52689093155)） |
 | 后续 | 汇总验证与接口整理 | 用新环境从发布包复现 |
 
 `moon.mod` 中的版本是开发目标。每次升级独立决定是否需要更高版本。补丁用于兼容修复，0.x 的不兼容修改至少提高次版本并附迁移步骤。参数物理含义改变也算行为变化。数据格式和协议单独带版本。
@@ -201,4 +201,58 @@ moonx scripts/release.mbtx verify VERSION
 - 在隔离 `science-home` 中运行 `moonx scripts/release.mbtx check` 通过后，按授权执行 `dry-run 0.6.0 9687f4c…`：首次因 WSL 无 `gh` 在发布条件检查前失败（未上传）；补只调用已登录 Windows `gh` 的包装后输出 `Mooncakes preflight returned HTTP 202 Accepted.`。随后执行 `publish 0.6.0 9687f4c… --confirm-publish`：预检 202、正式响应 `Mooncakes publish returned HTTP 200 OK`、回查校验值与候选一致，并在临时消费者中安装、运行间距示例（4 行，最大绝对误差 7.4e-17 度）。
 - 发布后独立只读 verify（全新 Moon home，`MOON_WORK=off`）运行 `moonx scripts/release.mbtx verify 0.6.0` 通过；`moon view pu-007/gaborsight-science@0.6.0 --json` 核对 checksum、`license=MIT`、`yanked=false`、`latest_version=0.6.0`；`moon tree` 解析为 registry 0.6.0；注册表缓存 ZIP 961,355 字节、`unzip -t` 362 文件完整，与候选 ZIP 列表/内容流一致。额外 API 冒烟消费者（`moon add pu-007/gaborsight-science@0.6.0`，registry 来源）实际运行并断言 `geometry`、根 spacing、`frame` 16×16 中心 218、`photometry.contrast_sensitivity(0.5)=2`（三个非法阈值被拒绝）、`staircase`、`observer`、`fit` 关键值。
 - 两个项目自带消费者复制到隔离目录并把依赖切到注册表 `0.6.0` 后实跑：`gabor-stimulus-cli` 7/7 测试，single/batch/layout 的 PGM 与样例逐字节相同、manifest 仅版本字段与路径归一后相同；`psychophysics-sim` 6/6 测试，`summary.json` 除 `science_version_tested` 外与样例一致、`summary.csv` 逐字节相同。
-- 发布后文档/消费者更新提交为 [14b5a68033bdd9eaa85b5d14ef9ef6cadb8faf5c](https://github.com/pu-007/gaborsight-science/tree/14b5a68033bdd9eaa85b5d14ef9ef6cadb8faf5c)（普通快进 `main`，同提交 CI [52672502642](https://github.com/pu-007/gaborsight-science/actions/runs/52672502642) 成功）；CHANGELOG、中英文 README/Quickstart/API/方法/维护记录与消费者依赖已同步为 0.6.0。未创建 Git 标签、GitHub Release 或部署站点；Lab 正式依赖升级单独在 Lab `12fa035` 完成（Lab 0.6.0 仍未发布）。
+- 发布后文档/消费者更新提交为 [14b5a68033bdd9eaa85b5d14ef9ef6cadb8faf5c](https://github.com/pu-007/gaborsight-science/tree/14b5a68033bdd9eaa85b5d14ef9ef6cadb8faf5c)（普通快进 `main`，同提交 CI [52672502642](https://github.com/pu-007/gaborsight-science/actions/runs/52672502642) 成功）；CHANGELOG、中英文 README/Quickstart/API/方法/维护记录与消费者依赖已同步为 0.6.0。未创建 Git 标签、GitHub Release 或部署站点；Lab 正式依赖升级单独在 Lab `12fa035` 完成，Lab 0.6.0 随后由 P5 发布。P5 补充中英文 README 的 Lab 在线 Demo 入口，最终 Science `main` 为 [dc0dd313d01a21616919078bc8cda85b620ba326](https://github.com/pu-007/gaborsight-science/tree/dc0dd313d01a21616919078bc8cda85b620ba326)，同提交 CI [52688191281](https://github.com/pu-007/gaborsight-science/actions/runs/52688191281) 成功。
+
+## Lab 0.6.0 发布 · 2026-12-30
+
+| 项 | 记录 |
+| --- | --- |
+| 模块与版本 | [`pu-007/gaborsight-lab@0.6.0`](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.0) |
+| 源提交与 CI | [12fa03529962718606214f534bcd47a3a263fad4](https://github.com/pu-007/gaborsight-lab/tree/12fa03529962718606214f534bcd47a3a263fad4) · [52678934533](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934533) · quality [52678934499](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934499) |
+| 发布时间 | 注册表 `created_at` 为 `2026-12-30T05:08:54.771532+00:00`（北京时间 13:08） |
+| 注册表摘要 | 206 个文件、压缩 4,371,898 字节、解压 6,240,865 字节、SHA-256 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`，MIT，未弃用，`latest_version=0.6.0`；依赖 `pu-007/gaborsight-science@0.6.0` 与 Rabbita `0.18.0` |
+| 环境 | WSL Arch Linux，隔离 MoonBit RC3（`moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`），`MOON_WORK=off`，发布使用隔离 home 与调用 Windows `gh` 的包装；独立只读 verify 使用全新 Moon 主目录 |
+
+- 发布前核对实时 `origin/main == 12fa035…`、同提交 Lab push CI 成功、Mooncakes
+  版本列表无 0.6.0（最新 0.5.0）及来源戳为注册表 Science 0.6.0
+  （`3d93a390…64ffc`）。`moonx scripts/release.mbtx check` 通过；`dry-run 0.6.0 12fa035…`
+  返回 HTTP 202；`publish 0.6.0 12fa035… --confirm-publish` 预检 202、正式 HTTP 200，
+  回查校验值与临时消费者构建（`web.js` 3,411,260 字节）一致。
+- 候选差异：P4 在 Windows 工作树得到的本地候选 ZIP（206 文件、4,368,601 字节、
+  SHA-256 `76d2a757…`）把符号链接 `AGENT.md` 打包为 9 字节占位文本；Linux 发布用
+  `git archive` 取到其指向 `AGENTS.md` 的 5,692 字节内容，其余 205 个文件逐字节一致。
+- 独立只读 verify（全新 Moon home、无登录、`MOON_WORK=off`）通过；`moon view` 核对
+  checksum、MIT、未弃用、`latest_version=0.6.0`；文档页 HTTP 200。全新消费者固定安装
+  注册表 0.6.0 后，从下载源码构建 3,411,260 字节 `web.js`，在下载源码中
+  `science-stamp check-registry`、`preview.py`、两档 `single-demo` 与
+  `recompute_single_session.py --mutations` 全部通过（单图 a 阈值 0.282843、对比敏感度
+  3.535534；b 槽 `threshold_missing`；每档拒绝 39 session + 192 calibration 篡改）。
+- 发布后 Lab main 追加 GitHub Pages 与文档提交（`ede27eb`、`61abee6`、`48de18a`），
+  不属于 Mooncakes 0.6.0 源码包；最终 Lab main 为
+  [48de18a3a90efa7e776783b99bcbd5843ff641f4](https://github.com/pu-007/gaborsight-lab/tree/48de18a3a90efa7e776783b99bcbd5843ff641f4)。
+  未创建 Git 标签或 GitHub Release。
+
+## GitHub Pages 在线 Demo · 2026-12-30
+
+- 仓库 `pu-007/gaborsight-lab` 通过 GitHub API 启用 Pages（`build_type=workflow`，
+  HTTPS enforced），公开地址 <https://pu-007.github.io/gaborsight-lab/>。
+- 工作流 `.github/workflows/pages.yml`：`build` job 仅 `contents: read`，确认 main SHA、
+  核验 Science 来源戳、运行格式/检查/构建/98 项单测/预览/质量 quick、构建 `_site`（10 文件
+  白名单）并在本地 `/gaborsight-lab/` 子路径运行完整 `tests/public_demo.py` 后上传
+  Pages artifact；`deploy` job 仅 `pages: write` + `id-token: write`，部署前复查
+  `refs/heads/main == github.sha`，使用 `actions/configure-pages@v6.0.0` 与
+  `actions/deploy-pages@v5.0.1`；`verify-public` 对实际 HTTPS 地址运行 smoke。并发组
+  `github-pages` 串行，PR 不部署；回滚用 main 上的 revert + 普通快进或 `workflow_dispatch`。
+- 首次部署提交 `ede27ebe1f4402471bf6168a051d51da2b0534a9`
+  （[Lab Pages 52686374327](https://github.com/pu-007/gaborsight-lab/actions/runs/52686374327)
+  build/deploy/verify-public 均成功）；最终部署提交 `48de18a3a90efa7e776783b99bcbd5843ff641f4`
+  （[Lab Pages 52689093155](https://github.com/pu-007/gaborsight-lab/actions/runs/52689093155)
+  build/deploy/verify-public 均成功，`version.json` 与页脚为 `48de18a`；该部署上的
+  公网完整 `tests/public_demo.py` 通过，205 请求均同源 GET）。
+- 本地子路径完整回归及公网 HTTPS 完整浏览器验证通过：五模式/方向入口、单图快速体验、
+  三图无侧翼完整实验、校准错误提示、键盘/鼠标、刷新恢复、历史、真实 JSON/CSV 下载与
+  独立复算、备份导出/新上下文只读导入、配置预设/自定义/非法输入、深链接与前进后退、
+  同源跨标签冲突与重新加载、独立上下文隔离、1920×1080 DPR2 / 390×844 / 200% 缩放；
+  205 个请求均为同源 GET，无 POST/外部请求/控制台错误。详情见
+  [Lab 在线 Demo 文档](https://github.com/pu-007/gaborsight-lab/blob/main/docs/pages.md)
+  与 [GS-017](../../tasks/active/GS-017.md)。

@@ -15,7 +15,7 @@
 
 ![组合架构：Workspace 记录决策与证据；Lab 通过已发布的 Mooncakes 包依赖 Science；Science 提供独立科学计算；Archive 只读历史。](../images/architecture.svg)
 
-*图注：依赖方向为 Lab → 已发布的 Science；Workspace 不参与构建，Archive 只作历史参照。Science 0.6.0 已发布，Lab 0.6.0 候选通过公开包调用 Science 0.6.0（含 `photometry.contrast_sensitivity`）。*
+*图注：依赖方向为 Lab → 已发布的 Science；Workspace 不参与构建，Archive 只作历史参照。Science 0.6.0 与 Lab 0.6.0 均已发布，Lab 通过公开包调用 Science 0.6.0（含 `photometry.contrast_sensitivity`），公开在线 Demo 部署在 GitHub Pages（<https://pu-007.github.io/gaborsight-lab/>）。*
 
 ## 刺激生成与实验数据流
 

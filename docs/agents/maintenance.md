@@ -22,6 +22,19 @@
 
 先迁移有效结论和最小回归，确认未提交改动、下游链接和历史证据的去向。**只有本人逐项确认完成且无需保留后，才能删除旧分支、工作树、任务记录、历史截图或基线。** 删除后复跑导航与复现检查，并记录批准范围与结果。没有批准则只列候选。新建的临时验证目录由创建者在操作结束时回收。短期 CI 附件保留策略需提前注明，长期结论保存在版本化报告中。
 
+## 12 月 30 日 P5 工作树与缓存清理
+
+负责人 P5 授权已完整合入 `main` 的旧开发工作树、对应本地已合并临时分支和可重建
+缓存的清理；并行活动的 `p5-social-preview`（`wt-17`）与 `p5-github-release`
+（`wt-19`）工作树不在清理范围。清理前逐仓核对工作树干净、HEAD 均为目标 `main`
+祖先、无未推送成果与唯一原始证据；`wt-14/gaborsight-science` 独立克隆先确认全部
+refs 已在 Science 主仓可达并用 `git bundle create --all` 留下私有归档，再随工作树
+移除。最终用 `git worktree remove` 删除 30 个旧工作树、`git branch -d` 删除 18 个
+已合并临时分支，并删除主仓与 consumer 可重建 `_build`/`_site`（约 332 MB），合计
+释放约 2.3 GB；保留主工作树、Archive、`.case-check.txt`、`.openseek` 证据、并行
+工作树、全部保留与未合入分支（含 Science `preserved/wsl/pu-007/package-triplet-check`
+与 Lab 四个未合入 handoff/preserved 分支）。记录见 [GS-017](../../tasks/active/GS-017.md)。
+
 ## 12 月 28 日阶段交接
 
 - 三个已注销 Bot 的实施、独立复核和实际读图规则见[任务流程](workflow.md)、[独立审查](review.md)和[执行步骤](../verification/visual.md#执行步骤)。旧事项、对话与本地记忆保留作历史，原工作树按 Git 和 Orca 清单核对。[原角色定义](https://github.com/pu-007/gaborsight-workspace/tree/209e600d6760218d898377f01f465884746cdf8d/bots)。

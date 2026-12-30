@@ -3,7 +3,9 @@
 [赛事目录](README.md) · [三分钟介绍](three-minute-introduction.md) ·
 [评审证据导航](evidence-navigation.md) · [Workspace 首页](../../README.md)
 
-准备一个 Linux / WSL 终端（装有 MoonBit `0.1.20261218` / RC3、Python 3、Node.js、
+优先打开公开在线 Demo <https://pu-007.github.io/gaborsight-lab/>（GitHub Pages 静态站点，
+首页有首次使用说明、版本/部署提交页脚；数据仅保存在当前浏览器本地）。备用：准备一个
+Linux / WSL 终端（装有 MoonBit `0.1.20261218` / RC3、Python 3、Node.js、
 Linux Chromium Headless Shell）和一个已构建的 Lab 静态服务；演示前记录当前完整
 SHA 和工作树状态。任何命令若因环境或网络失败，立即切换到本节给出的固定截图或
 文档证据，不现场修改依赖、不执行发布/上传。
@@ -25,7 +27,8 @@ SHA 和工作树状态。任何命令若因环境或网络失败，立即切换�
 
 打开 [Workspace README](../../README.md) 或[架构图](../images/architecture.svg)，
 用一句话说明：Science 是独立心理物理库，Lab 是 MoonBit + Rabbita 浏览器应用，
-Workspace 记录证据；Science `0.6.0` 已于 2026-12-30 发布，Lab 最新发布仍为 `0.5.0`，主线是依赖 Science `0.6.0` 的未发布 `0.6.0` 候选。
+Workspace 记录证据；Science `0.6.0` 与 Lab `0.6.0` 均已于 2026-12-30 发布，Lab 在线 Demo 已部署到
+<https://pu-007.github.io/gaborsight-lab/>（页脚与 `version.json` 显示实际部署提交和 Science 摘要）。
 
 可展示：`repositories.tsv`、Lab 的五模式表、[验收矩阵](acceptance-matrix-science.md)。
 
@@ -84,10 +87,10 @@ moon run examples/benchmark --target native --backend native | head -5
 
 ## 4. 4:00–5:30 Lab 五种模式和配置（1.5 分钟）
 
-如果本地已构建 Lab，打开首页：
-
-- `http://127.0.0.1:4178/`：指出单图、三图（演示与完整实验分开）、清晰图像
-  （演示与完整）、移图、拥挤中心存在性和拥挤方向识别的入口。
+打开公开在线 Demo <https://pu-007.github.io/gaborsight-lab/>（首选）或本地已构建
+Lab 的 `http://127.0.0.1:4178/`：指出「第一次使用？」说明与快速体验/配置/历史/备份入口、
+版本页脚，以及单图、三图（演示与完整实验分开）、清晰图像（演示与完整）、移图、
+拥挤中心存在性和拥挤方向识别的入口。
 - 打开 `?mode=single&session=a&configure=1`：切换“快速演示 / 标准练习 / 完整流程 /
   自定义实验”，展示参数校验和配置摘要；说明非默认配置保存不可变
   `config_snapshot` 并使用 `:cfg:<fingerprint>` 独立存储键，不会覆盖旧历史。
@@ -104,7 +107,7 @@ moon run examples/benchmark --target native --backend native | head -5
 px、视距 500 mm），说明练习不写入正式记录；正式作答后的结果页显示阈值或具体
 缺失原因（没有有效作答、反转不足等），不补零。退出全屏后打开：
 
-`http://127.0.0.1:4178/?view=history`
+`https://pu-007.github.io/gaborsight-lab/?view=history`（本地：`http://127.0.0.1:4178/?view=history`）
 
 展示含有多条记录的历史中心：按模式/协议/类型/状态/日期筛选、单次详情与阶梯
 曲线、趋势分组和条件对照。历史只读展示，不修改旧检查点；不同配置、单位、校准
@@ -120,8 +123,7 @@ px、视距 500 mm），说明练习不写入正式记录；正式作答后的�
 
 ## 6. 7:00–8:30 备份恢复与下载复算（1.5 分钟）
 
-打开 `http://127.0.0.1:4178/?mode=backup`，选择一个合成备份（例如
-`tests/fixtures/backup/current-backup.json`）：
+打开 `https://pu-007.github.io/gaborsight-lab/?mode=backup`（本地：`http://127.0.0.1:4178/?mode=backup`），选择一个合成备份（例如 `tests/fixtures/backup/current-backup.json`；也可先用「备份本地记录」导出当前合成会话再在全新浏览器上下文导入）：
 
 1. 预览显示记录总数、可导入/已存在/冲突/损坏计数；取消不修改任何键。
 2. 确认后只写入只读导入命名空间，不覆盖实时训练槽位；再次导入幂等。
@@ -174,6 +176,7 @@ moon test --deny-warn
 ## 结束口播
 
 “这就是 GaborSight：一个可独立核对、跨四端运行的 MoonBit 心理物理库，加一个能
-真实完成五种训练和长期记录流程的浏览器应用。Science `0.6.0` 已发布，Lab `0.5.0` 已发布、`0.6.0` 在
-主线候选并依赖 Science `0.6.0`，代码、失败反例和复跑证据都在三个公开仓库里。”不要把候选说成已发布，
-也不要声称临床有效性或第三方采用。
+真实完成五种训练和长期记录流程的浏览器应用。Science `0.6.0` 与 Lab `0.6.0` 均已发布，
+在线 Demo 可直接访问 <https://pu-007.github.io/gaborsight-lab/>（静态站点，数据只保存在当前浏览器；
+不与 Mooncakes 0.6.0 源码包逐字节相同），代码、失败反例和复跑证据都在三个公开仓库里。”
+不要声称临床有效性或第三方采用，也不要把未授权事项说成已完成。
