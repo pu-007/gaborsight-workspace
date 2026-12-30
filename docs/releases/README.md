@@ -17,8 +17,8 @@
 - **GitHub 正式标签与 Release：** [`v0.6.0`](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0)（annotated tag 对象 `8cac9a605d60096620f883025a8248b8498953ae`，Release ID `503477067`，发布时间 `2026-12-30T05:37:03Z`）。
 - **正式发布源提交：** [`12fa03529962718606214f534bcd47a3a263fad4`](https://github.com/pu-007/gaborsight-lab/tree/12fa03529962718606214f534bcd47a3a263fad4)，标签指向该提交；同提交 CI [52678934533](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934533) 与 quality [52678934499](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934499) 成功。
 - **Mooncakes 正式归档：** [pu-007/gaborsight-lab@0.6.0](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.0)，206 个文件、压缩 4,371,898 字节、解压 6,240,865 字节，SHA-256 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`（MIT，未弃用，依赖注册表 Science `0.6.0` 与 Rabbita `0.18.0`）。
-- **发布后 `main`：** `48de18a3a90efa7e776783b99bcbd5843ff641f4`（包含 GitHub Pages 与文档更新，不属于 `0.6.0` 发布包）。
-- **GitHub Pages 实际部署提交：** `48de18a3a90efa7e776783b99bcbd5843ff641f4`。在线 Demo <https://pu-007.github.io/gaborsight-lab/> 由发布后的 `main` 构建，页脚与 `version.json` 记录部署提交与 Science 摘要；它与 Mooncakes `0.6.0` 源码包不是逐字节相同。
+- **发布后 `main`：** `dc51642a6f02f0f83c5c0793de14243a4c234667`（P5 时为 `48de18a`；P6 视觉升级、视觉画廊与测试适配均在其后提交，不属于 `0.6.0` 发布包；`24409af` 为 single-demo 适配，`5983b86` 为 clear-demo 首页导航适配，`dc51642` 为 clear-demo Tab 预算）。
+- **GitHub Pages 实际部署提交：** `dc51642a6f02f0f83c5c0793de14243a4c234667`（P5 首次部署提交为 `48de18a`）。在线 Demo <https://pu-007.github.io/gaborsight-lab/> 与视觉科学画廊 <https://pu-007.github.io/gaborsight-lab/gallery/> 由发布后的 `main` 构建，页脚与 `version.json` 记录部署提交与 Science 摘要；它与 Mooncakes `0.6.0` 源码包不是逐字节相同。
 - **发布说明：** [本地 0.6.0 发布说明](lab-0.6.0-draft.md) · [GitHub Release 正文来源](github/lab-v0.6.0.md)。
 
 ## 五类产物不要混用
@@ -26,8 +26,8 @@
 1. **正式发布源码：** 各仓 annotated `v0.6.0` 标签指向的提交，即上表的 Science `9687f4c` 与 Lab `12fa035`。标签与 Release 不改写这些提交的内容。
 2. **正式 Mooncakes ZIP：** 注册表接收并发布的正式归档，只有上表列出的文件数、字节数与 SHA-256 是发行摘要。Lab 的 Windows 本地候选 ZIP（`76d2a757…`）与注册表正式归档不同，不得用候选摘要代表正式发行包。
 3. **GitHub 自动生成的源码压缩包：** Release 页面自动提供的 `Source code (zip)` / `Source code (tar.gz)` 是标签源码的自动打包；两个 Release 均未上传自定义资产（未上传本机候选 ZIP、验证日志或构建产物），自动压缩包也不是 Mooncakes 发行包。
-4. **发布后 `main`：** 发布后继续提交的文档、消费者示例或站点工具；Science `dc0dd31` 与 Lab `48de18a` 都不包含在 `0.6.0` 发布包中。
-5. **GitHub Pages 实际部署提交：** Lab 的 `48de18a`；在线 Demo 是发布后 `main` 的静态站点，与 Mooncakes `0.6.0` 源码包非逐字节相同，部署状态以页脚、`version.json` 与 [Pages 记录](../engineering/release.md#github-pages-在线-demo--2026-12-30) 为准。
+4. **发布后 `main`：** 发布后继续提交的文档、消费者示例、站点工具与 P6 视觉升级；Science `dc0dd31` 与 Lab `dc51642` 都不包含在 `0.6.0` 发布包中。
+5. **GitHub Pages 实际部署提交：** Lab 的 `dc51642`（此前 `5983b86`、`24409af`，P5 历史部署 `48de18a`）；在线 Demo 与 `/gallery/` 是发布后 `main` 的静态站点，与 Mooncakes `0.6.0` 源码包非逐字节相同，部署状态以页脚、`version.json` 与 [Pages 记录](../engineering/release.md#github-pages-在线-demo--2026-12-30) 为准。
 
 ## 记录入口
 
@@ -36,6 +36,6 @@
 - [工程发布记录](../engineering/release.md)：首发以来各版本的发布命令、响应、独立 `verify` 与验证边界。
 - P5 主任务（GS-017）的记录只说明该任务未执行 Release 创建；正式标签与 Release 由 P5-B 完成，不把前者误读为项目没有 GitHub Release。`0.1.0`–`0.5.0` 历史版本未补建标签或 Release；Workspace 不创建软件版本标签。
 
-## 视觉画廊（待部署，尚未公开）
+## 视觉画廊
 
-Lab 视觉画廊的目标地址 `https://pu-007.github.io/gaborsight-lab/gallery/` 仍由独立 Lab 工作树开发，尚未完成 Pages 部署和公开访问验证；在此之前不把它写成已公开可用的链接。Workspace 内部可先查看 [品牌与封面](../branding/README.md)，Pages 部署后的接入清单见该页的「给主对话的接入清单」。
+Lab 视觉科学画廊已随 P6 合入 Lab `main` 并部署到 <https://pu-007.github.io/gaborsight-lab/gallery/>：静态页面包括三仓统一品牌封面、Gabor 刺激解剖、五模式实验形态与科学图版，17 个固定提交资产由 `gallery/assets/manifest.json` 记录 SHA-256 与来源。演示页与在线 Lab 共用 `/gaborsight-lab/` 子路径，`tests/gallery_site.py` 验证六种视口、懒加载图片、灯箱焦点与返回 Lab；实际部署提交为 `dc51642`。Workspace 的[品牌与封面](../branding/README.md)保留三张最终封面、组合预览与重建脚本。

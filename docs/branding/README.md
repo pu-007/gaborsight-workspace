@@ -1,10 +1,10 @@
 # GaborSight 品牌与 Social Preview
 
-本目录定义 GaborSight 三个公开仓库的统一视觉识别，并交付三张用于 GitHub Social Preview 的 1280×640 PNG 初版、可编辑 SVG 源文件、素材溯源与自动重建脚本。视觉规范见[设计规范](design-guide.md)。
+本目录定义 GaborSight 三个公开仓库的统一视觉识别，并交付三张用于 GitHub Social Preview 的 1280×640 PNG 最终封面、可编辑 SVG 源文件、素材溯源与自动重建脚本。视觉规范见[设计规范](design-guide.md)。
 
 [项目首页](../../README.md) · [文档地图](../README.md) · [发布与版本](../releases/README.md) · [品牌设计规范](design-guide.md) · [重建脚本](../../tools/branding/README.md)
 
-> **当前版本状态（2026-12-30）：** 本页资产来自固定初版提交 `cee3d93`，已随 P6 集成合入 Workspace 公开分支。Science 与 Lab `0.6.0` 已正式发布并创建 `v0.6.0` GitHub Release；下图与文件仍是初版内容。**Workspace 封面正在由独立视觉执行者返工，尚未回交**；在视觉修订提交合入前，三张封面尤其是 Workspace 封面都不是最终上传版本，不应用作 GitHub Social Preview 最终上传依据。后续修订由主对话作为追加合并接入，不修改原 `p5-social-preview` 工作树。
+> **当前版本状态（2026-12-30）：** 三张封面均已完成并合入 P6：Science 与 Lab 使用 `p5-social-preview` 初版提交 `cee3d93` 的资产，Workspace 封面采用独立视觉执行者的返工（对齐 Science/Lab 大标题与 Lab 第二时段预览裁切、标注 SYNTHETIC DATA），在提交 `fe5ce38` 中落入 Workspace 主线并重新通过 `tools/branding/build.mbtx --strict` 渲染。Science 与 Lab `0.6.0` 已正式发布并创建 `v0.6.0` GitHub Release；三张封面可作为 GitHub Social Preview 上传依据（实际上传仍需负责人在 Settings 手动操作）。Lab 视觉画廊已随 P6 集成部署到 <https://pu-007.github.io/gaborsight-lab/gallery/>。
 
 ![三仓 Social Preview 并排预览](previews/comparison.webp)
 
@@ -12,7 +12,7 @@
 
 - **`pu-007/gaborsight-science`：** 封面 [gaborsight-science.png](social/gaborsight-science.png) · 源 [science.svg](source/science.svg) · 1280×640 · 109,879 字节。科学计算库：三组真实 Science Gabor 刺激 + 合成观察者 Weibull 曲线。
 - **`pu-007/gaborsight-lab`：** 封面 [gaborsight-lab.png](social/gaborsight-lab.png) · 源 [lab.svg](source/lab.svg) · 1280×640 · 95,705 字节。交互实验应用：真实 Lab 2IFC 三图预览 + 历史详情阶梯曲线。
-- **`pu-007/gaborsight-workspace`：** 封面 [gaborsight-workspace.png](social/gaborsight-workspace.png)（初版，待视觉修订） · 源 [workspace.svg](source/workspace.svg) · 1280×640 · 101,862 字节。项目总入口：Science 刺激输出 → Lab 交互实验的同一套开源栈。
+- **`pu-007/gaborsight-workspace`：** 封面 [gaborsight-workspace.png](social/gaborsight-workspace.png)（最终返工稿） · 源 [workspace.svg](source/workspace.svg) · 1280×640 · 98,502 字节。项目总入口：Science 真实 Gabor 输出 → Lab 第二时段 2IFC 预览（SYNTHETIC DATA）的同一套开源栈。
 
 补充文件：
 
@@ -55,12 +55,12 @@
 
 ### GaborSight Workspace
 
-- **设计意图**：总入口只讲清楚一件事：Science 生成刺激，Lab 呈现、记录并导出实验。左侧 2.5 cpd / 30° 真实 Gabor 图版通过一枚琥珀色箭头指向右侧真实 Lab 2IFC 预览裁切，底部两行文字解释这一关系。
+- **设计意图**：总入口只讲清楚一件事：Science 生成刺激，Lab 运行实验。右侧以科学与 Lab 两个对齐的大号衬线标签和一枚加粗琥珀箭头连接真实 Gabor 图版与 Lab 2IFC 第二时段预览（`SYNTHETIC DATA` 标记），让 320×160 缩略图仍能辨认角色分工。
 - **采用素材**：
   - Science 2.5 cpd / 30° 的真实 Gabor 输出（与 Science 封面同一来源）；
-  - Lab 提交 `12fa035` 的 `lab-preview-cards.png` 裁切。
+  - Lab 提交 `12fa035` 的 `lab-preview-cards.png` 中第二时段预览卡片裁切（原图为 888×340，裁切 viewBox `453 11 432 324`）。
 - **素材源**：Science `9687f4c82bc9e3dfa822293c0aaa899fa19de201` 与 Lab `12fa03529962718606214f534bcd47a3a263fad4`。
-- **视觉修订状态**：该封面正在由独立视觉执行者返工，当前 PNG 为初版提交，不代表最终上传版本；修订回交后由主对话追加合并并重新渲染报告。
+- **视觉修订状态**：独立视觉执行者在 `p5-social-preview` 工作树留下的四项返工（`tools/branding/compose_svgs.py`、`docs/branding/source/workspace.svg`、`docs/branding/social/gaborsight-workspace.png`、`docs/branding/previews/comparison.webp`）已由主对话复制并合入 Workspace 主线提交 `fe5ce38`，然后重跑 `moonx tools/branding/build.mbtx` 重新生成 PNG、组合预览与 `render-report.json`；原 `wt-17` 工作树未被修改。
 
 ### 三张封面的共同规范
 
@@ -72,7 +72,7 @@
 
 ## 重建与验证
 
-提交的初版 PNG 由提交的 SVG 源文件直接用 **WSL Linux 无头 Chromium**（Chromium 161.0.8219.4，Playwright）在 1280×640、DPR 1 下渲染，可由固定源逐字节重建；不使用桌面、不访问远端字体。
+提交的最终 PNG（含 Workspace 返工稿，98,502 字节）由提交的 SVG 源文件直接用 **WSL Linux 无头 Chromium**（Chromium 161.0.8219.4，Playwright）在 1280×640、DPR 1 下渲染，可由固定源逐字节重建；不使用桌面、不访问远端字体。
 
 在 WSL/Linux 中、Workspace 根目录执行：
 
@@ -110,7 +110,7 @@ python3 -B tools/branding/compose_svgs.py --direction split
 
 ### 已验证与未覆盖
 
-- 已验证：三张初版 PNG 的尺寸、字节数、字体渲染、文本无裁切/无重叠、素材哈希、相对路径、三张并排与 640/320 缩略图；P6 集成已在独立副本复跑重建脚本并核对逐字节可复现性。
+- 已验证：三张最终 PNG（Science 109,879 字节、Lab 95,705 字节、Workspace 98,502 字节）的尺寸、字体渲染、文本无裁切/无重叠、素材哈希（6 项 provenance 校验）、相对路径、三张并排与 640/320 缩略图；P6 集成在采纳返工后重跑 `moonx tools/branding/build.mbtx --checks-dir /tmp/gs-branding-checks` 通过并更新 `render-report.json`。
 - 未验证：GitHub 上传后的真实分享卡片缓存与各社交平台（X、Slack、LinkedIn 等）抓取效果；实体显示器上的亮度/时序与设计无关。本任务不执行上传、部署或发布。
 
 ## GitHub Social Preview 上传说明
@@ -123,7 +123,7 @@ python3 -B tools/branding/compose_svgs.py --direction split
 
 ### 手动上传步骤
 
-在 Workspace 视觉修订合入前，**不要**将当前的 `gaborsight-workspace.png` 作为最终上传版本；Science / Lab 初版封面是否上传也需负责人确认后再操作。
+三张封面现均为最终版本，但 GitHub Social Preview 上传是仓库设置操作，本阶段未代负责人执行；上传前按负责人授权范围操作并确认预览。
 
 1. 打开对应仓库的 Settings 页面。
 2. 左侧选择 **General**，滚动到 **Social preview**，点击 **Edit**。
@@ -132,7 +132,7 @@ python3 -B tools/branding/compose_svgs.py --direction split
 
 - **Science：** [Settings](https://github.com/pu-007/gaborsight-science/settings) → [social/gaborsight-science.png](social/gaborsight-science.png)
 - **Lab：** [Settings](https://github.com/pu-007/gaborsight-lab/settings) → [social/gaborsight-lab.png](social/gaborsight-lab.png)
-- **Workspace：** [Settings](https://github.com/pu-007/gaborsight-workspace/settings) → [social/gaborsight-workspace.png](social/gaborsight-workspace.png)（待视觉修订后再上传）
+- **Workspace：** [Settings](https://github.com/pu-007/gaborsight-workspace/settings) → [social/gaborsight-workspace.png](social/gaborsight-workspace.png)（最终返工稿）
 
 上传到 GitHub 时使用仓库内绝对路径：
 
@@ -140,13 +140,8 @@ python3 -B tools/branding/compose_svgs.py --direction split
 - `docs/branding/social/gaborsight-lab.png`
 - `docs/branding/social/gaborsight-workspace.png`
 
-## 给主对话的接入清单
+## P6 集成状态
 
-- **已可引用的成品（初版）：** 三张 `docs/branding/social/*.png`、组合预览 `docs/branding/previews/comparison.webp`、可编辑源 `docs/branding/source/*.svg` 与素材 `docs/branding/source/assets/`。根 `README.md` 已加入一张三仓组合预览并链接本页，不堆叠三张全尺寸封面。
-- **待回交的视觉修订：** Workspace 封面正在独立视觉执行者处返工，尚未回交。主对话需在其修订提交回交后做追加合并（保留原 `p5-social-preview` 提交与工作树不动），再重新运行 `moonx tools/branding/build.mbtx` 更新 PNG、组合预览与 `previews/render-report.json`；合入前不要把当前 Workspace 封面写成最终上传版本。
-- **Lab 视觉画廊（尚未部署，不要公开链接）：** 目标地址 `https://pu-007.github.io/gaborsight-lab/gallery/` 仍由独立 Lab 工作树开发。部署后由主对话按以下清单接线：
-  1. 确认 Lab 画廊分支已合入 Lab `main`，Pages 工作流构建/部署成功，记录实际部署提交。
-  2. 在实际 `https://pu-007.github.io/gaborsight-lab/gallery/` 路由完成 HTTPS 访问、截屏（桌面与窄屏）和交互检查；未验证前不写入公开页面。
-  3. 验证通过后，把画廊链接加入本页“交付物/预览”导航、根 `README.md` 的“科学图版与品牌设计”一节和 `docs/README.md` 的品牌行，并记录部署提交与验证结果。
-  4. 在画廊未部署或验证失败时，保持 Workspace 内部 [品牌与封面](README.md) 与 `previews/` 作为可浏览入口，不把计划地址写成已上线站点。
-- **不修改范围：** 本目录不修改 `AGENTS.md`、`PROGRESS.md`、`GOALS.md`、`repositories.tsv`、GS-017 实时任务记录、子仓或发布脚本；发布与标签记录见[发布与版本](../releases/README.md)。
+- **最终成品：** 三张 `docs/branding/social/*.png`（含 Workspace 返工稿）、组合预览 `docs/branding/previews/comparison.webp`、可编辑源 `docs/branding/source/*.svg`、素材溯源与 `previews/render-report.json` 已在 Workspace 主线，提交 `fe5ce38` 记录返工的采纳；根 `README.md` 与文档地图已链接本页与 Lab 视觉画廊。
+- **Lab 视觉画廊：** 已随 P6 合入 Lab `main`，经 `scripts/build-site.mbtx`（33 文件白名单）与 `.github/workflows/pages.yml` 部署到 <https://pu-007.github.io/gaborsight-lab/gallery/>；`tests/gallery_site.py` 在 `/gaborsight-lab/` 子路径验证 17 个固定提交资产、视口场景、灯箱焦点与返回 Lab。实际部署提交与公网验证记录见 [发布与版本记录](../releases/README.md) 与 P6 交接文档 `docs/agents/handoffs/P6-orca-review.md`。
+- **不修改范围：** 未上传 Social Preview（GitHub 仅支持设置页手动上传）、未发布新版本、未移动标签；发布与标签记录见[发布与版本](../releases/README.md)。

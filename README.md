@@ -1,12 +1,16 @@
 # GaborSight
 
-[在线体验](https://pu-007.github.io/gaborsight-lab/) · [Science](https://github.com/pu-007/gaborsight-science) · [Lab](https://github.com/pu-007/gaborsight-lab) · [品牌与图版](docs/branding/README.md) · [发布与版本](docs/releases/README.md) · [文档地图](docs/README.md) · [English](#english)
+[在线体验](https://pu-007.github.io/gaborsight-lab/) · [视觉画廊](https://pu-007.github.io/gaborsight-lab/gallery/) · [Science](https://github.com/pu-007/gaborsight-science) · [Lab](https://github.com/pu-007/gaborsight-lab) · [品牌与图版](docs/branding/README.md) · [发布与版本](docs/releases/README.md) · [文档地图](docs/README.md) · [English](#english)
 
 GaborSight 是面向视觉心理物理实验与实验性视觉训练的开源 MoonBit 项目：**Science** 提供可独立使用的科学计算库，**Lab** 提供可在浏览器完成完整实验流程的本地应用，**Workspace** 记录架构、验证证据与公开展示材料。
 
 ## 在线体验
 
 **打开 [GaborSight Lab 在线 Demo](https://pu-007.github.io/gaborsight-lab/)** — GitHub Pages 静态站点，无需安装即可体验校准、练习、正式作答、恢复、历史与导出。记录只保存在当前浏览器本地；页脚与 `version.json` 显示实际部署提交和 Science 版本摘要。在线站点由发布后 `main` 构建，不与 Mooncakes `0.6.0` 源码包逐字节相同；GitHub Pages 可能保留访问日志，同一 `github.io` 账号项目共享 origin。
+
+![GaborSight Lab P6 首页：统一品牌导航、探索视觉感知主行动、实验原理预览与五模式实验大厅入口（1440×900 合成无头截图）](docs/images/p6-home-1440.webp)
+
+*P6 首页（1440×900、DPR 1 隔离无头 Chromium 合成截图）：新增品牌导航、三层首次使用指南、五模式实验大厅与视觉画廊入口；不含真实用户记录，不代表实体显示器或临床测量。*
 
 ## Science、Lab 与 Workspace 的职责
 
@@ -50,11 +54,15 @@ python3 -m http.server 4178 --bind 127.0.0.1
 
 ![GaborSight 三个仓库的 Social Preview 组合预览](docs/branding/previews/comparison.webp)
 
-*三仓统一视觉：Science 使用真实 Gabor 刺激与合成观察者 Weibull 曲线，Lab 使用真实界面裁切与历史阶梯曲线，Workspace 说明 Science 生成刺激、Lab 呈现并记录实验的关系。当前为固定初版提交；Workspace 封面的后续视觉修订尚未接入，最终上传版本以修订合入后的记录为准。*
+*三仓统一视觉：Science 使用真实 Gabor 刺激与合成观察者 Weibull 曲线，Lab 使用真实界面裁切与历史阶梯曲线，Workspace 使用返工后的最终稿说明 Science 生成刺激、Lab 运行实验的关系。三张封面均已合入（Workspace 返工采纳提交 `fe5ce38`）并通过 `tools/branding/build.mbtx` 重建验证；GitHub Social Preview 仍需在仓库 Settings 手动上传。*
 
 - **完整品牌设计：** [品牌与 Social Preview](docs/branding/README.md) · [视觉设计规范](docs/branding/design-guide.md) · [重建脚本](tools/branding/README.md)。三张 1280×640 封面分别用于 Science、Lab、Workspace；组合预览为 2032×384。
 - **素材来自真实科学输出：** 刺激位图由 Science `0.6.0` 公开 `@stimulus.Gabor` API 在固定发布源提交采样；Weibull 曲线来自 `examples/weibull_curves` 的真实输出；Lab 素材来自固定发布源的隔离无头 Chromium 合成数据截图裁切。逐项 SHA-256、裁剪范围、参数和生成方法见 [provenance.json](docs/branding/source/assets/provenance.json)。
-- **展示边界：** Weibull 曲线是合成观察者示例，不是人类被试数据；封面尚不含任何平台抓取验证，GitHub Social Preview 需手动上传；当前初版（尤其 Workspace 封面）不应写成最终上传版本。
+- **展示边界：** Weibull 曲线是合成观察者示例，不是人类被试数据；封面尚不含任何平台抓取验证，GitHub Social Preview 需手动上传；最终封面与 Lab 视觉画廊（<https://pu-007.github.io/gaborsight-lab/gallery/>）已随 P6 集成上线。
+
+![GaborSight 视觉科学画廊首页：Visual Gallery / 视觉科学画廊标题与 Gabor 孔径品牌标记（1440×900 合成无头截图）](docs/images/p6-gallery-1440.webp)
+
+*Lab 视觉科学画廊（`/gaborsight-lab/gallery/`）：三仓统一品牌封面、Gabor 刺激解剖、五模式实验形态与科学图版；页面所有图像均标注合成/来源与固定提交，不加载外部字体、CDN 或追踪脚本。*
 
 ![三组同载频 Gabor，分别呈竖纹、横纹和斜纹，下方曲线表示各自中心行的线性光强度。](docs/images/gabor.webp)
 
@@ -84,7 +92,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 - **Lab `0.6.0`：** [GitHub Release `v0.6.0`](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0) · 正式发布源 [`12fa035`](https://github.com/pu-007/gaborsight-lab/tree/12fa03529962718606214f534bcd47a3a263fad4) · Mooncakes 正式归档 206 文件、压缩 4,371,898 字节，SHA-256 `4dcd82a0…97ef5`。
 
 - **区分产物：** 正式发布源码固定在上述提交与各仓 annotated `v0.6.0` 标签；**Mooncakes 正式 ZIP** 才是注册表发行归档，摘要以上述为准；GitHub 自动生成的 `Source code (zip/tar.gz)` 只是标签源码快照，不是 Mooncakes 包；两个 Release 都没有上传本机候选 ZIP、验证日志或构建产物作为自定义资产。
-- **发布后主线：** Science `main` 为 `dc0dd313d01a21616919078bc8cda85b620ba326`；Lab `main` 为 `48de18a3a90efa7e776783b99bcbd5843ff641f4`，也是 GitHub Pages **实际部署提交**（页脚与 `version.json` 显示 `48de18a`）。发布后的文档/站点提交不属于 Mooncakes `0.6.0` 源码包。
+- **发布后主线：** Science `main` 为 `dc0dd313d01a21616919078bc8cda85b620ba326`（P6 未修改 Science）；Lab `main` 为 `dc51642a6f02f0f83c5c0793de14243a4c234667`（P6 集成 `85dfdac` → `24409af` single-demo 兼容 → `5983b86` 清晰演示首页导航适配 → `dc51642` clear-demo Tab 预算），也是 GitHub Pages **实际部署提交**（页脚与 `version.json` 显示）。P6 产品视觉升级（首页、设计系统、视觉科学画廊、独立视觉审计）均已合入并通过同提交 CI/Pages；发布后的文档、站点与视觉提交不属于 Mooncakes `0.6.0` 源码包。
 - **历史与详情：** [发布与版本记录](docs/releases/README.md) · [GitHub Release 溯源表](docs/releases/github/release-manifest.md) · [工程发布记录](docs/engineering/release.md) · 发布说明：[Science 0.6.0](docs/releases/science-0.6.0-draft.md) · [Lab 0.6.0](docs/releases/lab-0.6.0-draft.md)。
 - P5 主任务（GS-017）自身未执行标签/Release 创建；项目已由 P5-B 于 2026-12-30 完成两个仓库的 annotated `v0.6.0` 标签和 GitHub Release。
 

@@ -2,7 +2,7 @@
 
 [文档地图](../README.md) · [组合架构](../architecture/README.md) · [工程案例](../cases/README.md) · [AI 原生开发](../moonbit/ai-native.md) · [评审证据导航](../competition/evidence-navigation.md)
 
-GaborSight 最初是一个用 TypeScript + Vue 编写的视觉训练应用。重写后，科学计算被抽成可独立使用的 MoonBit 库 [Science](https://github.com/pu-007/gaborsight-science)，浏览器应用成为基于 Rabbita 的 [Lab](https://github.com/pu-007/gaborsight-lab)，本仓保存跨仓决策、失败样本与复验记录。本页按实际提交和公开记录整理这条演进路线；未核实的个人经历不写成动机，候选版本不写成已发布功能。截至 2026-12-30，Science 与 Lab 的 `0.6.0` 均已正式发布到 Mooncakes，并分别创建 annotated `v0.6.0` 标签与 GitHub Release；Lab 在线 Demo 已部署到 GitHub Pages（最终部署提交 `48de18a`）。详见[发布与版本](../releases/README.md)。
+GaborSight 最初是一个用 TypeScript + Vue 编写的视觉训练应用。重写后，科学计算被抽成可独立使用的 MoonBit 库 [Science](https://github.com/pu-007/gaborsight-science)，浏览器应用成为基于 Rabbita 的 [Lab](https://github.com/pu-007/gaborsight-lab)，本仓保存跨仓决策、失败样本与复验记录。本页按实际提交和公开记录整理这条演进路线；未核实的个人经历不写成动机，候选版本不写成已发布功能。截至 2026-12-30，Science 与 Lab 的 `0.6.0` 均已正式发布到 Mooncakes，并分别创建 annotated `v0.6.0` 标签与 GitHub Release；Lab 在线 Demo 与视觉科学画廊已部署到 GitHub Pages（P6 最终部署提交 `dc51642`）。详见[发布与版本](../releases/README.md)。
 
 ![项目演进时间线：从 TypeScript + Vue 初版、MoonBit 拆分、WSL Orca 多 Agent、0.1.0 首发、多工作树与 Windows 原生 MoonBit 365，到 0.6.0 候选。](../images/story-timeline.svg)
 

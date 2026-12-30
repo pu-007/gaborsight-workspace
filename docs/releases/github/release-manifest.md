@@ -43,7 +43,7 @@
 
 - **发布源提交：** `12fa03529962718606214f534bcd47a3a263fad4`（`Update legacy export checks for derived contrast fields`），存在于远端且为 `main` 祖先；正式发布发生在其仍为 `main` 时（注册表 `created_at` `05:08:54Z`，后续 `ede27eb` 提交时间 `05:23:25Z`）。
 - **同提交 CI：** [Lab 52678934533](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934533) 与 [Lab quality 52678934499](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934499) 均成功（`event=push`，`headBranch=main`，`headSha=12fa035…`）。
-- **发布后 `main` 差异（P6 集成更新核对）：** 当前远端 `main` 为 `48de18a3a90efa7e776783b99bcbd5843ff641f4`。在 `12fa035` 之后包含 `ede27ebe1f4402471bf6168a051d51da2b0534a9`（GitHub Pages 站点构建与公开演示验证）、`61abee6`（发布与在线演示文档）以及 `48de18a`（最终文档/展示更新），均为站点/文档提交，**不属于** 0.6.0 发布包；已核对归档内不含新增的 `cmd/web/site_info.mbt`、`scripts/build-site.mbtx`、`tests/public_demo.py` 等文件，发布包内容固定在 `12fa035`。在线演示部署自 `main`，GitHub Pages **实际部署提交为 `48de18a`**（页脚与 `version.json` 显示 `48de18a`；`lab_version=0.6.0`、`science_version=0.6.0`）。原始记录中 `61abee6` 为当时核对到的 `main`；后续最终部署以 `48de18a` 为准。
+- **发布后 `main` 差异（P6 集成更新核对）：** 当前远端 `main` 为 `dc51642a6f02f0f83c5c0793de14243a4c234667`（P5 最终 `48de18a`，其后 P6 分别合入 `p6-lab-ui`、`p6-lab-home`、`p6-lab-gallery`、`p6-lab-visual-qa` 与集成接线，见 Workspace P6 交接文档）。在 `12fa035` 之后包含 `ede27ebe1f4402471bf6168a051d51da2b0534a9`（GitHub Pages 站点构建与公开演示验证）、`61abee6`、`48de18a`（P5 文档/展示更新）以及 P6 视觉升级与画廊提交，均为站点/文档/界面/测试提交，**不属于** 0.6.0 发布包；已核对归档内不含新增的 `cmd/web/site_info.mbt`、`scripts/build-site.mbtx`、`tests/public_demo.py`、`gallery/` 等文件，发布包内容固定在 `12fa035`。在线演示与 `/gallery/` 部署自 `main`，GitHub Pages **实际部署提交为 `dc51642`**（页脚与 `version.json` 显示 `dc51642`；`lab_version=0.6.0`、`science_version=0.6.0`；此前 P6 部署为 `5983b86`/`24409af`）。原始记录中 `61abee6`、`48de18a` 为当时核对到的部署；P6 之后以 `dc51642` 为准。
 - **与服务端发布状态核对：** Lab 0.6.0 已由主对话发布到 Mooncakes（未在本任务中执行任何 Mooncakes 发布操作）；本任务仅做只读注册表/归档核对。发布源确认为 `12fa035` 的依据：注册表版本/时间/依赖匹配、归档 206 个文件全部与 `12fa035` 树一致、后续 `ede27eb`/`61abee6` 新增或修改文件不在归档中、`12fa035` 是发布时唯一 `main` 提交且同提交 CI 成功。
 - **与 0.5.0 的比较基线：** 0.5.0 发布源提交 `6a0af3a53544777565f03f71097143f8ec5e6a0e`（见 [release.md](../../engineering/release.md)），Release Notes 使用该 SHA 的实际 Git 差异；没有伪造 `v0.5.0` 标签。
 
@@ -82,6 +82,7 @@
 ## 集成更新记录
 
 - 2026-12-30 P6 集成：补充 P5-B 的 Release 归属说明，Lab 发布后 `main` 与 GitHub Pages 实际部署提交更新为 `48de18a3a90efa7e776783b99bcbd5843ff641f4`；发布源 `12fa035` 与 Mooncakes 正式归档摘要 `4dcd82a0…97ef5` 保持不变。
+- 2026-12-30 P6 视觉升级完成：Lab `main` 与 Pages 实际部署提交更新为 `dc51642a6f02f0f83c5c0793de14243a4c234667`（P5 之后 4 个 P6 任务分支 + `85dfdac` 集成 + `24409af` single-demo 适配 + `5983b86` clear-demo 新首页导航适配 + `dc51642` Tab 预算）；同时部署 `/gaborsight-lab/gallery/`。0.6.0 发布源 `12fa035`、annotated `v0.6.0`、GitHub Release ID 与 Mooncakes 归档摘要均未变动。
 
 ## 未做与边界
 

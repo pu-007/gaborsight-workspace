@@ -267,5 +267,12 @@ moonx scripts/release.mbtx verify VERSION
 
 - **Release 链接：** [Science v0.6.0](https://github.com/pu-007/gaborsight-science/releases/tag/v0.6.0) · [Lab v0.6.0](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0)。两个 Release 均为正式版本（`draft=false`、`prerelease=false`），正文与 [docs/releases/github](https://github.com/pu-007/gaborsight-workspace/tree/main/docs/releases/github) 中的本地快照逐字一致；Release 正文快照不回写。
 - **正式 Mooncakes 归档摘要：** Science 362 文件、961,355 字节，SHA-256 `3d93a390fec88943ae62afce25046cdbdcfb6a5d40a143d06a079dd14ca64ffc`；Lab 206 文件、压缩 4,371,898 字节、解压 6,240,865 字节，SHA-256 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`。Lab 本地 Windows 候选 ZIP（`76d2a757…`）不是正式发行摘要。
-- **产物区分：** 正式发布源码固定在各仓 `v0.6.0` 标签与 Release 指向的发布源提交；GitHub 自动生成的 `Source code (zip/tar.gz)` 只是标签源码快照，不是 Mooncakes 发行包；两个 Release 均未上传任何自定义资产。Lab 发布后 `main` 与 GitHub Pages 最终实际部署提交均为 `48de18a`，在线站点由发布后 `main` 构建，不与 Mooncakes `0.6.0` 源码包逐字节相同；Science 发布后 `main` 为 `dc0dd31`。
+- **产物区分：** 正式发布源码固定在各仓 `v0.6.0` 标签与 Release 指向的发布源提交；GitHub 自动生成的 `Source code (zip/tar.gz)` 只是标签源码快照，不是 Mooncakes 发行包；两个 Release 均未上传任何自定义资产。P5 时 Lab 发布后 `main` 与 GitHub Pages 部署提交为 `48de18a`；P6 后更新为 `dc51642`（见下节；`5983b86`、`24409af` 为前两次 P6 部署）。在线站点由发布后 `main` 构建，不与 Mooncakes `0.6.0` 源码包逐字节相同；Science 发布后 `main` 为 `dc0dd31`。
 - **未创建范围：** 未为 `0.1.0`–`0.5.0` 补建历史标签或 Release；未给 Workspace 创建软件版本标签；创建 Release 未触发发布或部署工作流（仅 tag 引用触发只读 CI）。
+
+## P6 产品视觉升级与在线站点更新 · 2026-12-30
+
+- **不发布新版本、不移动标签：** P6 只改产品视觉、导航、画廊、文档与测试；Science 未改动，Lab `0.6.0` 发布源 `12fa035`、annotated `v0.6.0`（对象 `8cac9a60…`）、GitHub Release 与 Mooncakes 注册表 ZIP SHA-256 `4dcd82a0…97ef5` 均保持不变。
+- **Lab 主线与部署：** 合入 P6-B 设计系统（`3eb89ad`）、P6-A 首页（`9d21e6b`）、P6-C 视觉科学画廊（`a77b8dc`）、P6-D 独立视觉审计（`d777509`），主对话集成提交 `85dfdac`、single-demo 测试兼容提交 `24409af`、clear-demo 新首页导航适配 `5983b86` 与 clear-demo Tab 预算 `dc51642`；最终 Lab `main` = Pages 实际部署提交 = `dc51642a6f02f0f83c5c0793de14243a4c234667`。同提交检查见 [Lab CI](https://github.com/pu-007/gaborsight-lab/actions/runs/52714439406)、[Lab quality](https://github.com/pu-007/gaborsight-lab/actions/runs/52714439333)、[Lab Pages](https://github.com/pu-007/gaborsight-lab/actions/runs/52714439375)。
+- **静态站点内容：** `scripts/build-site.mbtx` 白名单由 10 文件扩展为 33 文件（12 个基础文件 + `gallery/` 21 文件），新增 `ui-tokens.css`、`home.css` 与视觉科学画廊；`pages.yml` 在部署前运行 `gallery_site.py`，`home_browser.py` 与 `ui_controls.py` 由 CI 覆盖；`tests/public_demo.py` 仍验证 `/gaborsight-lab/` 子路径、版本/commit 与同源 GET 审计。
+- **Workspace 交接：** 合并 P5 两分支与 P6-E 公开展示文档（`c2a32ba`、`cee3d93`、`26f8f47`），采纳 wt-17 未提交品牌返工到提交 `fe5ce38` 并重跑 `tools/branding/build.mbtx`；交接文档与完整证据索引见 `docs/agents/handoffs/P6-orca-review.md` 与私有目录 `.local/orca-handoff/P6/`。
