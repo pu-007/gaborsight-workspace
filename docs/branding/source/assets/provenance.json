@@ -1,0 +1,118 @@
+{
+  "assets": {
+    "lab-history-staircase.png": {
+      "role": "Lab history detail staircase chart; synthetic data",
+      "sha256": "9ae4c59a65dde6ae455c09bb94365b86d19b1b3c6b3aca761dae74dc8cf150aa",
+      "size": [
+        846,
+        327
+      ],
+      "source": "docs/images/history/history-detail-1440.webp crop (534,535,1380,862)"
+    },
+    "lab-preview-cards.png": {
+      "role": "Lab 2IFC three-target preview card row; synthetic data",
+      "sha256": "c0cab987ba1c1966b83b675b7915e3832e4339858caa32445b16976f956d0699",
+      "size": [
+        888,
+        340
+      ],
+      "source": "docs/images/preview/swapped.webp crop (276,350,1164,690)"
+    },
+    "science-gabor-2cpd-0deg.png": {
+      "linear_max": 0.7,
+      "linear_min": 0.323071,
+      "role": "science-stimulus",
+      "sha256": "4496c9bb32a4b6a6b53a1ece2a449439bce865735202572bbd052844033eefd7",
+      "shape": [
+        481,
+        481
+      ],
+      "size": [
+        481,
+        481
+      ]
+    },
+    "science-gabor-2p5cpd-30deg.png": {
+      "linear_max": 0.69747,
+      "linear_min": 0.309646,
+      "role": "science-stimulus",
+      "sha256": "b67e4ac813f27dd15820a433e9b35a8d5b96a1bffb3cfaa8cea1f68b6989787e",
+      "shape": [
+        481,
+        481
+      ],
+      "size": [
+        481,
+        481
+      ]
+    },
+    "science-gabor-4cpd-90deg.png": {
+      "linear_max": 0.7,
+      "linear_min": 0.313559,
+      "role": "science-stimulus",
+      "sha256": "a0ac4760c27a1a0e29b5d098ffe564e74924f27ce4fc3e222ef327d17f274513",
+      "shape": [
+        481,
+        481
+      ],
+      "size": [
+        481,
+        481
+      ]
+    },
+    "science-weibull-baseline.csv": {
+      "curve": "baseline T=0.40 slope=2.0 guess=0.5 lapse=0.02",
+      "role": "science-weibull-curve",
+      "rows": 101,
+      "sha256": "20af94e759c776cdc44d025ce53739438677e0f624a89482ca884bd016116b61",
+      "source_example": "examples/weibull_curves"
+    }
+  },
+  "colormap": [
+    {
+      "position": 0.0,
+      "rgb": [
+        10,
+        92,
+        104
+      ]
+    },
+    {
+      "position": 0.28,
+      "rgb": [
+        28,
+        156,
+        161
+      ]
+    },
+    {
+      "position": 0.5,
+      "rgb": [
+        23,
+        52,
+        74
+      ]
+    },
+    {
+      "position": 0.72,
+      "rgb": [
+        216,
+        148,
+        55
+      ]
+    },
+    {
+      "position": 1.0,
+      "rgb": [
+        244,
+        199,
+        102
+      ]
+    }
+  ],
+  "generator": "tools/branding/regenerate_assets.py",
+  "lab_commit": "12fa03529962718606214f534bcd47a3a263fad4",
+  "schema": "gaborsight-branding-assets-v1",
+  "science_commit": "9687f4c82bc9e3dfa822293c0aaa899fa19de201",
+  "science_sampler": "tools/branding/science_sampler/main.mbt"
+}

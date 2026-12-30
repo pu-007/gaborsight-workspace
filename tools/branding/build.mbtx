@@ -1,0 +1,45 @@
+---
+import {
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/env",
+}
+---
+
+///|
+async fn run(label : String, program : String, args : Array[String]) -> Unit raise {
+  println("== \{label} ==")
+  let result = @process.run(
+    program,
+    args,
+    stdin=Empty,
+    stdout=Collect,
+    stderr=Collect,
+  )
+  let out = result.stdout_text()
+  let err = result.stderr_text()
+  if out != "" {
+    println(out)
+  }
+  if err != "" {
+    println(err)
+  }
+  if result.exit_code != 0 {
+    fail("\{label} failed with exit code \{result.exit_code}")
+  }
+}
+
+///|
+async fn main {
+  let args = @env.args()[1:]
+  let recompose = args.contains("--recompose")
+  let passthrough = args.filter(arg => arg != "--recompose")
+  if recompose {
+    run("compose SVGs", "python3", [
+      "-B", "tools/branding/compose_svgs.py", "--direction", "split",
+    ])
+  }
+  run("render covers", "python3", [
+    "-B", "tools/branding/render.py", "--strict", "--report",
+    "docs/branding/previews/render-report.json", ..passthrough,
+  ])
+}
