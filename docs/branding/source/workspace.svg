@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="cover-title cover-desc">
   <title id="cover-title">GaborSight — From visual science to interactive experiments</title>
-  <desc id="cover-desc">Social preview for GaborSight Workspace. Left: GaborSight, from visual science to interactive experiments. Right: a Science Gabor stimulus feeding an actual Lab 2IFC preview crop, showing the shared open-source visual psychophysics stack.</desc>
+  <desc id="cover-desc">Social preview for GaborSight Workspace. Left: GaborSight, from visual science to interactive experiments. Right: a Science Gabor stimulus and the second interval of a Lab 2IFC preview with synthetic data. Science generates stimuli. Lab runs experiments.</desc>
   <defs>
     <style>
       text { font-family: 'Noto Sans', sans-serif; }
@@ -52,22 +52,19 @@
   <rect x="452" y="0" width="828" height="640" fill="#101826"/>
   <rect x="452" y="0" width="828" height="640" fill="url(#grid)"/>
   <text x="506" y="56" class="mono" font-size="11.5" fill="#94A9B7" letter-spacing="1.7">FIG. 03 / SCIENCE → LAB</text>
-  <text x="1230" y="56" text-anchor="end" class="mono" font-size="11.5" fill="#94A9B7" letter-spacing="1.5">OPEN SOURCE / MIT</text>
-  <clipPath id="ws-gabor-clip"><rect x="510" y="192" width="260" height="260" rx="5"/></clipPath>
-  <g clip-path="url(#ws-gabor-clip)"><image href="assets/science-gabor-2p5cpd-30deg.png" x="510" y="192" width="260" height="260" preserveAspectRatio="xMidYMid slice"/></g>
-  <rect x="510" y="192" width="260" height="260" rx="5" fill="none" stroke="#F5F1E6" stroke-opacity="0.20"/>
-  <clipPath id="ws-lab-clip"><rect x="822" y="249" width="400" height="153" rx="10"/></clipPath>
-  <g clip-path="url(#ws-lab-clip)"><image href="assets/lab-preview-cards.png" x="822" y="249" width="400" height="153" preserveAspectRatio="xMidYMid slice"/></g>
-  <rect x="822" y="249" width="400" height="153" rx="10" fill="none" stroke="#F5F1E6" stroke-opacity="0.18"/>
-  <line x1="780" y1="325" x2="808" y2="325" stroke="#E7A33C" stroke-width="1.5"/>
-  <polygon points="816,325 806,320.5 806,329.5" fill="#E7A33C"/>
-  <text x="510" y="174" class="mono" font-size="12.5" fill="#F5F1E6" letter-spacing="1.6">SCIENCE</text>
-  <text x="822" y="229" class="mono" font-size="12.5" fill="#F5F1E6" letter-spacing="1.6">LAB</text>
-  <text x="510" y="482" font-size="14" fill="#F5F1E6">Stimuli · geometry</text>
-  <text x="510" y="502" font-size="14" fill="#94A9B7">Photometry · psychophysics</text>
-  <text x="822" y="432" font-size="14" fill="#F5F1E6">2IFC · five modes</text>
-  <text x="822" y="452" font-size="14" fill="#94A9B7">History · export</text>
-  <line x1="510" y1="524" x2="1230" y2="524" stroke="#F5F1E6" stroke-opacity="0.16"/>
-  <text x="510" y="554" font-size="14.5" fill="#94A9B7">Science generates the stimulus. Lab presents it,</text>
-  <text x="510" y="578" font-size="14.5" fill="#94A9B7">records the session and exports the data.</text>
+  <text x="1230" y="56" text-anchor="end" class="mono" font-size="11.5" fill="#94A9B7" letter-spacing="1.5">SYNTHETIC DATA</text>
+  <clipPath id="ws-gabor-clip"><rect x="506" y="172" width="264" height="264" rx="10"/></clipPath>
+  <image href="assets/science-gabor-2p5cpd-30deg.png" x="506" y="172" width="264" height="264" clip-path="url(#ws-gabor-clip)"/>
+  <rect x="506" y="172" width="264" height="264" rx="10" fill="none" stroke="#F5F1E6" stroke-opacity="0.20"/>
+  <clipPath id="ws-lab-clip"><rect x="874" y="172" width="352" height="264" rx="10"/></clipPath>
+  <g clip-path="url(#ws-lab-clip)">
+    <svg x="874" y="172" width="352" height="264" viewBox="453 11 432 324">
+      <image href="assets/lab-preview-cards.png" width="888" height="340"/>
+    </svg>
+  </g>
+  <path d="M786 300 H834 V288 L858 304 L834 320 V308 H786 Z" fill="#E7A33C"/>
+  <text x="638" y="500" text-anchor="middle" class="serif" font-size="44" font-weight="700" fill="#F5F1E6">Science</text>
+  <text x="638" y="542" text-anchor="middle" font-size="24" fill="#94A9B7">Generates stimuli</text>
+  <text x="1050" y="500" text-anchor="middle" class="serif" font-size="44" font-weight="700" fill="#F5F1E6">Lab</text>
+  <text x="1050" y="542" text-anchor="middle" font-size="24" fill="#94A9B7">Runs experiments</text>
 </svg>

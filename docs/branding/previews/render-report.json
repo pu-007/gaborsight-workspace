@@ -100,21 +100,21 @@
     },
     "workspace": {
       "budget_ok": true,
-      "bytes": 101862,
+      "bytes": 98502,
       "embedded_images": [
         {
-          "h": 260,
+          "h": 264,
           "href": "assets/science-gabor-2p5cpd-30deg.png",
-          "w": 260,
-          "x": 510,
-          "y": 192
+          "w": 264,
+          "x": 506,
+          "y": 172
         },
         {
-          "h": 153,
+          "h": 277.03704833984375,
           "href": "assets/lab-preview-cards.png",
-          "w": 400,
-          "x": 822,
-          "y": 249
+          "w": 723.5555419921875,
+          "x": 504.8888854980469,
+          "y": 163.0370330810547
         }
       ],
       "fonts": [
@@ -134,7 +134,7 @@
         1280,
         640
       ],
-      "text_count": 20,
+      "text_count": 16,
       "text_ok": true,
       "text_overlaps": [],
       "text_violations": [],

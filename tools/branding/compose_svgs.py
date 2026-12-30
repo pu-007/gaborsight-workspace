@@ -507,61 +507,34 @@ def workspace_right_split(out_dir: Path) -> str:
         f'  <text x="506" y="56" class="mono" font-size="11.5" fill="{MUTED_INK}" letter-spacing="1.7">FIG. 03 / SCIENCE → LAB</text>\n'
     )
     out.append(
-        f'  <text x="1230" y="56" text-anchor="end" class="mono" font-size="11.5" fill="{MUTED_INK}" letter-spacing="1.5">OPEN SOURCE / MIT</text>\n'
+        f'  <text x="1230" y="56" text-anchor="end" class="mono" font-size="11.5" fill="{MUTED_INK}" letter-spacing="1.5">SYNTHETIC DATA</text>\n'
     )
-    # Science Gabor tile on the left of the hand-off, Lab preview on the right.
-    tx, ty, ts = 510, 192, 260
-    lx, ly, lw = 822, 249, 400
-    lh = round(lw * 340 / 888)
-    out.append(f'  <clipPath id="ws-gabor-clip"><rect x="{tx}" y="{ty}" width="{ts}" height="{ts}" rx="5"/></clipPath>\n')
+    # Align the stimulus and the second interval of the original 888×340 preview.
+    stimulus = asset_href("science-gabor-2p5cpd-30deg.png", out_dir)
+    preview = asset_href("lab-preview-cards.png", out_dir)
     out.append(
-        f'  <g clip-path="url(#ws-gabor-clip)"><image href="{asset_href("science-gabor-2p5cpd-30deg.png", out_dir)}" x="{tx}" y="{ty}" width="{ts}" height="{ts}" preserveAspectRatio="xMidYMid slice"/></g>\n'
+        '  <clipPath id="ws-gabor-clip"><rect x="506" y="172" width="264" height="264" rx="10"/></clipPath>\n'
+        f'  <image href="{stimulus}" x="506" y="172" width="264" height="264" clip-path="url(#ws-gabor-clip)"/>\n'
+        f'  <rect x="506" y="172" width="264" height="264" rx="10" fill="none" stroke="{CREAM}" stroke-opacity="0.20"/>\n'
+        '  <clipPath id="ws-lab-clip"><rect x="874" y="172" width="352" height="264" rx="10"/></clipPath>\n'
+        '  <g clip-path="url(#ws-lab-clip)">\n'
+        '    <svg x="874" y="172" width="352" height="264" viewBox="453 11 432 324">\n'
+        f'      <image href="{preview}" width="888" height="340"/>\n'
+        '    </svg>\n'
+        '  </g>\n'
     )
+    # The 8 px shaft remains two pixels thick in a 320 px social card.
     out.append(
-        f'  <rect x="{tx}" y="{ty}" width="{ts}" height="{ts}" rx="5" fill="none" stroke="{CREAM}" stroke-opacity="0.20"/>\n'
+        f'  <path d="M786 300 H834 V288 L858 304 L834 320 V308 H786 Z" fill="{AMBER}"/>\n'
     )
-    out.append(f'  <clipPath id="ws-lab-clip"><rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="10"/></clipPath>\n')
-    out.append(
-        f'  <g clip-path="url(#ws-lab-clip)"><image href="{asset_href("lab-preview-cards.png", out_dir)}" x="{lx}" y="{ly}" width="{lw}" height="{lh}" preserveAspectRatio="xMidYMid slice"/></g>\n'
-    )
-    out.append(
-        f'  <rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="10" fill="none" stroke="{CREAM}" stroke-opacity="0.18"/>\n'
-    )
-    # hand-off marker
-    mid_y = 325
-    out.append(
-        f'  <line x1="780" y1="{mid_y}" x2="808" y2="{mid_y}" stroke="{AMBER}" stroke-width="1.5"/>\n'
-    )
-    out.append(
-        f'  <polygon points="816,{mid_y} 806,{mid_y - 4.5} 806,{mid_y + 4.5}" fill="{AMBER}"/>\n'
-    )
-    out.append(
-        f'  <text x="510" y="174" class="mono" font-size="12.5" fill="{CREAM}" letter-spacing="1.6">SCIENCE</text>\n'
-    )
-    out.append(
-        f'  <text x="822" y="229" class="mono" font-size="12.5" fill="{CREAM}" letter-spacing="1.6">LAB</text>\n'
-    )
-    out.append(
-        f'  <text x="510" y="482" font-size="14" fill="{CREAM}">Stimuli · geometry</text>\n'
-    )
-    out.append(
-        f'  <text x="510" y="502" font-size="14" fill="{MUTED_INK}">Photometry · psychophysics</text>\n'
-    )
-    out.append(
-        f'  <text x="822" y="432" font-size="14" fill="{CREAM}">2IFC · five modes</text>\n'
-    )
-    out.append(
-        f'  <text x="822" y="452" font-size="14" fill="{MUTED_INK}">History · export</text>\n'
-    )
-    out.append(
-        f'  <line x1="510" y1="524" x2="1230" y2="524" stroke="{CREAM}" stroke-opacity="0.16"/>\n'
-    )
-    out.append(
-        f'  <text x="510" y="554" font-size="14.5" fill="{MUTED_INK}">Science generates the stimulus. Lab presents it,</text>\n'
-    )
-    out.append(
-        f'  <text x="510" y="578" font-size="14.5" fill="{MUTED_INK}">records the session and exports the data.</text>\n'
-    )
+    for center, role, action in [
+        (638, "Science", "Generates stimuli"),
+        (1050, "Lab", "Runs experiments"),
+    ]:
+        out.append(
+            f'  <text x="{center}" y="500" text-anchor="middle" class="serif" font-size="44" font-weight="700" fill="{CREAM}">{role}</text>\n'
+            f'  <text x="{center}" y="542" text-anchor="middle" font-size="24" fill="{MUTED_INK}">{action}</text>\n'
+        )
     return "".join(out)
 
 
@@ -570,8 +543,8 @@ def compose_workspace_split(out_dir: Path) -> str:
     desc = (
         "Social preview for GaborSight Workspace. Left: GaborSight, "
         "from visual science to interactive experiments. Right: a Science "
-        "Gabor stimulus feeding an actual Lab 2IFC preview crop, showing "
-        "the shared open-source visual psychophysics stack."
+        "Gabor stimulus and the second interval of a Lab 2IFC preview "
+        "with synthetic data. Science generates stimuli. Lab runs experiments."
     )
     out = [svg_open(title, desc)]
     out.append(
