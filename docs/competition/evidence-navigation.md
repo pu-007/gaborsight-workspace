@@ -1,8 +1,8 @@
 # 评审证据导航
 
-[赛事目录](README.md) · [Science 验收矩阵](acceptance-matrix-science.md) · [Lab 验收矩阵](acceptance-matrix-lab.md) · [Workspace 首页](../../README.md) · [项目演进](../story/evolution.md) · [工程案例](../cases/README.md) · [文档地图](../README.md)
+[赛事目录](README.md) · [Science 验收矩阵](acceptance-matrix-science.md) · [Lab 验收矩阵](acceptance-matrix-lab.md) · [Workspace 首页](../../README.md) · [三分钟介绍](three-minute-introduction.md) · [十分钟演示](ten-minute-demo.md) · [四维证据](quarterly-evidence.md) · [项目演进](../story/evolution.md) · [工程案例](../cases/README.md) · [文档地图](../README.md)
 
-本页给第一次接触 GaborSight 的评委一条最短路径：先知道去哪跑、看什么、怎样独立核对，再按四项维度查证据和边界。这里不虚构官方评分或第三方采用；项目状态以 [进度](../../PROGRESS.md) 和[版本清单](../../repositories.tsv) 为准。截至 2026-12-29：Science 与 Lab 已发布最新版本均为 `0.5.0`，两仓主线为 `0.6.0` 未发布候选（Science `8f8d24c`、Lab `a7c861e`）；项目已通过赛事初审，不代表正式终验或获奖。
+本页给第一次接触 GaborSight 的评委一条最短路径：先知道去哪跑、看什么、怎样独立核对，再按四项维度查证据和边界。这里不虚构官方评分或第三方采用；项目状态以 [进度](../../PROGRESS.md) 和[版本清单](../../repositories.tsv) 为准。截至 2026-12-30：Science 与 Lab 已发布最新版本均为 `0.5.0`，两仓主线为 `0.6.0` 未发布候选（Science `9687f4c`、Lab `0286a4f`；Lab 仍依赖注册表 Science `0.5.0`），P3 已完成干净环境复验、并发归档修复、发布前本地检查和展示材料补齐；项目已通过赛事初审，不代表正式终验或获奖。
 
 ## 十分钟路径
 

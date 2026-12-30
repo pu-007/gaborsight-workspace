@@ -39,7 +39,7 @@
   <text x="58" y="504" font-size="13" fill="#374151">把最小样例加入窄测试、CI、证明契约或视觉断言；记录命令、SHA、结果与仍存限制</text>
   <text x="58" y="521" font-size="12" fill="#6b7280">删除旧证据或改变规则前先确认替代入口与负责人批准</text>
 
-  <path d="M 40 500 L 20 500 L 20 109 L 40 109" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M 40 500 L 30 500 L 30 109 L 40 109" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
   <polygon points="36,102 46,109 36,116" fill="#94a3b8"/>
   <text x="16" y="300" font-size="11" fill="#6b7280" text-anchor="middle" transform="rotate(-90 16 300)">同类问题复发时重开记录并补规则或自动化</text>
 

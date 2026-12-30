@@ -39,7 +39,7 @@
 
 - Windows 原生 RC3（Lab `005bb76` / `77917bc` 工作树）：`moon fmt --check`、`moon check --deny-warn`、`moon build --target js`、`moon test cmd/web --target js --deny-warn` 42/42。
 - WSL Arch Linux RC2：`tests/legacy_registry.mbtx`、`tests/clear_demo.py --combined`、`tests/recompute_clear_demo.py --combined`、`tests/triplet-browser.mbtx`、`tests/recompute-triplet.mbtx`、单图 0.3.0 演示与 `tests/recompute_single_session.py`、旧 0.1.0 升级与复算均通过；Lab CI [52432718927](https://github.com/pu-007/gaborsight-lab/actions/runs/52432718927) 与发布提交 CI [52434373588](https://github.com/pu-007/gaborsight-lab/actions/runs/52434373588) 成功。
-- 独立复核：Science 0.2.0 候选与 Lab 恢复/0.3.0 修复均有独立只读复核记录（见 [GS-014 记录](../../tasks/active/GS-014.md#独立复核恢复验收与-science-020-候选) 与[Lab 0.3.0 接入验证](../../tasks/active/GS-014.md#lab-030-接入验证与反馈-02-闭环)），本轮未发现阻断。
+- 独立复核：Science 0.2.0 候选与 Lab 恢复/0.3.0 修复均有独立只读复核记录（见 [GS-014 记录](../../tasks/active/GS-014.md#独立复核恢复验收与-science-020-候选--12-月-28-日) 与[Lab 0.3.0 接入验证](../../tasks/active/GS-014.md#lab-030-接入验证与反馈-02-闭环)），本轮未发现阻断。
 - 残余风险：本轮只验证合成数据与 Linux 无头 Chromium；实机亮度、发光时序、物理换屏/系统切窗、读屏、跨标签并发和真实人体作答未验证；移图与拥挤模式仍待实现；三图/清晰图像的测量估计与跨条件汇总留待后续版本。
 
 ## 结论

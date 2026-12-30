@@ -1,0 +1,179 @@
+# 十分钟现场演示路线
+
+[赛事目录](README.md) · [三分钟介绍](three-minute-introduction.md) ·
+[评审证据导航](evidence-navigation.md) · [Workspace 首页](../../README.md)
+
+准备一个 Linux / WSL 终端（装有 MoonBit `0.1.20261218` / RC3、Python 3、Node.js、
+Linux Chromium Headless Shell）和一个已构建的 Lab 静态服务；演示前记录当前完整
+SHA 和工作树状态。任何命令若因环境或网络失败，立即切换到本节给出的固定截图或
+文档证据，不现场修改依赖、不执行发布/上传。
+
+## 时间分配总览
+
+| 时间 | 段落 | 打开/执行 | 备用证据 |
+|---|---|---|---|
+| 0:00–1:00 | 项目是什么 | Workspace 首页、架构图 | `docs/images/architecture.svg`、README |
+| 1:00–2:30 | Science 第一张图 | Science 源码根运行 spacing、generate_stimulus | 首页 GIF/WebP、Quickstart 预期输出 |
+| 2:30–4:00 | 四端与局部渲染 | 换 target 运行 frame；看 benchmark/内存图 | `docs/benchmarks.md`、benchmark-*.svg |
+| 4:00–5:30 | Lab 五种模式与配置 | 打开 Lab 首页、配置页 | `docs/images/quality/single-1440x900-dpr1-entry.webp`、`config-page-default.webp` |
+| 5:30–7:00 | 校准、作答、历史趋势 | Lab 训练入口或历史路由 | `history-detail-1440.webp`、`full-spacing-result.webp` |
+| 7:00–8:30 | 备份恢复与下载复算 | `?mode=backup` 或本地 backup 回归 | backup 浏览器测试、`docs/backup-and-restore.md` |
+| 8:30–9:30 | MoonBit 类型、证明、AI 反例 | `moon test`/`moonx validation/prove.mbtx`/P3 反例 | proof 文档、质量矩阵、工程案例 |
+| 9:30–10:00 | 两个独立消费者 | 运行 `consumers/` 两个模块测试 | `docs/independent-consumers.md` |
+
+## 1. 0:00–1:00 项目定位（1 分钟）
+
+打开 [Workspace README](../../README.md) 或[架构图](../images/architecture.svg)，
+用一句话说明：Science 是独立心理物理库，Lab 是 MoonBit + Rabbita 浏览器应用，
+Workspace 记录证据；当前已发布最新为 `0.5.0`，主线是未发布的 `0.6.0` 候选。
+
+可展示：`repositories.tsv`、Lab 的五模式表、[验收矩阵](acceptance-matrix-science.md)。
+
+## 2. 1:00–2:30 Science：从参数到真实 Gabor 图（1.5 分钟）
+
+在 Science 源码根目录（干净克隆或当前工作树，固定 SHA）运行：
+
+```sh
+moon run examples/spacing
+set -o pipefail
+moon run examples/generate_stimulus --target native | python3 validation/frame.py
+```
+
+预期看到 `spacing` 第二行：
+
+```text
+3 wavelengths at 6 cpd = 0.5 deg
+```
+
+以及帧校验末行：
+
+```text
+Exact gray8 matches: 42461
+```
+
+讲解：同一个“3”在 `Wavelengths(3.0)` 和 `Sigmas(3.0)` 中走不同分支；七个合成
+场景的 42,461 个 gray8 字节由独立 Python 参考逐字节匹配，比较的是原始缓冲而非
+截图。打开 [Science README](https://github.com/pu-007/gaborsight-science#readme)
+里的 `oblique` 图和 `docs/quickstart.md` 的灰度 `218`/`188` 解释。
+
+失败备用：直接打开 `gaborsight-science-frame/README.mbt.md` 的图与诊断，或
+[Science Quickstart](https://github.com/pu-007/gaborsight-science/blob/main/docs/quickstart.md)。
+
+## 3. 2:30–4:00 四端与局部渲染（1.5 分钟）
+
+运行 JS 目标作跨端展示（native 已跑过）：
+
+```sh
+moon run examples/generate_stimulus --target js | python3 validation/frame.py
+```
+
+预期仍为 `Exact gray8 matches: 42461`；说明 native、JS、Wasm、Wasm GC 共享同一
+套测试和生成器契约（四端各 139 项测试）。若要现场展示局部窗口，可运行：
+
+```sh
+moon run examples/benchmark --target native --backend native | head -5
+```
+
+但该命令耗时较长，演示时优先展示已经生成的
+[benchmark 图](https://github.com/pu-007/gaborsight-science/blob/main/docs/benchmarks.md)：
+`benchmark-backends.svg`、`benchmark-scaling.svg`、`benchmark-memory.svg`。讲解
+4K 画布上只生成 512×512 局部窗口、Bayer 相位和局部/全帧一致性的独立审计；强调
+这些是开发机性能/内存与公式级审计，不是屏幕发光时序测量。
+
+失败备用：展示 `gaborsight-science/docs/benchmarks.md` 的表格和负对照说明。
+
+## 4. 4:00–5:30 Lab 五种模式和配置（1.5 分钟）
+
+如果本地已构建 Lab，打开首页：
+
+- `http://127.0.0.1:4178/`：指出单图、三图（演示与完整实验分开）、清晰图像
+  （演示与完整）、移图、拥挤中心存在性和拥挤方向识别的入口。
+- 打开 `?mode=single&session=a&configure=1`：切换“快速演示 / 标准练习 / 完整流程 /
+  自定义实验”，展示参数校验和配置摘要；说明非默认配置保存不可变
+  `config_snapshot` 并使用 `:cfg:<fingerprint>` 独立存储键，不会覆盖旧历史。
+- 若没有可用服务，打开固定截图：
+  `docs/images/quality/single-1440x900-dpr1-entry.webp` 和
+  `docs/images/config-page-default.webp`。
+
+讲解：四题演示与完整实验有自己的协议 ID、存储键和结果字段；短阶梯用于流程/
+教学，完整流程更长反转上限，侧翼间距标为探索性估计。
+
+## 5. 5:30–7:00 校准、正式作答、结果、历史和趋势（1.5 分钟）
+
+从 Lab 首页进入单图或三图完整实验，按界面做一次合成校准（演示可用卡宽 401 CSS
+px、视距 500 mm），说明练习不写入正式记录；正式作答后的结果页显示阈值或具体
+缺失原因（没有有效作答、反转不足等），不补零。退出全屏后打开：
+
+`http://127.0.0.1:4178/?view=history`
+
+展示含有多条记录的历史中心：按模式/协议/类型/状态/日期筛选、单次详情与阶梯
+曲线、趋势分组和条件对照。历史只读展示，不修改旧检查点；不同配置、单位、校准
+或类型不会被强行合并为一条趋势。
+
+演示时间不够时，直接打开：
+`docs/images/history/history-detail-1440.webp`、
+`docs/images/history/history-trend-1440.webp`、
+`docs/images/full-spacing-result.webp`（三图完整实验 2.738613λ，7 次有效、0 次无效）。
+
+失败备用：用 `tests/full_modes.py`、`tests/integration_acceptance.py` 的记录和
+[Lab 历史文档](https://github.com/pu-007/gaborsight-lab/blob/main/docs/history.md)。
+
+## 6. 7:00–8:30 备份恢复与下载复算（1.5 分钟）
+
+打开 `http://127.0.0.1:4178/?mode=backup`，选择一个合成备份（例如
+`tests/fixtures/backup/current-backup.json`）：
+
+1. 预览显示记录总数、可导入/已存在/冲突/损坏计数；取消不修改任何键。
+2. 确认后只写入只读导入命名空间，不覆盖实时训练槽位；再次导入幂等。
+3. 若时间允许，在历史中心查看导入只读记录并导出；独立 Python 参考从下载的
+   JSON/CSV 重放抽题、计划、阶梯、阈值或缺失原因。
+
+命令行备用（Lab 源码根，需要已有 `stamp.json` 和 Linux Chromium）：
+
+```sh
+python -B tests/quality_all.py "$PWD" "$PWD/_build/backup-demo" \
+  --stamp /path/to/science-stamp.json --groups backup
+```
+
+结果预期：`backup: ok`。展示 `docs/images/backup-preview.webp`（若现场无服务）；
+说明导入失败会逆序回滚、隔离原件不进入趋势/恢复、同标识不同内容不覆盖。
+
+## 7. 8:30–9:30 MoonBit 类型、证明和 AI 发现的反例（1 分钟）
+
+在 Science 根运行（或展示已保存结果）：
+
+```sh
+moonx validation/prove.mbtx
+```
+
+预期：frame 18 + staircase 2 + two_interval 2 = 22 个目标通过。说明证明只覆盖
+离散规则/前提，不证明浮点精度或科学假设；Windows 上 `moon prove` 有工具链
+harness 异常，所以证明在 Linux/WSL 和 CI 运行。
+
+再展示 P3 独立验收发现的两个真实问题：Lab 不同标签并发归档时历史索引丢失条目
+（已用全局保存锁内归档修复并加入 `quality_tabs.py`）；Science heavy 工作流的
+SciPy 管线缺少示例输入、内存探针名称与 Linux 产物不符（已修复并重跑）。强调
+“先写失败反例、再修复、后独立复算”的流程，而不是只报测试数字。证据见
+[工程案例](../cases/README.md)、[问题簿](../verification/incidents.md) 和
+[质量矩阵](https://github.com/pu-007/gaborsight-lab/blob/main/docs/quality-matrix.md)。
+
+## 8. 9:30–10:00 两个独立消费者（0.5 分钟）
+
+在 Science 的 `consumers/gabor-stimulus-cli` 和 `consumers/psychophysics-sim` 分别
+运行（首次需 `moon update`）：
+
+```sh
+moon test --deny-warn
+```
+
+预期各自通过 7 项和 6 项单元测试；它们依赖已发布 `0.5.0` 包，不导入 Lab、浏览器
+或私有源码。强调这是项目自带的消费者示例，不是第三方采用；它证明公开 API 能
+离开主仓单独构建和运行。证据见
+[Science 独立消费者](https://github.com/pu-007/gaborsight-science/blob/main/docs/independent-consumers.md)。
+
+## 结束口播
+
+“这就是 GaborSight：一个可独立核对、跨四端运行的 MoonBit 心理物理库，加一个能
+真实完成五种训练和长期记录流程的浏览器应用。当前 `0.5.0` 已发布，`0.6.0` 在
+主线候选，代码、失败反例和复跑证据都在三个公开仓库里。”不要把候选说成已发布，
+也不要声称临床有效性或第三方采用。

@@ -11,7 +11,8 @@
 | 刚接触项目，为什么四个仓库 | [条纹、间距与术语图解](project/README.md) → [范围决策](decisions/README.md) | [版本清单](../repositories.tsv) |
 | 想理解项目为什么这样演进 | [项目演进](story/evolution.md) → [工程案例](cases/README.md) | [评审证据导航](competition/evidence-navigation.md) |
 | 用 MoonBit / AI Agent 协作开发 | [官方 Skills 与 AI 原生开发](moonbit/ai-native.md) → [协作方式](collaboration.md) | [官方技能安装](moonbit/skills.md) |
-| 首次浏览或按维度找评审证据 | [评审证据导航](competition/evidence-navigation.md) | 十分钟路径 · 四项维度 · 仍未完成范围 |
+| 首次浏览或按维度找评审证据 | [评审证据导航](competition/evidence-navigation.md) · [三分钟介绍](competition/three-minute-introduction.md) · [十分钟演示](competition/ten-minute-demo.md) · [四维证据](competition/quarterly-evidence.md) | 十分钟路径 · 四项维度 · 仍未完成范围 |
+| 查看 0.6.0 发布说明草稿 | [Science 草稿](releases/science-0.6.0-draft.md) · [Lab 草稿](releases/lab-0.6.0-draft.md) | 仅草稿；未发布、未创建 Release |
 | 想使用通用库 | [架构](architecture/README.md) → [Science 文档](https://github.com/pu-007/gaborsight-science/blob/main/docs/README.md) | 运行 `moon -C gaborsight-science run examples/spacing` |
 | 想做长期训练 | [五模式目标](project/training.md) → [数据流](architecture/contracts.md) | [Lab 实际能力](https://github.com/pu-007/gaborsight-lab#readme) |
 | 接手一个任务 | [任务索引](../tasks/README.md) → [Windows 开发与 WSL 复核](agents/workflow.md#windows-开发与-wsl-复核) → [MoonBit 工具](moonbit/README.md) | [验收方法](verification/README.md) |
