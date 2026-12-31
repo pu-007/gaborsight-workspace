@@ -12,7 +12,7 @@
 | 2. 公开仓库和历史 | 通过 | 可公开克隆。检出上列 SHA 后 `git rev-list --count HEAD` 得 131。[提交历史](https://github.com/pu-007/gaborsight-lab/commits/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0) · [从发布源到复验提交](https://github.com/pu-007/gaborsight-lab/compare/12fa03529962718606214f534bcd47a3a263fad4...02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0) |
 | 3. 结构和核心功能 | 两档通过 | 单图从校准、练习、失焦重试到恢复、导出、复算可跑。五模式的业务状态、历史、备份和浏览器适配可分别核查。[应用结构](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/docs/application.md) · [质量作业](https://github.com/pu-007/gaborsight-lab/actions/runs/52889367006) |
 | 4. README 的安装与示例 | 通过，归档有勘误 | GitHub 的构建、首次练习和下载示例可复现。两张图来自 [`0db2a58`](https://github.com/pu-007/gaborsight-lab/tree/0db2a58472328058abbb7af893ebf5375ab56050)。主线已标明截图来源和部署版本入口。包内第 64 行仍链接 `0.5.0`。[本地运行](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/README.md#L44-L58) · [截图说明](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/README.md#L11) · [版本说明](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/README.md#L102) · [包内原文](https://github.com/pu-007/gaborsight-lab/blob/12fa03529962718606214f534bcd47a3a263fad4/README.md#L64) |
-| 5. 同提交 CI | 运行中 | 11:01 单图第 24 步及后续五步通过，第 30 步运行中，第 31 步待执行。[工作流](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/.github/workflows/ci.yml#L46-L113) · [作业](https://github.com/pu-007/gaborsight-lab/actions/runs/52889367051/job/163737343376) |
+| 5. 同提交 CI | 通过 | 第 24 步单图下载复算及后续七步均通过，verify 作业成功。[工作流](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/.github/workflows/ci.yml#L46-L113) · [作业](https://github.com/pu-007/gaborsight-lab/actions/runs/52889367051/job/163737343376) |
 | 6. 可运行示例 | 通过 | `moon build` 后 `python -B tests/preview.py`，360 与 1200 宽度的预览、校准通过。公网版见下方 Pages 记录。[预览脚本](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/tests/preview.py) · [在线体验](https://pu-007.github.io/gaborsight-lab/) |
 | 7. 核心测试与反例 | 通过 | `moon test --target js --deny-warn` 为 110/110。两档单图复算、焦点切换、旧版兼容通过。两档均拒绝阻断聚焦、隐藏轮廓、零宽、透明和隐藏结果区。[白盒测试](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/cmd/web/backup_wbtest.mbt) · [焦点断言](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/tests/single-demo.mbtx#L219-L252) · [复算](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/tests/recompute_single_session.py) |
 | 8. Mooncakes | 通过 | `moon add pu-007/gaborsight-lab@0.6.0` 下载源码。`moonx scripts/release.mbtx verify 0.6.0` 在仓库根核对并独立构建。ZIP 206 文件、4,371,898 字节，SHA-256 `4dcd82a0fc56d485e179f6ef66ff1c866a8366172495c83e24473d2d5dc97ef5`。发布包 JS 98/98，两档单图与复算通过。[包](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.0) · [发布源 `12fa035`](https://github.com/pu-007/gaborsight-lab/tree/12fa03529962718606214f534bcd47a3a263fad4) · [发布 CI](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934533) · [quality](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934499) |
@@ -54,10 +54,10 @@
 | 27 | 三图、4K 与下载回放 | 通过 |
 | 28 | 清晰图像与五模式恢复 | 通过 |
 | 29 | 完整自适应三图与清晰图像 | 通过 |
-| 30 | 完整模式失败、恢复与有效次数边界 | 11:01:08 开始，运行中 |
-| 31 | 备份独立复算 | 待执行 |
+| 30 | 完整模式失败、恢复与有效次数边界 | 11:02:44 通过 |
+| 31 | 备份独立复算 | 11:02:44 通过 |
 
-11:01:32（北京时间）核对 [主 CI](https://github.com/pu-007/gaborsight-lab/actions/runs/52889367051/job/163737343376) 如上。[quality](https://github.com/pu-007/gaborsight-lab/actions/runs/52889367006) 的 quick、concurrency、integration、history、config、backup 成功，手动 full 跳过。[Pages](https://github.com/pu-007/gaborsight-lab/actions/runs/52889367117) 的 build、deploy、verify-public 均成功。[公网版本](https://pu-007.github.io/gaborsight-lab/version.json) 与本地构建逐字节相同，返回页首完整提交、Lab 和 Science 版本 `0.6.0`、来源 `registry` 和 Science 摘要 `3d93a390…64ffc`。
+12 月 31 日（北京时间），[主 CI](https://github.com/pu-007/gaborsight-lab/actions/runs/52889367051/job/163737343376) 成功。[quality](https://github.com/pu-007/gaborsight-lab/actions/runs/52889367006) 的 quick、concurrency、integration、history、config、backup 成功，手动 full 跳过。[Pages](https://github.com/pu-007/gaborsight-lab/actions/runs/52889367117) 的 build、deploy、verify-public 均成功。[公网版本](https://pu-007.github.io/gaborsight-lab/version.json) 与本地构建逐字节相同，返回页首完整提交、Lab 和 Science 版本 `0.6.0`、来源 `registry` 和 Science 摘要 `3d93a390…64ffc`。
 
 ### 单图复跑
 
@@ -76,7 +76,7 @@ python -B tests/recompute_single_session.py "$out/single/1440x900-dpr1" "$out/si
 
 ### 语言统计
 
-- **GitHub 实测**　12 月 31 日 10:54（北京时间），同一 GraphQL 查询返回 `main` 的 `02cbff0` 与仓库语言字节数，MoonBit 1,146,438、Python 1,142,432、CSS 142,389、HTML 66,914、JavaScript 10,476。10:57 [Languages](https://api.github.com/repos/pu-007/gaborsight-lab/languages) 读数一致。02:33 的历史读数依次为 859,495、863,882、123,454、62,213、6,664。
+- **GitHub 实测**　12 月 31 日 10:54（北京时间），同一 GraphQL 查询返回 `main` 的 `02cbff0` 与仓库语言字节数，MoonBit 1,146,438、Python 1,142,432、CSS 142,389、HTML 66,914、JavaScript 10,476。10:57 和 11:06 [Languages](https://api.github.com/repos/pu-007/gaborsight-lab/languages) 读数一致。02:33 的历史读数依次为 859,495、863,882、123,454、62,213、6,664。
 - **固定提交**　`git ls-tree -rl HEAD` 共 339 个文件、15,845,003 字节。70 个 `.mbt` 共 926,030 字节，48 个生产文件含平台 FFI 共 709,424 字节，22 个白盒测试 216,606 字节。16 个 `.mbtx` 脚本 232,389 字节。37 个 Python 文件 1,142,780 字节，其中浏览器测试与独立下载复算等 `tests/` 文件 1,124,787 字节，画廊资产工具 17,993 字节。[实现分工](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/README.md#L87) · [测试目录](https://github.com/pu-007/gaborsight-lab/tree/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/tests)
 - **与实测对照**　16 个 `.mbtx` 命中属性。按 `.mbt`、清单和全部脚本相加，926,030 + 1,241 + 232,389 = 1,159,660 字节。扣除 `docs/preview.mbtx` 的 12,346 字节，得到 1,147,314，比平台多 876。与 `958fc06` 相比，单图脚本、画廊测试与页面分别增加 876、348、60 字节，恰与按上述口径及剔除 HTML 夹具后 MoonBit、Python、HTML 的差额相同。平台接口按仓库汇总，无法指定 SHA。[规则](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/.gitattributes) · [旧快照与分账决策](../decisions/0003-moonbit-first.md)
 

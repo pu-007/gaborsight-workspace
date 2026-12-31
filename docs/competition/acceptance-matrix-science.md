@@ -26,7 +26,7 @@ Lab `0.6.0` 和 [Pages 部署](https://github.com/pu-007/gaborsight-lab/actions/
 
 ### 语言统计
 
-- **GitHub 实测**　12 月 31 日 10:54（北京时间），同一 GraphQL 查询返回 `main` 的 `28e1445` 与仓库语言字节数，MoonBit 395,662、Python 368,946、JavaScript 1,797。10:57 [Languages](https://api.github.com/repos/pu-007/gaborsight-science/languages) 读数一致。02:33 的历史读数依次为 352,533、363,834、1,797。
+- **GitHub 实测**　12 月 31 日 10:54（北京时间），同一 GraphQL 查询返回 `main` 的 `28e1445` 与仓库语言字节数，MoonBit 395,662、Python 368,946、JavaScript 1,797。10:57 和 11:06 [Languages](https://api.github.com/repos/pu-007/gaborsight-science/languages) 读数一致。02:33 的历史读数依次为 352,533、363,834、1,797。
 - **固定提交**　`git ls-tree -rl HEAD` 共 413 个文件、2,693,263 字节。95 个 `.mbt` 共 457,467 字节，其中 31 个库实现与规格文件 109,250 字节。3 个 `.mbtp` 证明文件 8,712 字节。4 个 `.mbtx` 脚本 43,129 字节。47 个 Python 文件 368,946 字节都在 `validation/`，负责独立参考、NumPy 帧审计、SciPy 拟合对照等。[历史清单口径](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/moonbit-first.md#L68) · [历史文件明细](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/moonbit-first-inventory.tsv)
 - **与实测对照**　457,467（`.mbt`）+ 7,356（清单）− 112,290（`examples/` 中两类文件）+ 43,129（`.mbtx`）= 395,662。`git check-attr linguist-language -- validation/prove.mbtx` 可核对脚本属性。只有 4 个 `.mbtx` 命中，合计与本次平台读数相符。[规则](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/.gitattributes) · [分账决策](../decisions/0003-moonbit-first.md)
 

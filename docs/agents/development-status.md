@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Workspace 起点 | `6554ad25d21086a8f02c1b05bea257c63135a875` | [文档检查通过](https://github.com/pu-007/gaborsight-workspace/actions/runs/52808439070) |
 | Science | `28e1445ff5a4e4ab8091cda8f16daba34616f307` | [CI 通过，两种整数模型分别通过 22、30 项](../competition/acceptance-matrix-science.md) |
-| Lab | `02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0` | [11:01 主 CI 运行中，quality、Pages 成功，轮廓负例通过](../competition/acceptance-matrix-lab.md) |
+| Lab | `02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0` | [主 CI 第 24–31 步均通过，quality、Pages 成功](../competition/acceptance-matrix-lab.md) |
 | Archive | `4f2a8015618bddd58967801729bee731f097fd1a` | 清单中的只读历史归档，本轮未核对远端 |
 
 - 在线体验：<https://pu-007.github.io/gaborsight-lab/>（页脚与 `version.json` 显示实际部署提交）。
@@ -74,4 +74,4 @@
 
 ## 下一步
 
-核对 Lab 主 CI 第 30、31 步和最终结论。赛事终验待负责人确认。复验请从[联验基线](../../repositories.tsv)检出两仓固定提交，按 [GS-021](../../tasks/active/GS-021.md#lab-最终提交的最小复验) 复跑。[复现环境](../engineering/build.md#wsl-无头全量复现)
+赛事终验待负责人确认。复验请从[联验基线](../../repositories.tsv)检出两仓固定提交，按 [GS-021](../../tasks/active/GS-021.md#lab-最终提交的最小复验) 复跑。[复现环境](../engineering/build.md#wsl-无头全量复现)
