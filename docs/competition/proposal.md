@@ -1,6 +1,6 @@
 # 十二月项目申报书：填写格式与参考样本
 
-[当月清单](checklist.md) · [Science 讨论草稿](science-discussion-draft.md) · [Lab 讨论草稿](lab-discussion-draft.md)
+[当月清单](checklist.md) · [Science 讨论草稿](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/competition/science-discussion-draft.md) · [Lab 讨论草稿](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/competition/lab-discussion-draft.md)
 
 每个项目各写一页以内的 Markdown。**正式申报书须由参赛者本人独立撰写，不使用 AI 编写。** 两篇讨论稿只供核实事实和选择素材，不能直接提交。不要把真实联系方式写进公开仓库。
 

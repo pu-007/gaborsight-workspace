@@ -1,10 +1,8 @@
-# GaborSight P6 产品视觉升级与 Orca 验收交接
+# P6 视觉升级与验收记录 · 2026-12-30
 
-[文档地图](../../README.md) · [当前进度](../../../PROGRESS.md) · [阶段目标](../../../GOALS.md) · [任务 GS-018](../../../tasks/active/GS-018.md) · [开发状态](../development-status.md) · [品牌规范](../../branding/README.md) · [发布说明](../../releases/README.md)
+[文档地图](../../README.md) · [当前进度](../../../PROGRESS.md) · [阶段目标](../../../GOALS.md) · [任务 GS-018](../../../tasks/history/GS-018.md) · [开发状态](../development-status.md) · [品牌规范](../../branding/README.md) · [发布说明](../../releases/README.md)
 
-本文件交接 2026-12-30 完成的 P6（产品视觉升级、首页与设计系统、视觉科学画廊、独立视觉审计、Workspace 品牌与公开展示整合）。主线已合并、联合验证并推送；Lab GitHub Pages 已部署。本交接写给 WSL Orca `gs-lead` 做独立复核，不替代任务记录、原始报告或私有证据。
-
-**边界先说清楚：** P6 只改视觉、信息架构、静态展示与测试/构建接线。没有改 Science，没有改 Lab 的测量像素、显示几何、校准、作答时序、随机种子、阶梯逻辑、旧存储协议、历史导入/导出或备份语义；没有发布新版本，没有移动 `v0.6.0` 标签/Release，没有清理工作树或原始证据，没有操作桌面。保持非临床、探索性侧翼间距、合成观察者、无头浏览器不等于实体显示器、自动 a11y 不等于真实读屏等证据边界。
+本页记录 12 月 30 日 Lab `dc51642` 的页面、设计、浏览器命令和截图。下文的主线、部署与工作树均指 P6 当时的现场。[P6.1 修订](../../../tasks/history/GS-019.md) · [P6.2 本地集成](../../../tasks/history/GS-020.md) · [12 月 31 日公开联验](../../../tasks/history/GS-021.md)
 
 ## 1. 项目概述
 
@@ -59,8 +57,6 @@ GaborSight 由三个公开仓库组成：
 - `index.html` 加载顺序固定为 `ui-tokens.css` → `lab.css` → `history.css` → `home.css`；`home_gallery_ready=true` 打开首页画廊入口。
 - `scripts/build-site.mbtx` 白名单扩为 **33 文件**（12 基础 + `gallery/` 21）；递归建立 `gallery/` 子目录，对画廊文本类文件执行公开文本检查；`tests/public_demo.py` allowlist 同步；`pages.yml` 增加 `gallery_site.py` 验收与库存检查；`scripts/release.mbtx` 白名单补充 `home.css`、`ui-tokens.css`、`gallery/`，但本轮未执行发布。
 - `scripts/gallery-assets.py` 固定 Workspace 提交为 `fe5ce38…`，从最终品牌提交重建 3 张封面与 3 张 Gabor 图版等 17 个资产（约 638,833 字节），`--check` 通过。
-
-**并行任务监听等待方式（给 Orca 参考）：** 主对话在工作树之外用 MoonBit 脚本 `watch_p6.mbtx` 轮询 7 个 worktree（5 个 P6 任务与 P5 的 wt-17/wt-19）每 10 秒读取 HEAD、工作区状态、未跟踪文件与 diff 摘要，仅在有变化时输出；当 5 个 P6 任务分支都出现提交且工作区干净时打印 `ALL_P6_BRANCHES_COMMITTED_AND_CLEAN` 并退出。Mbtx 运行超过前台宽限会自动转为后台 job，用 `job_output`/`job_wait` 读取结果，不轮询 shell。该脚本位于本会话 scratch（`.openseek/sessions/desktop-20261230-062119-695-966994282/scratch/watch_p6.mbtx`），仅作为本次等待的记录。
 
 ## 4. 实际产品变化
 
@@ -276,76 +272,6 @@ python -B tests/quality_all.py "$PWD" /tmp/gs-quality-final2 --stamp "$STAMP" --
 
 **未完成/未验证：** 真实屏幕阅读器、实体显示器亮度/时序/视距、多窗口物理焦点、第三方采用、长期训练效果或临床结果未验证；P6-D 基线 26 张与全部前后截图未逐张人工读图；公网最终部署 `dc51642` 的 `version.json` 与完整 `public_demo.py --expect-commit` 已复验 PASS（287 请求），画廊重捕获结果记录在 `manifests/final-status.md`。
 
-## 11. 给 Orca gs-lead 的独立复核入口
+## 后续复核
 
-### 11.1 工程复核起点（先在独立检出/干净工作树核对）
-
-1. 拉取三仓远端并核对 SHA：Science `dc0dd31`、Lab `dc51642`、Workspace 本交接提交；`git status --short --branch` 应干净；检查 Lab `dc51642` 的父提交 `5983b86`/`24409af`/`85dfdac` 与 Workspace `fe5ce38` 的四项品牌返工是否都在。
-2. 按第 8 节命令复跑：Lab Windows `moon fmt --check`、`moon check --deny-warn`、`moon test --deny-warn`（99/99）、`moon test scripts/release.mbtx --target wasm --deny-warn`（7/7）、`moon test scripts/build-site.mbtx --target wasm --deny-warn`（2/2）、`moonx scripts/build-site.mbtx --output _site --commit test`（33 files）；WSL 环境按 `docs/testing.md` 复跑 `public_demo.py`、`home_browser.py`、`ui_controls.py`、`gallery_site.py`、`visual_audit_gate.py`、`single-demo.mbtx`、`quality_all.py --groups all --parallel 2`，以及 CI 的 `clear_demo.py --combined`（本次修复重点）。
-3. 易出问题的位置：`tests/clear_demo.py` 的 `open_mode_link`（首页/训练页/折叠 details 的入口差异）；`tests/quality_resilience.py` 的等待条件；`tests/visual_audit_gate.py` 对新首页/画廊的排除逻辑是否误放行；`scripts/build-site.mbtx` 白名单是否真含 `gallery/` 全部 21 文件且拒绝路径穿越/外部依赖；`tests/public_demo.py` allowlist 与关键文件断言；`history.css` 窄屏滚动容器与焦点；测量区域 token 隔离是否影响 canvas 外部尺寸；`gallery/gallery.js` 的灯箱焦点陷阱/Escape/减少动态；品牌 `fe5ce38` 重建的 SHA-256 是否与 `manifest.json` 一致。
-4. 用公网核对最终部署：<https://pu-007.github.io/gaborsight-lab/version.json> 的 `commit` 应等于最终 Lab `main`，页脚应显示同一短 SHA；`/gallery/` 应返回 200 且 17 个资产可加载。
-
-### 11.2 产品体验完整点击路径
-
-在线或本地按顺序点：首页 → 首屏「开始快速体验」（单图训练）→ 校准（全屏/退出）→ 演示/完整训练 → 结果/历史导出；返回首页 → 「浏览实验模式」→ 逐张模式卡：单图「进入单图训练」、三图主按钮与展开“演示与完整协议（3 组）”（对比度/间距/无侧翼）、清晰图像实验/演示、移图训练、拥挤训练/方向识别；在每个模式卡内展开“实验配置”查看配置链接；导航依次进入历史记录（切换阶梯/对比/趋势、展开详情、导出）→ 备份与恢复（导出/导入状态）→ 视觉设计与品牌画廊（滚动懒加载、打开灯箱、Escape/焦点返回、返回 Lab）→ 使用说明/GitHub 外链。用 390px 宽和 200% 缩放重复关键路径，检查主操作、模式区分、空白、卡片末行、深色模式与焦点。
-
-### 11.3 视觉审美 12 维度（请主动指出开发者不满意点）
-
-1. **首屏层级**：标题/副标题/导语/双按钮与预览卡是否一眼抓重点；移动端首屏到模式卡距离是否过长（开发者不完全满意）。
-2. **信息架构**：Hero → 三步指南 → 五模式 → 项目探索的叙事是否顺；是否需要缩短长页。
-3. **模式区分**：五张卡的编号/kicker/示意图/颜色/标题是否足够区分，尤其三图与清晰图像的 2AFC 视觉差异。
-4. **卡片节奏与对齐**：1440 下 `maxGroupHeightDiff=0`，但说明长度不同造成末行不完全齐；请检查 `modes-1440x900.webp` 与全页。
-5. **按钮与链接层级**：主/次/紧凑/链接层级是否清晰；首页 `.gs-guide-links`、`summary` 等小目标（399 advisory）是否影响触屏。
-6. **色彩与品牌**：暖纸/深墨/深绿/青色/琥珀与三仓封面的统一度；深色首页是否仍显品牌而非纯黑模板。
-7. **排版与数字**：系统字体栈、CJK 断行、表格/配置/历史 `tnum` 是否稳定；标题字重/行高是否舒适。
-8. **图表可读性**：历史趋势/详情在 1440、390、200% 的对比度与字号；窄屏横向滚动取舍是否可接受。
-9. **配置与表单密度**：配置页分组、错误提示、锁定/自定义状态是否过密或过空；备份长文件名与导入状态。
-10. **训练与测量界面**：校准/训练/结果的浅色测量隔离是否与外围深色/暖纸协调；结果面板空状态（P6-D V-03）是否显得突兀。
-11. **画廊审美与科学表达**：17 个资产排序、章节节奏、灯箱、品牌图版与示例数据标注是否清楚标明合成/非临床。
-12. **响应式与可访问性细节**：390/360/200%/键盘/减少动态/焦点轮廓；深色下链接对比；未真实读屏。
-
-**已知开发者不满意/需裁决的点：**历史图表窄屏横向滚动是否可接受；首页长页面与深色模式是否与画廊协调；旧训练页仍保留 21 链接墙是否收敛；单图入口未校准 0 结果面板（V-03）与校准 200% 滚动（V-05）未解决；399 advisory 是否继续收敛；真实读屏未测。
-
-### 11.4 赛事与开源评审对照（不虚构评分、采用、奖项、临床）
-
-**口径说明（2026-12-30 复核补记）：** 未重新取得可公开引用的现行章程全文。主办方 2026-11-13 官方站点固定源码逐字支持“工程深度与实现强度、技术贡献与攻关、生态增量、开发与验证能力”四个历史维度及当时每项 25 分；当前 12 月公开站点直接展示的是六条验收概述，章程链接匿名访问跳转飞书登录，无法直接确认 12 月章程原文、九项全文或当月评分权重。仓内[申报与验收清单](../../competition/checklist.md)亦注明此前季度权重不作为 12 月硬性规则。因此下表的四个维度按 **2026-11-13 历史口径** 排列并标明日期，正式评分、现行九项口径与通过状态仍未核实；项目内部的“科学性/创新性/工程性/社会价值/可用性”展示角度不是主办方四维。九项逐条证据分别见 [Science 验收矩阵](../../competition/acceptance-matrix-science.md) 与 [Lab 验收矩阵](../../competition/acceptance-matrix-lab.md)。
-
-| 维度（2026-11-13 历史口径，非现行章程确认） | 已完成与最有力证据 | 不足 | 提升方向 |
-| --- | --- | --- | --- |
-| 工程深度与实现强度 | Lab MoonBit + Rabbita 与 Science 0.6.0 独立库；Lab 99/99、release 7/7、build-site 2/2、33 文件静态站点；P6 首页/设计系统/视觉科学画廊/独立视觉审计；三仓 CI 与 Pages 部署 | 恒定刺激法、多阶段步长、拟合不确定度未实现；P6 主要改前端视觉/展示，非新科学算法；历史图表取舍与 advisory 待收敛 | 继续 Science 可复现实验与估计器扩展，分层清理 advisory 与可访问性实测 |
-| 技术贡献与攻关 | 单位/状态类型表达、独立 Python/NumPy 参考、22 个 Z3 目标、4K 局部窗口；校准/恢复/跨标签协调、配置快照、历史/趋势/备份 v1；P6 视觉门禁与品牌返工 | 证明不覆盖浮点/渲染/设备；模拟只描述给定 Weibull 模型；P6 没有外部性能/内存基准 | 补外部同口径对照、性能与环境测量并如实报告 |
-| 生态增量 | Science/Lab 0.6.0 均已发布 Mooncakes（固定源/ZIP 摘要/tag/Release），Lab 是公开包真实下游；两个项目自带消费者在注册表 0.6.0 上 7/7 与 6/6；GitHub Pages 在线 Demo 与画廊可访问 | 尚无外部第三方采用记录；在线站点是发布后 main 的静态站点，与 0.6.0 源码包非逐字节相同；Archive 不重新发布 | 补外部消费者示例、采用证据与反馈；保持内部采用与第三方采用分开 |
-| 开发与验证能力 | 三仓同提交 CI、Windows RC3 与 WSL 隔离无头 Chromium 分工、十组质量矩阵、视觉门禁 0 硬失败、公网完整 `public_demo` 287 请求、失败反例与独立复核记录 | advisory 399、真实读屏与实体显示器/亮度/时序/多窗口物理焦点未测；P6-D 基线与部分前后图未逐张人工读图 | 补人工读图记录、真实读屏轨迹与可复现命令，保持未验边界 |
-
-**九项与发布边界：** 九项按两份验收矩阵逐条核对（官方当前章程原文与最终验收结论待核）。0.6.0 包源与当前主线/Pages 必须区分：Science 发布源 `9687f4c`、当前 main `dc0dd31`；Lab 发布源 `12fa035`、当前 main 与 GitHub Pages 部署 `dc51642`（P6 阶段）；三张 Social Preview 封面已交付到仓库与站内展示，但 GitHub 自定义分享图（Open Graph）目前未上传，未修改仓库设置。
-
-**建议验收顺序：** 1) 核对远端 SHA/CI/Pages 与私有 manifests；2) 复跑 Lab Windows 单测与 `build-site`；3) WSL `clear_demo --combined`、`single-demo`、`quality_all` 与 `visual_audit_gate`；4) 公网 `version.json`/画廊/完整 `public_demo.py` smoke；5) 按 11.2 体验路径与 11.3 十二维度看图、点键盘/深色/390/200%；6) 对照 11.4 与不足清单给反馈；7) 在收到 Orca 反馈前主对话不启动下一阶段、不清理工作树或原始证据。
-
-## 12. P6.1 本地集成结果（2026-12-30，未推、未部署）
-
-按 `GaborSight-P6.1/MAIN.md`，主对话已完成 P6.1 四个交回单的核验/合入与主对话任务，并在本地完成完整回归。**本轮不推送、不部署、不发布、不清理**：`origin/main` 与在线 Pages 仍为 `dc51642a6f02f0f83c5c0793de14243a4c234667`；Lab 本地 `main` 为 `73aa49b2cb973a1695546d815756cfe5d8279db2`（领先 11 个提交），Workspace 本轮文档提交本地未推。记录见 [GS-019](../../../tasks/active/GS-019.md)，私有证据在 `.local/orca-handoff/P61/`（README、inventory、logs、reports、screenshots、manifests）。
-
-### 交回单与本地提交
-
-| 线 | 分支 / worktree（保留） | 交回 SHA | 合入 Lab 本地 main |
-| --- | --- | --- | --- |
-| A 首页/共享页头 | `p6-fix-home` / `.worktrees/p6-fix-home` | `ab2eb0180eb7c31f46d428d0a38b00fcec223ddf` | `7943c36384db7a18c7a1624e8b365ef31d93d021` |
-| B 训练校准 | `p6-fix-session` / `.worktrees/p6-fix-session` | `8c7417e793bfa6e06f6cd18ce2247c71488d04d6` | `04bda154195ce039b4dcedf76f31494413a6b43a` |
-| C 画廊 | `p61-lab-gallery-c` / `.worktrees/p61-lab-gallery-c` | `5f46f86dff12d58c99ed10dee44bf946050b0a66` | `cc083dd5e0f44cb86cc5fb2cf1b8026f4af5c237` |
-| D 构建/门禁 | `p6-fix-gates` / `.worktrees/p6-fix-gates` | `d32e057ff99a40d0178d40ea41e84e824193f3b9` | `5cf58ef0ed08805e2240bb16fd12d13364c57d46` |
-
-主对话自有提交 `f831227027e40e233691f50085556296d8ab0be4`（历史趋势窄屏与配置拒绝焦点/上下界）、`7d469f1241df1827283b0759751530c8aa1d6881`（密集趋势点标签抽稀），最终本地集成提交 `73aa49b2cb973a1695546d815756cfe5d8279db2`（19 文件，+280/−177）。
-
-### 集成要点
-
-- **历史趋势窄屏**：单点图按容器适宽（最大 560px）、图外摘要含精确阈值/单位与数据表入口；多点图横向滚动容器可聚焦并支持 ←/→/Home/End，图外有滚动提示；密集点标签相邻 `<76` 抽稀；阈值表格数值列不拆行。
-- **配置拒绝**：按当前 min/max 实时给出允许范围；`SaveAndOpen` 被拒时聚焦首个错误字段并展开其 details；其它拒绝聚焦 `#config-apply-error`；错误概要为 `ul > li[data-field]`。
-- **B 接线与旧测试适配**：`main.mbt` 接入 `training_task_card`、折叠 `training_links(slot=, current=)`（按当前槽生成链接）、`training_config_panel`、`session_history`（新会话紧凑空态 id `session-empty-state`、导出面板、存储阻断态）与独立 `stop_control`。适配仅按新语义调整选择器/等待，不删除断言：`single-demo.mbtx` 展开详情计数新 UI 10/7（旧构建 8/5）；`triplet-browser.mbtx` 通过折叠训练导航/首页协议组导航、按需显式切槽，并在「退出全屏查看历史与导出」后等待 `#session-result` 取得焦点（B 的异步退出聚焦）；`clear_demo.py` 打开模式时展开目标所在 `details`、按需切槽，并将停止退出焦点轮廓断言改到 `#session-result`。
-- **D 门禁**：`visual_audit_gate.py` 选择器与训练状态检查随新首页/折叠导航/空态更新；修前红线为新脚本基线 107 硬失败/748 advisory（旧脚本 0/399），合入未配套时 40 硬失败/114 advisory，修后 **0 硬失败 / 254 advisory / 329 exceptions**（advisory = small-target 217 + link-wall 37）。
-
-### 验证
-
-- Windows Lab：`moon fmt --check`（含 mbtx 脚本）、`moon check --deny-warn`、`moon build`、`moon test --deny-warn` 105/105、`moon test scripts/build-site.mbtx --target wasm --deny-warn` 4/4。
-- WSL 隔离无头 Chromium：`public_demo.py`（287 请求与历史导航诊断）、`home_fix_browser.py` 6/6、`home_browser.py` 10 项、`training_b_fix.py`、`ui_controls.py`、`gallery_site.py`、`config_browser.py`、`build_site_allowlist.py`、`single-demo.mbtx`、`modes-browser.mbtx`、`triplet-browser.mbtx`、`clear_demo.py --combined`（三视口）、`full_modes.py`、`full_mode_edges.py` 全部通过；`quality_all.py --groups all --parallel 2` 十组全部 exit 0（268.21s）；四项下载复算（单图/模式/三图/清晰演示）exit 0。
-- 实际查看截图：`390/720` 趋势单点与多点、`1440/1920` 配置拒绝（见 `.local/orca-handoff/P61/screenshots/`）。
-- 未验证与限制：真实读屏、实体显示器亮度/时序/物理多窗口焦点、第三方采用、长期训练/临床效果；WSL 本地 `moonx` 使用私有固定 Science 戳，真实 registry stamp 由 CI 执行。等待复核与推送/部署授权；在此之前公开站点仍展示 P6 的 `dc51642`。
+[原验收顺序、点击路径与十二项视觉问题](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/agents/handoffs/P6-orca-review.md#11-给-orca-gs-lead-的独立复核入口)保留 P6 的 399 项提示、历史窄屏、空结果面板与校准滚动等复查条件。修订后的表现与测试结果见 [P6.1](../../../tasks/history/GS-019.md) 和 [P6.2](../../../tasks/history/GS-020.md)。月赛自查见[两仓证据](../../competition/evidence-navigation.md)。

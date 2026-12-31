@@ -33,12 +33,12 @@ refs 已在 Science 主仓可达并用 `git bundle create --all` 留下私有归
 已合并临时分支，并删除主仓与 consumer 可重建 `_build`/`_site`（约 332 MB），合计
 释放约 2.3 GB；保留主工作树、Archive、`.case-check.txt`、`.openseek` 证据、并行
 工作树、全部保留与未合入分支（含 Science `preserved/wsl/pu-007/package-triplet-check`
-与 Lab 四个未合入 handoff/preserved 分支）。记录见 [GS-017](../../tasks/active/GS-017.md)。
+与 Lab 四个未合入 handoff/preserved 分支）。记录见 [GS-017](../../tasks/history/GS-017.md)。
 
 ## 12 月 28 日阶段交接
 
 - 三个已注销 Bot 的实施、独立复核和实际读图规则见[任务流程](workflow.md)、[独立审查](review.md)和[执行步骤](../verification/visual.md#执行步骤)。旧事项、对话与本地记忆保留作历史，原工作树按 Git 和 Orca 清单核对。[原角色定义](https://github.com/pu-007/gaborsight-workspace/tree/209e600d6760218d898377f01f465884746cdf8d/bots)。
-- Science 历史复核树固定 GS-003 的 `ed93bd1`，[科学证据与复现入口](../../tasks/active/GS-003.md)仍可用。Lab 的 `3a73545` 复核树用于[预览图库复现](../../tasks/active/GS-009.md#如何核对预览图库)，`096a769` 工作树保留[首发脚本复核](../engineering/release.md#固定脚本)对应版本。上述提交均已进入主线，作为历史依据保留。
-- [GS-013 两时段重放](../../tasks/active/GS-013.md)保留固定提交、英中实际读图和窄栏限制，本地两份复核副本含原图、独立参考与证据清单。单图的原始失败、下载反例与复现命令见 [GS-012](../../tasks/active/GS-012.md)。
+- Science 历史复核树固定 GS-003 的 `ed93bd1`，[科学证据与复现入口](../../tasks/history/GS-003.md)仍可用。Lab 的 `3a73545` 复核树用于[预览图库复现](../../tasks/history/GS-009.md#如何核对预览图库)，`096a769` 工作树保留[首发脚本复核](../engineering/release.md#固定脚本)对应版本。上述提交均已进入主线，作为历史依据保留。
+- [GS-013 两时段重放](../../tasks/history/GS-013.md)保留固定提交、英中实际读图和窄栏限制，本地两份复核副本含原图、独立参考与证据清单。单图的原始失败、下载反例与复现命令见 [GS-012](../../tasks/history/GS-012.md)。
 - [12 月 18 日 G1 报告](../../tasks/G1-2026-12-18.md)与[历次任务](../../tasks/README.md)保留原始 SHA、失败记录和当时的恢复顺序。下一项按[当前规划](../../GOALS.md#后续规划)选择。
 - Archive 的本地副本已移入本机交接目录，远端原作和可选克隆入口仍可查阅。

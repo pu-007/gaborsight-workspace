@@ -1,6 +1,6 @@
 # 03 · 多模式条件、切换、恢复与导出回放
 
-[应用反馈](README.md) · [三图协议](../../tasks/active/GS-014.md#science-三图源码与读图) · [五模式完成条件](../project/training.md#五种模式的完成条件)
+[应用反馈](README.md) · [三图协议](../../tasks/history/GS-014.md#science-三图源码与读图) · [五模式完成条件](../project/training.md#五种模式的完成条件)
 
 **2026-12-28 至 2026-12-29，发布包复测。** 本轮的验证问题来自三图两协议与五模式联合使用：同一页面上切换单图、三图两协议、无侧翼对照和清晰图像时，各条件是否各自保存、失败后是否能沿用原计划恢复、真实下载的 JSON/CSV 是否能按协议和条件重放，以及同数值的 σ 和 λ 是否按各自单位换算。表中不预设必然有缺陷；本轮按实际结果记录。
 
@@ -39,8 +39,8 @@
 
 - Windows 原生 RC3（Lab `005bb76` / `77917bc` 工作树）：`moon fmt --check`、`moon check --deny-warn`、`moon build --target js`、`moon test cmd/web --target js --deny-warn` 42/42。
 - WSL Arch Linux RC2：`tests/legacy_registry.mbtx`、`tests/clear_demo.py --combined`、`tests/recompute_clear_demo.py --combined`、`tests/triplet-browser.mbtx`、`tests/recompute-triplet.mbtx`、单图 0.3.0 演示与 `tests/recompute_single_session.py`、旧 0.1.0 升级与复算均通过；Lab CI [52432718927](https://github.com/pu-007/gaborsight-lab/actions/runs/52432718927) 与发布提交 CI [52434373588](https://github.com/pu-007/gaborsight-lab/actions/runs/52434373588) 成功。
-- 独立复核：Science 0.2.0 候选与 Lab 恢复/0.3.0 修复均有独立只读复核记录（见 [GS-014 记录](../../tasks/active/GS-014.md#独立复核恢复验收与-science-020-候选--12-月-28-日) 与[Lab 0.3.0 接入验证](../../tasks/active/GS-014.md#lab-030-接入验证与反馈-02-闭环)），本轮未发现阻断。
-- 残余风险：本轮只验证合成数据与 Linux 无头 Chromium；实机亮度、发光时序、物理换屏/系统切窗、读屏、跨标签并发和真实人体作答未验证；移图与拥挤模式仍待实现；三图/清晰图像的测量估计与跨条件汇总留待后续版本。
+- 独立复核：Science 0.2.0 候选与 Lab 恢复/0.3.0 修复均有独立只读复核记录（见 [GS-014 记录](../../tasks/history/GS-014.md#独立复核恢复验收与-science-020-候选--12-月-28-日) 与[Lab 0.3.0 接入验证](../../tasks/history/GS-014.md#lab-030-接入验证与反馈-02-闭环)），本轮未发现阻断。
+- 残余风险：本轮只验证合成数据与 Linux 无头 Chromium；实机亮度、发光时序、物理换屏/系统切窗、读屏、跨标签并发和真实人体作答未验证；当时尚缺移图与拥挤、三图与清晰图像的完整测量和跨条件汇总。后续实现与回归见 [0.4.0 协议](../../tasks/history/GS-014.md#science-040-协议包与-lab-接入)和 [0.6.0 发布说明](../releases/github/lab-v0.6.0.md)。
 
 ## 结论
 

@@ -45,7 +45,7 @@ gh run download RUN_ID --dir .local/review
   `deploy` 仅 `pages: write` 与 `id-token: write` 且部署前复查主线 SHA；PR 不部署。
   部署失败或需要回退时，在 `main` 上 revert 后普通快进推送，或修正后对 `main`
   执行 `workflow_dispatch`；不要强推或重跑旧提交部署。记录部署提交、CI 与公网验证
-  结果到任务与进度。[GS-017](../../tasks/active/GS-017.md)
+  结果到任务与进度。[GS-017](../../tasks/history/GS-017.md)
 - 仓库 About/Website/Topics 用 `gh repo edit <repo> --description ... --homepage ... --add-topic ...`
   更新，并用 `gh repo view --json description,homepageUrl,repositoryTopics` 回读确认；
-  保留合理已有标签，不添加没有实际依据的标签。[P5 展示记录](../../tasks/active/GS-017.md#仓库展示与文档)
+  保留合理已有标签，不添加没有实际依据的标签。[P5 展示记录](../../tasks/history/GS-017.md#仓库展示与文档)

@@ -1,77 +1,17 @@
-# 当前开发状态索引
+# 开发交接索引
 
-[开发约定](../../AGENTS.md) · [任务索引](../../tasks/README.md) · [进度](../../PROGRESS.md) · [阶段目标](../../GOALS.md) · [复验基线](../../repositories.tsv) · [P6 任务记录](../../tasks/active/GS-018.md) · [P6.1 集成记录](../../tasks/active/GS-019.md) · [P6.2 集成记录](../../tasks/active/GS-020.md) · [P6 Orca 交接](handoffs/P6-orca-review.md) · [工作树约定](workflow.md)
-
-2026-12-31（北京时间）远端核对结果见 [GS-021](../../tasks/active/GS-021.md)。[联验基线](../../repositories.tsv) 记录本轮通过 `scripts/verify.sh --browser` 的源码组合。Lab 使用注册表 Science `0.6.0`，单图测试在两档均检出隐藏结果轮廓的负例。
+[项目进度](../../PROGRESS.md) · [当前队列](../../tasks/README.md#当前队列) · [目标与缺口](../../GOALS.md) · [开发约定](../../AGENTS.md)
 
 ## 当前基线
 
-| 仓库 | 12 月 31 日核对的提交 | 同提交结果 |
-| --- | --- | --- |
-| Workspace 起点 | `6554ad25d21086a8f02c1b05bea257c63135a875` | [文档检查通过](https://github.com/pu-007/gaborsight-workspace/actions/runs/52808439070) |
-| Science | `28e1445ff5a4e4ab8091cda8f16daba34616f307` | [CI 通过，两种整数模型分别通过 22、30 项](../competition/acceptance-matrix-science.md) |
-| Lab | `02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0` | [主 CI 第 24–31 步均通过，quality、Pages 成功](../competition/acceptance-matrix-lab.md) |
-| Archive | `4f2a8015618bddd58967801729bee731f097fd1a` | 清单中的只读历史归档，本轮未核对远端 |
-
-- 在线体验：<https://pu-007.github.io/gaborsight-lab/>（页脚与 `version.json` 显示实际部署提交）。
-- 视觉科学画廊：<https://pu-007.github.io/gaborsight-lab/gallery/>。
-- 版本信息：<https://pu-007.github.io/gaborsight-lab/version.json>。
-- 禁止再次发布 `0.6.0`、移动既有 `v0.6.0` 标签/Release 或把 P6 提交写成 0.6.0 发布包内容。
+- **接手开发**　进入各自工作树，按[工作流](workflow.md#直接分派)核对远端、分支、提交和未提交改动。Workspace 根的 `scripts/status.sh` 可显示本机已检出的仓库。用[联验清单](../../repositories.tsv)查上一次通过的源码组合。
+- **复跑月赛**　[12 月 31 日固定清单](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/repositories.tsv)与 [GS-021](../../tasks/history/GS-021.md#lab-最终提交的最小复验)给出工具链、代码和最小命令。[Science](../releases/README.md#science-060)、[Lab](../releases/README.md#lab-060) 两仓的 0.6.0 发布源和 [Pages 部署版本](https://pu-007.github.io/gaborsight-lab/version.json)可分别核对。
+- **接续发布**　[GS-022](../../tasks/active/GS-022.md) 记录 0.6.1 整理起点。发布操作和回查见[固定脚本](../engineering/release.md#固定脚本)。
 
 ## 12 月 30 日各阶段交接记录
 
-- P0–P6 已完成并推送；Science/Lab `0.6.0` 已发布并创建 annotated `v0.6.0` 与 GitHub Release。
-- **P6 产品视觉升级、品牌整合与独立视觉审计已完成**：见 [GS-018](../../tasks/active/GS-018.md) 与 [P6 Orca 交接](handoffs/P6-orca-review.md)。
-  - Lab 合入 P6-B 设计系统（`3eb89ad`）、P6-A 首页（`9d21e6b`）、P6-C 视觉科学画廊（`a77b8dc`）、P6-D 独立视觉审计（`d777509`），主对话集成提交 `85dfdac`，single-demo 兼容提交 `24409af`，`clear_demo` 新首页导航适配 `5983b86`，clear-demo Tab 预算 `dc51642`。
-  - Workspace 合入 P5 两分支与 P6-E 公开展示文档（`c2a32ba`、`cee3d93`、`26f8f47`、`97ff1d7`），采纳 wt-17 未提交品牌返工到 `fe5ce38` 并重跑品牌重建。
-  - 静态站点白名单扩展为 33 文件（12 基础 + `gallery/` 21）；新增 `ui-tokens.css`、`home.css`、`gallery/`；`tests/gallery_site.py` 纳入 Pages 工作流。
-- **P6.1 主对话本地集成已完成（未推、未部署）**：见 [GS-019](../../tasks/active/GS-019.md)。
-  - Lab 本地 `main` 合入 A 首页 `ab2eb01`（merge `7943c36`）、B 训练 `8c7417e`（merge `04bda15`）、C 画廊 `5f46f86`（merge `cc083dd`）、D 门禁 `d32e057`（merge `5cf58ef`），主对话自有提交 `f831227`（历史趋势/配置拒绝）、`7d469f1`（密集标签抽稀），最终本地集成提交 `73aa49b`。
-  - 主对话完成 B 的 `main.mbt` 接线（`training_task_card`、折叠 `training_links`、`training_config_panel`、`session_history` 空态/导出/阻断态、`stop_control`）、旧测试对新首页/折叠导航/空态/退出结果区焦点的适配、D 门禁选择器更新、Workspace 交接命令/现网 SHA/§11.4 与发布验收文档同步。
-  - 验证：Windows Lab 单测 105/105、build-site 4/4；WSL 完整质量矩阵十组 ok（268.21s）、`single-demo`/`modes-browser`/`triplet-browser`/`clear_demo --combined`/`full_modes`/`full_mode_edges`/`config_browser`/`build_site_allowlist`/`ui_controls`/`gallery_site`/`public_demo` 与四项下载复算通过；D 门禁 **0 硬失败/254 advisory/329 exceptions**（修前新脚本基线 107 硬失败/748 advisory）。
-  - 边界：**未推 Lab/Workspace `main`、未部署 Pages、未发布/移动标签、未改 Science、未删除工作树/分支/私有证据**；`p6-fix-home`、`p6-fix-session`、`p61-lab-gallery-c`、`p6-fix-gates` 工作树与分支保留。
-- **P6.2 月赛快照收尾已在本地完成（未推、未部署）**：见 [GS-020](../../tasks/active/GS-020.md)。
- - Lab 本地 `main` 合入 A `p62-home`（`517d8ca`→`0db2a58`）、B `p62-session`（`dec6411`→`1e10616`）、C `p62-gallery`（`5885a42`→`ced75a4`）、D `p62-gates`（`f3d6d56`→`ddaa670`），主对话自有提交 `15fadb6`（`.gitattributes`）、`3b30381`（`main.mbt` 接线）、`4061ad3`（Lab README 与配图）、`57bbbf8`（旧跨模式脚本适配）、`0816af7` 与 `1ad8a5e`（恢复固定旧构建 `f43a27ca` 的结果焦点，并让升级套件接受新 UI 紧凑空态，修复 `73aa49b` 后 CI 旧构建与升级步骤会失败的问题），最终本地提交 `1ad8a5e`。
- - Science 本地 `main` 快进合入 E `p62-science`（`ca0bfa3`，含 `17e22c5` 图源修正与审计），主对话自有提交 `c2c074c`（`.gitattributes` 与分账修订）、`b9a7f75`（README 中英文与对比配图），最终 `b9a7f75`。
- - 验证：Windows RC3 Lab 单测 110/110、Science 四端各 139/139，格式/检查/构建/接口无差异；WSL 隔离 Chromium 下 `preview`、`home_fix` 12/12、`home_browser`（10 项）、`ui_controls`、`training_b`、`config`、`gallery_site`、`public_demo`（280 请求）、`single-demo`、`modes-browser`、`triplet-browser`、`clear_demo --combined`、`full_modes`、`full_mode_edges` 与完整十组质量矩阵通过；`visual_audit_gate.py` 0 硬失败/287 advisory/326 exceptions；`gallery-assets.py --check` 17 资产/638,833 字节；同 SHA 干净副本各步骤 exit 0（`modes-browser` 一次拥挤导航 5s 超时，单独重跑、清单与两档复算通过；详见 GS-020）。
- - 边界：**未推 Lab/Science/Workspace `main`、未部署 Pages、未发布或移动标签/Release、未删工作树/分支/私有证据**；`p62-home`、`p62-session`、`p62-gallery`、`p62-gates`、`p62-science` 工作树与分支保留；真实 GitHub 渲染、同 SHA CI、真实读屏与实体显示器未验。
+[P6 集成](../../tasks/history/GS-018.md) · [浏览器命令和截图清单](handoffs/P6-orca-review.md) · [P6.1 修订](../../tasks/history/GS-019.md) · [P6.2 集成](../../tasks/history/GS-020.md) · [次日公开复验](../../tasks/history/GS-021.md)
 
 ## 工作树最终状态
 
-以下清单是 12 月 30 日本地交接时的现场，分支与推送状态按当时记载。
-
-| 身份 | 仓库 | 路径 | 分支 / HEAD | 状态与清理建议 |
-| --- | --- | --- | --- | --- |
-| P6-A 首页 | Lab | `.worktrees/p6-lab-home` | `p6-lab-home` / `9d21e6b` | 已合入 Lab main；工作树干净；可安全清理候选（需负责人确认） |
-| P6-B UI | Lab | `.worktrees/p6-lab-ui` | `p6-lab-ui` / `3eb89ad` | 已合入 Lab main；干净；可安全清理候选 |
-| P6-C 画廊 | Lab | `.worktrees/p6-lab-gallery` | `p6-lab-gallery` / `a77b8dc` | 已合入 Lab main；干净；可安全清理候选 |
-| P6-D 审计 | Lab | `.worktrees/p6-lab-visual-qa` | `p6-lab-visual-qa` / `d777509` | 已合入 Lab main；干净；可安全清理候选 |
-| P5 品牌返工 | Workspace | `.worktrees/wt-17` | `p5-social-preview` / `cee3d93` + 4 项未提交返工 | 返工文件已复制采纳到 Workspace `fe5ce38`；wt-17 本身未修改、未清理，保留原始未提交证据；**未获负责人确认前不删除/不重置** |
-| P5 Release 记录 | Workspace | `.worktrees/wt-19` | `p5-github-release` / `c2a32ba` | 已通过 `p6-workspace-public` 合并进 Workspace main；干净；可安全清理候选 |
-| P6-E 公开导航 | Workspace | `.worktrees/wt-24` | `p6-workspace-public` / `97ff1d7` | 已通过 main 快进合入，后由 Workspace 文档提交更新；干净；可安全清理候选 |
-| 空闲占位 | Workspace | `.worktrees/wt-20`…`wt-23` | detached `3253e4a` | 干净、无独立成果；保留待负责人确认 |
-| 空目录 | Workspace | `.worktrees/wt-1`…`wt-3` | 未注册 | 空目录保留不动 |
-| P6.1-A 首页 | Lab | `.worktrees/p6-fix-home` | `p6-fix-home` / `ab2eb01` | 已合入 Lab 本地 `main`（`7943c36`）；干净；**未推**；保留待负责人确认 |
-| P6.1-B 训练 | Lab | `.worktrees/p6-fix-session` | `p6-fix-session` / `8c7417e` | 已合入 Lab 本地 `main`（`04bda15`）；干净；**未推**；保留待负责人确认 |
-| P6.1-C 画廊 | Lab | `.worktrees/p61-lab-gallery-c` | `p61-lab-gallery-c` / `5f46f86` | 已合入 Lab 本地 `main`（`cc083dd`）；干净；**未推**；保留待负责人确认 |
-| P6.1-D 门禁 | Lab | `.worktrees/p6-fix-gates` | `p6-fix-gates` / `d32e057` | 已合入 Lab 本地 `main`（`5cf58ef`）；干净；**未推**；保留待负责人确认 |
-| P6.2-A 首页 | Lab | `.worktrees/p62-home` | `p62-home` / `517d8ca` | 已合入 Lab 本地 `main`（`0db2a58`）；干净；**未推**；保留待负责人确认 |
-| P6.2-B 训练 | Lab | `.worktrees/p62-session` | `p62-session` / `dec6411` | 已合入 Lab 本地 `main`（`1e10616`）；干净；**未推**；保留待负责人确认 |
-| P6.2-C 画廊 | Lab | `.worktrees/p62-gallery` | `p62-gallery` / `5885a42` | 已合入 Lab 本地 `main`（`ced75a4`）；干净；**未推**；保留待负责人确认 |
-| P6.2-D 门禁 | Lab | `.worktrees/p62-gates` | `p62-gates` / `f3d6d56` | 已合入 Lab 本地 `main`（`ddaa670`）；干净；**未推**；保留待负责人确认 |
-| P6.2-E Science | Science | `.worktrees/p62-science` | `p62-science` / `ca0bfa3` | 已快进合入 Science 本地 `main`；干净；**未推**；保留待负责人确认 |
-
-其他保留分支：Science `preserved/wsl/feat/verify-streak`、`preserved/wsl/pu-007/package-triplet-check`；Lab `handoff/calibration-redacted`、`handoff/three-mode-redacted`、`preserved/wsl/*`；Workspace `preserved/wsl/*`。本次未删除任何工作树、分支或私有证据。
-
-## 必须保持的边界
-
-- 不修改测量像素、显示几何、校准、作答时序、随机种子、阶梯逻辑、旧存储协议与已验历史导入/导出语义；P6 未改动 Science 与 Lab 的数据/协议/Canvas 测量路径。
-- 不发布 Mooncakes、不移动标签/Release、不清理使用中的工作树、不操作本人桌面。
-- 浏览器验证只用 WSL Linux 隔离无头 Chromium 临时环境；保留非临床、探索性侧翼间距、合成观察者、无头浏览器≠实体显示器、自动 a11y≠真实读屏等证据边界。
-- Lab 静态站点只使用 `/gaborsight-lab/` 子路径相对资源；新增文件必须进入 `scripts/build-site.mbtx` 白名单并通过 `tests/public_demo.py` 与 Pages 验证。
-- P6.1 未改 Science 或测量像素/显示几何/校准/作答时序/随机种子/阶梯逻辑/旧存储与导出语义；本地 `main` 未推送前不得描述为已上线。
-- P6.2 未改 Science 测量算法（仅阶梯稳健性图坐标映射、测试与文档）与 Lab 测量像素/显示几何/校准/作答时序/随机种子/阶梯逻辑/旧存储与导出语义；本地 `main` 未推送前不得描述为已上线。
-
-## 下一步
-
-赛事终验待负责人确认。复验请从[联验基线](../../repositories.tsv)检出两仓固定提交，按 [GS-021](../../tasks/active/GS-021.md#lab-最终提交的最小复验) 复跑。[复现环境](../engineering/build.md#wsl-无头全量复现)
+[12 月 30 日清点原表](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/agents/development-status.md#工作树最终状态)记录当时的 HEAD、合入关系、wt-17 未提交返工和保留分支。处置前需重新核对现场，按[维护办法](maintenance.md#何时建议清理)执行。

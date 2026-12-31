@@ -30,20 +30,20 @@
 - 通过隔离 `MOON_HOME` 与公开注册表配置执行 `moon add` 实际下载两个归档，并用 SHA-256 复核：Science `961355` 字节与 `3d93a390…64ffc` 一致；Lab `4371898` 字节与 `4dcd82a0…97ef5` 一致。
 - **来源内容核对：** Science 归档解包后的 362 个文件与发布源提交 `9687f4c` 的 Git 树逐文件一致（换行归一后；`.github`、`consumers/`、`.gitignore`、`.moonignore` 按打包规则排除，共 47 个源树文件不在包内）。Lab 归档解包后的 206 个文件与发布源提交 `12fa035` 的 Git 树逐文件一致（换行归一后；`.github` 与 `.gitignore` 按规则排除，`AGENT.md` 在包内为 `AGENTS.md` 副本）。
 
-## 发布源提交、CI 与当前 `main` 的区别
+## 发布源提交、CI 与 12 月 30 日主线
 
 ### Science
 
 - **发布源提交：** `9687f4c82bc9e3dfa822293c0aaa899fa19de201`（`Fix heavy validation and refresh release figure/docs`），存在于远端且为当时 `main` 祖先；发布时 `main` 指向该提交。
 - **同提交 CI：** [Science 52651553376](https://github.com/pu-007/gaborsight-science/actions/runs/52651553376) 成功（`event=push`，`headBranch=main`，`headSha=9687f4c…`）。
-- **发布后 `main` 差异（截至本表记录的远端核对）：** 当前远端 `main` 为 `dc0dd313d01a21616919078bc8cda85b620ba326`，包含发布后文档/消费者更新 `14b5a68033bdd9eaa85b5d14ef9ef6cadb8faf5c`（51 文件 +209/−255）与 `dc0dd31`（README 链接在线演示）。这些是仓库文档/消费者/README 更新，**不属于** 0.6.0 发布包内容；`v0.6.0` 标签、Release 与 Mooncakes 归档内容固定在 `9687f4c`。
+- **发布后 `main` 差异（截至本表记录的远端核对）：** 当时远端 `main` 为 `dc0dd313d01a21616919078bc8cda85b620ba326`，包含发布后文档/消费者更新 `14b5a68033bdd9eaa85b5d14ef9ef6cadb8faf5c`（51 文件 +209/−255）与 `dc0dd31`（README 链接在线演示）。这些是仓库文档/消费者/README 更新，**不属于** 0.6.0 发布包内容；`v0.6.0` 标签、Release 与 Mooncakes 归档内容固定在 `9687f4c`。
 - **与 0.5.0 的比较基线：** 0.5.0 发布源提交 `542278472aa2fcfddd4bd92305ab70de95037bfb`（见 [release.md](../../engineering/release.md)），Release Notes 使用该 SHA 的实际 Git 差异整理；没有伪造 `v0.5.0` 标签。
 
 ### Lab
 
 - **发布源提交：** `12fa03529962718606214f534bcd47a3a263fad4`（`Update legacy export checks for derived contrast fields`），存在于远端且为 `main` 祖先；正式发布发生在其仍为 `main` 时（注册表 `created_at` `05:08:54Z`，后续 `ede27eb` 提交时间 `05:23:25Z`）。
 - **同提交 CI：** [Lab 52678934533](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934533) 与 [Lab quality 52678934499](https://github.com/pu-007/gaborsight-lab/actions/runs/52678934499) 均成功（`event=push`，`headBranch=main`，`headSha=12fa035…`）。
-- **发布后 `main` 差异（P6 集成更新核对）：** 当前远端 `main` 为 `dc51642a6f02f0f83c5c0793de14243a4c234667`（P5 最终 `48de18a`，其后 P6 分别合入 `p6-lab-ui`、`p6-lab-home`、`p6-lab-gallery`、`p6-lab-visual-qa` 与集成接线，见 Workspace P6 交接文档）。在 `12fa035` 之后包含 `ede27ebe1f4402471bf6168a051d51da2b0534a9`（GitHub Pages 站点构建与公开演示验证）、`61abee6`、`48de18a`（P5 文档/展示更新）以及 P6 视觉升级与画廊提交，均为站点/文档/界面/测试提交，**不属于** 0.6.0 发布包；已核对归档内不含新增的 `cmd/web/site_info.mbt`、`scripts/build-site.mbtx`、`tests/public_demo.py`、`gallery/` 等文件，发布包内容固定在 `12fa035`。在线演示与 `/gallery/` 部署自 `main`，GitHub Pages **实际部署提交为 `dc51642`**（页脚与 `version.json` 显示 `dc51642`；`lab_version=0.6.0`、`science_version=0.6.0`；此前 P6 部署为 `5983b86`/`24409af`）。原始记录中 `61abee6`、`48de18a` 为当时核对到的部署；P6 之后以 `dc51642` 为准。
+- **发布后 `main` 差异（P6 集成更新核对）：** 当时远端 `main` 为 `dc51642a6f02f0f83c5c0793de14243a4c234667`（P5 最终 `48de18a`，其后 P6 分别合入 `p6-lab-ui`、`p6-lab-home`、`p6-lab-gallery`、`p6-lab-visual-qa` 与集成接线，见 Workspace P6 交接文档）。在 `12fa035` 之后包含 `ede27ebe1f4402471bf6168a051d51da2b0534a9`（GitHub Pages 站点构建与公开演示验证）、`61abee6`、`48de18a`（P5 文档/展示更新）以及 P6 视觉升级与画廊提交，均为站点/文档/界面/测试提交，**不属于** 0.6.0 发布包；已核对归档内不含新增的 `cmd/web/site_info.mbt`、`scripts/build-site.mbtx`、`tests/public_demo.py`、`gallery/` 等文件，发布包内容固定在 `12fa035`。在线演示与 `/gallery/` 部署自 `main`，GitHub Pages **实际部署提交为 `dc51642`**（页脚与 `version.json` 显示 `dc51642`；`lab_version=0.6.0`、`science_version=0.6.0`；此前 P6 部署为 `5983b86`/`24409af`）。原始记录中 `61abee6`、`48de18a` 为当时核对到的部署；P6 之后以 `dc51642` 为准。
 - **与服务端发布状态核对：** Lab 0.6.0 已由主对话发布到 Mooncakes（未在本任务中执行任何 Mooncakes 发布操作）；本任务仅做只读注册表/归档核对。发布源确认为 `12fa035` 的依据：注册表版本/时间/依赖匹配、归档 206 个文件全部与 `12fa035` 树一致、后续 `ede27eb`/`61abee6` 新增或修改文件不在归档中、`12fa035` 是发布时唯一 `main` 提交且同提交 CI 成功。
 - **与 0.5.0 的比较基线：** 0.5.0 发布源提交 `6a0af3a53544777565f03f71097143f8ec5e6a0e`（见 [release.md](../../engineering/release.md)），Release Notes 使用该 SHA 的实际 Git 差异；没有伪造 `v0.5.0` 标签。
 
@@ -59,7 +59,7 @@
 
 ## 工作流与额外副作用审查
 
-创建标签/Release 前检查了两个仓库在发布源与当前主线上的全部 `.github/workflows`：
+创建标签/Release 前检查了两个仓库在发布源与当时主线上的全部 `.github/workflows`：
 
 | 仓库 | 工作流 | 触发条件 | 权限/行为 | 创建 tag / Release 的影响 |
 |---|---|---|---|---|

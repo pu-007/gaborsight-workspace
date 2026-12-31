@@ -26,15 +26,15 @@
 
 | 要说明的能力 | 可复查的例子 | 写作边界 |
 |---|---|---|
-| 同一套 MoonBit 计算用于本地和 Web | [单帧示例](../../tasks/active/GS-007.md)在 Native、JS、Wasm 和 Wasm GC 上分别核对七个场景，42,461 个灰度码吻合 | 服务端批量模拟、云部署和性能优势须有实测才列成果 |
+| 同一套 MoonBit 计算用于本地和 Web | [单帧示例](../../tasks/history/GS-007.md)在 Native、JS、Wasm 和 Wasm GC 上分别核对七个场景，42,461 个灰度码吻合 | 服务端批量模拟、云部署和性能优势须有实测才列成果 |
 | AI 辅助开发有明确的检查方法 | `moonbit-agent-guide` 配合 `moon ide` 查真实接口，`moonbit-spec-test-development` 从黑盒反例写规格，`moonbit-proof` 验证生产函数和引理。交换索引的商和余数后，亮点从 218 错成 188，四端可检出 | [证明范围](../moonbit/proof.md)分清数学整数、机器整数与未证的外层调用，不能用工具退出码替代有效目标 |
-| Orca 协调多个仓库 | 在独立工作树上分别开发、复算和读图。Workspace 锁定两仓提交，保存[原失败与修复后联验](../../tasks/active/GS-002.md#修复后的三仓联验)。主线检查通过后，独立环境仍发现快速重入全屏失败 | 联验不代表 Lab 已安装发布包；浏览器焦点修复也不算 Science 的应用反馈 |
+| Orca 协调多个仓库 | 在独立工作树上分别开发、复算和读图。Workspace 锁定两仓提交，保存[原失败与修复后联验](../../tasks/history/GS-002.md#修复后的三仓联验)。主线检查通过后，独立环境仍发现快速重入全屏失败 | 联验不代表 Lab 已安装发布包；浏览器焦点修复也不算 Science 的应用反馈 |
 | Lab 重写的改进 | 准备原作和新版相同任务的授权截图、同一作答序列的阶梯轨迹、重放与导出结果，以及同一问题修复涉及的模块和回归用例 | 用对照说明界面可读性、科学规则和维护成本。没有对照的部分写作目标，不推断临床效果 |
 
 ## 12 月 23 日讨论稿
 
 12 月 23 日，在[前一轮 Science 单项目稿](https://github.com/pu-007/gaborsight-workspace/blob/983b0d0c8a2325801c79fdc2202f1761c8f54a18/docs/competition/proposal.md)基础上，按[表单和 Moon ELK 样本](proposal.md)分别准备两项。
 
-- [Science 草稿](science-discussion-draft.md)：对比敏感度、侧向掩蔽、模拟观察者。把已有的单步规则和计划与尚缺的估计、布局、模拟分开。
-- [Lab 草稿](lab-discussion-draft.md)：校准与练习、中断恢复、两会话下载。以[实际下载和独立复算](../../tasks/active/GS-012.md#下载复算与校准字段)解释两种无阈值结果。仓内工具未逐项核对校准字段，不能宣称任意篡改都能检出。
+- [Science 草稿](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/competition/science-discussion-draft.md)：对比敏感度、侧向掩蔽、模拟观察者。当时将已有的单步规则和计划与尚缺的估计、布局、模拟分开。
+- [Lab 草稿](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/competition/lab-discussion-draft.md)：校准与练习、中断恢复、两会话下载。以[实际下载和独立复算](../../tasks/history/GS-012.md#下载复算与校准字段)解释两种无阈值结果。当时仓内工具未逐项核对校准字段，不能宣称任意篡改都能检出。
 讨论稿使用脱敏技术素材，保留原作许可和验证边界。正式稿由参赛者本人独立撰写并提交。申报状态见[进度](../../PROGRESS.md)。

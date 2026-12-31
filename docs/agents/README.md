@@ -7,5 +7,5 @@
 3. [审查](review.md) 说明怎样复核主线上的具体提交。视觉变更另做[多模态检验](../verification/visual.md)。
 4. [问题复盘和清理](maintenance.md) 将真实失败转成测试、文档和规范变更。当前记录在[问题簿](../verification/incidents.md)。
 5. [写作与改稿](writing.md) 说明原作者如何写清技术结果，以及怎样核对改稿。
-6. [当前开发状态索引](development-status.md) 汇总实时三仓主线、活动工作树、P6 完成状态与下一步；接手或更换主对话时先读该页，再读 [GS-018](../../tasks/active/GS-018.md) 的任务清单与验收门槛。
-7. [P6 Orca 交接文档](handoffs/P6-orca-review.md) 是交给 Orca gs-lead 独立验收的统一入口：最终版本与发布/部署区分、并行任务与合入清单、产品与视觉变化、页面地图、设计系统、科学正确性、验证命令、问题与反例、截图索引和独立复核顺序。
+6. [开发交接索引](development-status.md) 汇集当前任务、固定联验清单和历史工作树记录。
+7. [12 月 30 日 P6 交接](handoffs/P6-orca-review.md) 保存设计系统、页面地图、验证命令、反例和原始截图索引。[12 月 29 日 0.5.0 交接](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/agents/orca-review-handoff-20261229.md)保存当时的环境和审核步骤。

@@ -2,9 +2,9 @@
 
 本目录保存 GaborSight Science 与 GaborSight Lab 的 GitHub 正式版本标签、Release Notes 来源和发布溯源对应表。每个软件仓库独立使用 `v0.6.0` 标签；Workspace 不创建软件版本标签。
 
-[Science Release Notes](science-v0.6.0.md) · [Lab Release Notes](lab-v0.6.0.md) · [发布溯源表](release-manifest.md) · [Workspace 发布与版本](../README.md) · [发布记录](../../engineering/release.md) · [GS-016 发布与升级记录](../../../tasks/active/GS-016.md)
+[Science Release Notes](science-v0.6.0.md) · [Lab Release Notes](lab-v0.6.0.md) · [发布溯源表](release-manifest.md) · [Workspace 发布与版本](../README.md) · [发布记录](../../engineering/release.md) · [GS-016 发布与升级记录](../../../tasks/history/GS-016.md)
 
-两个 Release 由 P5-B 发布管理任务于 2026-12-30 创建；P5 主任务（[GS-017](../../../tasks/active/GS-017.md)）自身未执行标签或 Release 操作，这不表示项目尚无正式 Release。正式 Mooncakes 归档摘要、发布源与发布后 `main` / Pages 部署提交的统一对照见[发布与版本](../README.md)与[发布溯源表](release-manifest.md)。
+2026-12-30，P5-B 创建两个 Release。[GS-017](../../../tasks/history/GS-017.md) 记录同日的 Lab Mooncakes 发布与 Pages 部署。
 
 ## 对应关系
 
@@ -23,7 +23,7 @@
 
 - [`science-v0.6.0.md`](science-v0.6.0.md)：Science `v0.6.0` GitHub Release 正文的本地来源；正文已原样发布到 [Science Release](https://github.com/pu-007/gaborsight-science/releases/tag/v0.6.0)。
 - [`lab-v0.6.0.md`](lab-v0.6.0.md)：Lab `v0.6.0` GitHub Release 正文的本地来源；正文已原样发布到 [Lab Release](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.0)。
-- [`release-manifest.md`](release-manifest.md)：标签对象与目标提交、Release 元数据、Mooncakes 注册表版本/摘要、发布源 CI、当前 `main` 与发布源差异、工作流副作用审查、资产策略与候选包核对记录。
+- [`release-manifest.md`](release-manifest.md)：标签对象与目标提交、Release 元数据、Mooncakes 注册表版本/摘要、发布源 CI、12 月 30 日主线与发布源差异、工作流副作用审查、资产策略与候选包核对记录。
 
 ## 使用约定
 

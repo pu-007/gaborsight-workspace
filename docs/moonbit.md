@@ -11,7 +11,7 @@
 | native / JS | GCC 16.2.1，Node.js 26.15.0，本地验证环境，不代表最低要求 |
 | 浏览器回归 | Python 3.14、Playwright 1.66.0。可用 `CHROMIUM_PATH` 指向本机浏览器，CI 使用 Playwright 配套 Chromium |
 | Science | 仅标准库，默认 native。`--target all` 测试 native、js、wasm、wasm-gc；不推断 LLVM 可用 |
-| Lab | JS，直接依赖 `moonbit-community/rabbita@0.18.0`。解析到 `moonbitlang/async@0.22.10`、`moonbitlang/moonback@0.8.11`、`moonbitlang/x@0.5.9`。当前无 Science 依赖 |
+| Lab | JS，直接依赖 `moonbit-community/rabbita@0.18.0`。解析到 `moonbitlang/async@0.22.10`、`moonbitlang/moonback@0.8.11`、`moonbitlang/x@0.5.9`。当日尚无 Science 依赖，后续[接包与复验](../tasks/history/GS-014.md#lab-接包与单图复验) |
 
 ## 查清依赖再修改
 
