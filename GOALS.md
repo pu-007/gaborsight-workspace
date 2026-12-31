@@ -4,7 +4,7 @@
 
 ## 当前阶段验收
 
-12 月 31 日，Science `28e1445` 两种整数模型通过，Lab `958fc06` 两档单图下载与旧版兼容通过。下一步在 Lab 最终提交上确认单图测试能拒绝隐藏焦点轮廓的负例，复跑联验并核对同提交工作流和公网版本。[GS-021](tasks/active/GS-021.md) · [两仓九项核查](docs/competition/evidence-navigation.md)
+12 月 31 日，Science `28e1445` 通过两种整数模型，Lab `02cbff0` 通过两档单图下载复算和旧版兼容。两档都能检出隐藏焦点轮廓的反例。画廊 FIG.04 可从固定教程重建。赛事终验待确认。[GS-021](tasks/active/GS-021.md) · [两仓九项核查](docs/competition/evidence-navigation.md)
 
 ## 12 月 23 日至 30 日阶段记录
 

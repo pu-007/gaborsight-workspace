@@ -5,7 +5,7 @@
 ## 按任务找入口
 
 - **第一次进入：** [项目首页](../README.md) → [在线 Demo](https://pu-007.github.io/gaborsight-lab/) → [视觉科学画廊](https://pu-007.github.io/gaborsight-lab/gallery/) → [品牌与封面](branding/README.md)。
-- **核对版本与安装**　[两份 0.6.0 包内 README 勘误](releases/README.md#安装勘误) → [GitHub Release 溯源](releases/github/release-manifest.md) → [工程发布记录](engineering/release.md)。12 月 31 日[公开快照](../tasks/active/GS-021.md)记录 Science `28e1445` 和 Lab `958fc06` 的跨仓联验、Pages 部署与焦点轮廓反例。
+- **核对版本与安装**　[两份 0.6.0 包内 README 勘误](releases/README.md#安装勘误) → [GitHub Release 溯源](releases/github/release-manifest.md) → [工程发布记录](engineering/release.md)。12 月 31 日[公开快照](../tasks/active/GS-021.md)记录 Science `28e1445` 和 Lab `02cbff0` 的跨仓联验、焦点轮廓反例、FIG.04 重建与部署版本。
 - **品牌规范与科学图版：** [品牌与 Social Preview](branding/README.md) → [视觉设计规范](branding/design-guide.md) → [重建脚本](../tools/branding/README.md) → [项目与术语](project/README.md)。三张最终社交封面、组合预览、真实素材溯源；[Lab 视觉科学画廊](https://pu-007.github.io/gaborsight-lab/gallery/) 已随 P6 部署上线。
 - **使用 Science 或 Lab：** [组合架构](architecture/README.md) → [Science 文档](https://github.com/pu-007/gaborsight-science/blob/main/docs/README.md) / [中文入口](https://github.com/pu-007/gaborsight-science/tree/main/docs/zh-CN) → [Lab 首页](https://github.com/pu-007/gaborsight-lab#readme) / [训练说明](https://github.com/pu-007/gaborsight-lab/blob/main/docs/training.md)。发布包 `0.6.0` 安装与示例、Lab 本地构建和在线 Demo。
 - **刚接触项目，为什么四个仓库：** [条纹、间距与术语图解](project/README.md) → [范围决策](decisions/README.md) → [联验基线](../repositories.tsv)。

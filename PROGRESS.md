@@ -6,9 +6,9 @@
 
 ## 月赛公开快照复核 · 12 月 31 日
 
-[GS-021](tasks/active/GS-021.md) 记录旧版证明超时、单图焦点竞态和修复后的独立复验。WSL 运行 `scripts/verify.sh --browser` 通过。[Science `28e1445`](docs/competition/acceptance-matrix-science.md) 四端各 139/139，默认数学整数 22 项和附加机器整数 30 项通过。[Lab `958fc06`](docs/competition/acceptance-matrix-lab.md) JS 110/110，两档单图焦点、实际下载和旧版升级通过。另在 1440 档隐藏结果焦点轮廓，脚本仍返回成功，待补断言后按新 SHA 复验。
+[GS-021](tasks/active/GS-021.md) 记录旧版证明超时、单图焦点竞态和修复后的独立复验。WSL 运行 `scripts/verify.sh --browser` 通过。[Science `28e1445`](docs/competition/acceptance-matrix-science.md) 四端各 139/139，默认数学整数 22 项和附加机器整数 30 项通过。[Lab `02cbff0`](docs/competition/acceptance-matrix-lab.md) JS 110/110，两档单图焦点、实际下载和旧版升级通过。旧版 `958fc06` 漏检隐藏轮廓，新版两档均拒绝五种焦点负例。画廊六档通过，FIG.04 从固定图源重建后与原图逐字节一致。
 
-02:37（北京时间）Science CI、Lab quality 和 Pages 成功，公网 `version.json` 与 `958fc06` 一致。Lab 主 CI 已通过单图及原跳过七步中的前五步，另两步待确认。[联验基线](repositories.tsv) 固定本轮源码。Lab 和 Pages 使用注册表 Science `0.6.0`。两份 Mooncakes `0.6.0` 归档的 README 均有旧版指引，见[安装勘误](docs/releases/README.md#安装勘误)。下文保留各阶段现场记录。
+11:01:32（北京时间）Science CI、Lab quality 与 Pages 成功，公网 `version.json` 与 `02cbff0` 的本地构建一致。Lab 主 CI 第 24–29 步成功，第 30 步运行中，第 31 步待执行。[联验基线](repositories.tsv) 固定本轮源码。Lab 和 Pages 使用注册表 Science `0.6.0`。两份 Mooncakes `0.6.0` 归档的 README 均有旧版指引，见[安装勘误](docs/releases/README.md#安装勘误)。下文保留各阶段现场记录。
 
 ## P6.2 月赛快照收尾（未推、未部署）· 12 月 30 日
 

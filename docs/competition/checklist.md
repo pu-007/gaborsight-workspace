@@ -43,7 +43,7 @@
 
 ## 交付核查
 
-**12 月 31 日复核**　以下勾选保留 12 月 23 日自查状态。公开提交的九项结果分别见 [Science](acceptance-matrix-science.md) 和 [Lab](acceptance-matrix-lab.md)。Science 两种整数模型分别通过 22、30 个目标。Lab 两档单图焦点与下载通过，隐藏轮廓的负例仍会漏检。两仓 `0.6.0` 的安装和发布证据见[版本索引](../releases/README.md#安装勘误)。
+**12 月 31 日复核**　以下勾选保留 12 月 23 日自查状态。公开提交的九项结果分别见 [Science](acceptance-matrix-science.md) 和 [Lab](acceptance-matrix-lab.md)。Science 两种整数模型分别通过 22、30 个目标。Lab 两档单图焦点与下载通过，两档都能检出隐藏轮廓的负例。两仓 `0.6.0` 的安装和发布证据见[版本索引](../releases/README.md#安装勘误)。
 
 - [x] 两仓均为公开 `main`，根目录有 MIT 许可，提交历史和来源说明可追溯。本人仍需在表单核对账号和实际贡献。
 - [x] 首发提交均以 MoonBit 实现核心功能，`moon check`、`moon build`、`moon test`、严格警告、格式及[两仓主线 CI](../engineering/release.md#首次发布)通过。CI 不覆盖所有隔离演示。

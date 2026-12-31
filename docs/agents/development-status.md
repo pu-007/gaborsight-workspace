@@ -2,7 +2,7 @@
 
 [开发约定](../../AGENTS.md) · [任务索引](../../tasks/README.md) · [进度](../../PROGRESS.md) · [阶段目标](../../GOALS.md) · [复验基线](../../repositories.tsv) · [P6 任务记录](../../tasks/active/GS-018.md) · [P6.1 集成记录](../../tasks/active/GS-019.md) · [P6.2 集成记录](../../tasks/active/GS-020.md) · [P6 Orca 交接](handoffs/P6-orca-review.md) · [工作树约定](workflow.md)
 
-2026-12-31（北京时间）远端核对结果见 [GS-021](../../tasks/active/GS-021.md)。[联验基线](../../repositories.tsv) 记录本轮通过 `scripts/verify.sh --browser` 的源码组合。Lab 使用注册表 Science `0.6.0`，额外检查发现隐藏结果轮廓仍能通过单图测试。
+2026-12-31（北京时间）远端核对结果见 [GS-021](../../tasks/active/GS-021.md)。[联验基线](../../repositories.tsv) 记录本轮通过 `scripts/verify.sh --browser` 的源码组合。Lab 使用注册表 Science `0.6.0`，单图测试在两档均检出隐藏结果轮廓的负例。
 
 ## 当前基线
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Workspace 起点 | `6554ad25d21086a8f02c1b05bea257c63135a875` | [文档检查通过](https://github.com/pu-007/gaborsight-workspace/actions/runs/52808439070) |
 | Science | `28e1445ff5a4e4ab8091cda8f16daba34616f307` | [CI 通过，两种整数模型分别通过 22、30 项](../competition/acceptance-matrix-science.md) |
-| Lab | `958fc060f502d4197a9ab2d8fa047508c850eb0f` | [02:37 主 CI 运行中，quality、Pages 成功，轮廓反例待修](../competition/acceptance-matrix-lab.md) |
+| Lab | `02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0` | [11:01 主 CI 运行中，quality、Pages 成功，轮廓负例通过](../competition/acceptance-matrix-lab.md) |
 | Archive | `4f2a8015618bddd58967801729bee731f097fd1a` | 清单中的只读历史归档，本轮未核对远端 |
 
 - 在线体验：<https://pu-007.github.io/gaborsight-lab/>（页脚与 `version.json` 显示实际部署提交）。
@@ -74,4 +74,4 @@
 
 ## 下一步
 
-先核对两仓修复提交。Science 分别复跑默认证明和机器整数模型，Lab 核对两档单图焦点、下载复算和此前跳过的七项。复查各自同提交工作流及公网 `version.json`，再用 `scripts/verify.sh --browser` 验证固定组合，按结果更新联验基线。[复现环境](../engineering/build.md#wsl-无头全量复现)
+核对 Lab 主 CI 第 30、31 步和最终结论。赛事终验待负责人确认。复验请从[联验基线](../../repositories.tsv)检出两仓固定提交，按 [GS-021](../../tasks/active/GS-021.md#lab-最终提交的最小复验) 复跑。[复现环境](../engineering/build.md#wsl-无头全量复现)

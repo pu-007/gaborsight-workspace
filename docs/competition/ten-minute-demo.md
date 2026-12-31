@@ -13,7 +13,7 @@ SHA 和工作树状态。**演示前准备（合成状态）：** 离线演示�
 重型证明/四端/冷缓存下载命令不保证现场耗时，直接用已保存报告与固定截图替代。
 任何命令若因环境或网络失败，立即切换到本节给出的固定截图或文档证据，不现场修改依赖、不执行发布/上传。
 
-**演示版本**　12 月 31 日复核的 [Science `28e1445`](https://github.com/pu-007/gaborsight-science/tree/28e1445ff5a4e4ab8091cda8f16daba34616f307) 与 [Lab `958fc06`](https://github.com/pu-007/gaborsight-lab/tree/958fc060f502d4197a9ab2d8fa047508c850eb0f) 是发布后的源码。现场以 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 为准。下文单图入口、配置和历史备用图来自 P6 `dc51642`，三图结果图来自 `a7c861e`。两档单图下载复算通过，隐藏结果焦点轮廓的负例仍会漏检。[Lab 反例](acceptance-matrix-lab.md#单图失败与工作流范围) · [0.6.0 安装勘误](../releases/README.md#安装勘误)
+**演示版本**　12 月 31 日复核的 [Science `28e1445`](https://github.com/pu-007/gaborsight-science/tree/28e1445ff5a4e4ab8091cda8f16daba34616f307) 与 [Lab `02cbff0`](https://github.com/pu-007/gaborsight-lab/tree/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0) 是发布后的源码。现场以 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 为准。下文单图入口、配置和历史备用图来自 P6 `dc51642`，三图结果图来自 `a7c861e`。两档单图下载复算通过，两档均能检出隐藏结果焦点轮廓的负例。[Lab 反例](acceptance-matrix-lab.md#单图失败与工作流范围) · [0.6.0 安装勘误](../releases/README.md#安装勘误)
 
 ## 时间分配总览
 
@@ -24,7 +24,7 @@ SHA 和工作树状态。**演示前准备（合成状态）：** 离线演示�
 | 2:30–4:00 | 四端与局部渲染 | 换 target 运行 frame；看 benchmark/内存图 | [Science benchmarks](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/benchmarks.md)、benchmark-*.svg |
 | 4:00–5:30 | Lab 五种模式与配置 | 打开 Lab 首页、配置页 | [Lab 单图入口图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/quality/single-1440x900-dpr1-entry.webp)、[Lab 配置页图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/config-page-default.webp) |
 | 5:30–7:00 | 校准、作答、历史趋势 | Lab 训练入口或历史路由 | [Lab 历史详情图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/history/history-detail-1440.webp)、[Workspace 三图结果图](../images/full-spacing-result.webp) |
-| 7:00–8:30 | 备份恢复与下载复算 | `?mode=backup` 或本地 backup 回归 | [Lab 备份测试](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/docs/backup-and-restore.md)、[Lab 合成备份夹具](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/tests/fixtures/backup/current-backup.json) |
+| 7:00–8:30 | 备份恢复与下载复算 | `?mode=backup` 或本地 backup 回归 | [Lab 备份测试](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/docs/backup-and-restore.md)、[Lab 合成备份夹具](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/tests/fixtures/backup/current-backup.json) |
 | 8:30–9:30 | MoonBit 类型、证明、AI 反例 | `moon test`/`moonx validation/prove.mbtx`/P3 反例 | proof 文档、质量矩阵、工程案例 |
 | 9:30–10:00 | 两个独立消费者 | 运行 `consumers/` 两个模块测试 | [Science 独立消费者](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/independent-consumers.md) |
 
@@ -125,11 +125,11 @@ px、视距 500 mm），说明练习不写入正式记录；正式作答后的�
 预演准备：在 Lab 根打开 `tests/fixtures/backup/current-backup.json`（合成备份夹具）导入全新上下文，再查看历史趋势，避免现场因为冷缓存或空历史无法展示多条记录。
 
 失败备用：用 `tests/full_modes.py`、`tests/integration_acceptance.py` 的记录和
-[Lab 历史文档](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/docs/history.md)。
+[Lab 历史文档](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/docs/history.md)。
 
 ## 6. 7:00–8:30 备份恢复与下载复算（1.5 分钟）
 
-打开 `https://pu-007.github.io/gaborsight-lab/?mode=backup`（本地：`http://127.0.0.1:4178/?mode=backup`），选择一个合成备份（例如 [Lab 合成备份夹具](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/tests/fixtures/backup/current-backup.json)；也可先用「备份本地记录」导出当前合成会话再在全新浏览器上下文导入）：
+打开 `https://pu-007.github.io/gaborsight-lab/?mode=backup`（本地：`http://127.0.0.1:4178/?mode=backup`），选择一个合成备份（例如 [Lab 合成备份夹具](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/tests/fixtures/backup/current-backup.json)；也可先用「备份本地记录」导出当前合成会话再在全新浏览器上下文导入）：
 
 1. 预览显示记录总数、可导入/已存在/冲突/损坏计数；取消不修改任何键。
 2. 确认后只写入只读导入命名空间，不覆盖实时训练槽位；再次导入幂等。
@@ -164,7 +164,7 @@ moonx validation/prove.mbtx
 SciPy 管线缺少示例输入、内存探针名称与 Linux 产物不符（已修复并重跑）。强调
 “先写失败反例、再修复、后独立复算”的流程，而不是只报测试数字。证据见
 [工程案例](../cases/README.md)、[问题簿](../verification/incidents.md) 和
-[质量矩阵](https://github.com/pu-007/gaborsight-lab/blob/958fc060f502d4197a9ab2d8fa047508c850eb0f/docs/quality-matrix.md)。
+[质量矩阵](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/docs/quality-matrix.md)。
 
 ## 8. 9:30–10:00 两个独立消费者（0.5 分钟）
 

@@ -22,13 +22,13 @@
 
 `28e1445` 在 `pixel_in_buffer` 增加下一行起点的等式断言。旧版 `b9a7f75` 机器整数全仓 65 个有效、2 个超时，本次在相同 RC3 与 Z3 4.15.4 下复现。下列图像对照来自 `b9a7f75`，两版运行代码相同。四端首帧各 42,461 字节一致，native 与 wasm 各 11 个 NumPy 场景，单像素突变及 Bayer 相位重置均被检出。[两种模型的复测命令](../moonbit/proof.md) · [帧审计](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/validation/frame_audit.py)
 
-Lab `0.6.0` 和 [Pages 部署](https://github.com/pu-007/gaborsight-lab/actions/runs/52812660461) 使用注册表 Science `0.6.0`。本次联验在 Science 独立副本检出 `28e1445` 验证证明改动。[下游核查](acceptance-matrix-lab.md)
+Lab `0.6.0` 和 [Pages 部署](https://github.com/pu-007/gaborsight-lab/actions/runs/52889367117) 使用注册表 Science `0.6.0`。本次联验以 `28e1445` 独立验证两种证明模型。Lab `02cbff0` 画廊的 FIG.04 另取 Science `17e22c5`，按[固定教程](https://github.com/pu-007/gaborsight-science/blob/17e22c55bc4c6c2b14a7e6e4c665f49654579ce3/docs/tutorials/staircase-reliability.md#limits-version-notes-and-references)重建后与两仓图版逐字节相同。[下游核查](acceptance-matrix-lab.md)
 
 ### 语言统计
 
-- **GitHub 实测**　12 月 31 日北京时间 02:33 读取 [Languages](https://api.github.com/repos/pu-007/gaborsight-science/languages)，Python 363,834、MoonBit 352,533、JavaScript 1,797 字节。与 02:08 的旧快照相同。接口按仓库返回统计，不绑定 SHA。
+- **GitHub 实测**　12 月 31 日 10:54（北京时间），同一 GraphQL 查询返回 `main` 的 `28e1445` 与仓库语言字节数，MoonBit 395,662、Python 368,946、JavaScript 1,797。10:57 [Languages](https://api.github.com/repos/pu-007/gaborsight-science/languages) 读数一致。02:33 的历史读数依次为 352,533、363,834、1,797。
 - **固定提交**　`git ls-tree -rl HEAD` 共 413 个文件、2,693,263 字节。95 个 `.mbt` 共 457,467 字节，其中 31 个库实现与规格文件 109,250 字节。3 个 `.mbtp` 证明文件 8,712 字节。4 个 `.mbtx` 脚本 43,129 字节。47 个 Python 文件 368,946 字节都在 `validation/`，负责独立参考、NumPy 帧审计、SciPy 拟合对照等。[历史清单口径](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/moonbit-first.md#L68) · [历史文件明细](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/moonbit-first-inventory.tsv)
-- **预测**　按旧口径推算 MoonBit 字节，457,467（`.mbt`）+ 7,356（清单）− 112,290（`examples/` 中两类文件）+ 43,129（`.mbtx`）= 395,662。`git check-attr linguist-language -- validation/prove.mbtx` 可核对脚本属性。只有 4 个 `.mbtx` 命中，属性对平台统计的影响待核。[规则](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/.gitattributes) · [分账决策](../decisions/0003-moonbit-first.md)
+- **与实测对照**　457,467（`.mbt`）+ 7,356（清单）− 112,290（`examples/` 中两类文件）+ 43,129（`.mbtx`）= 395,662。`git check-attr linguist-language -- validation/prove.mbtx` 可核对脚本属性。只有 4 个 `.mbtx` 命中，合计与本次平台读数相符。[规则](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/.gitattributes) · [分账决策](../decisions/0003-moonbit-first.md)
 
 ## 历史阶段
 
