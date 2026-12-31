@@ -88,4 +88,4 @@
 
 - 未发布 Mooncakes 包；未创建其他版本标签或 Release；未修改任何软件仓库 `main` 或产品代码；未修改 About/Website/Topics；未创建 Pages；未删除/移动已有标签；未强推；未覆盖已有 Release；未修改其他工作树；未改版本号或权限。
 - 未补建 `0.1.0`–`0.5.0` 的历史标签与 Release。
-- Workspace 的 `PROGRESS.md`、`GOALS.md`、`repositories.tsv`、`docs/engineering/release.md`、两份验收矩阵及根 README 由主对话维护，本任务未修改它们；主对话需要把本目录链接、两个 GitHub Release 链接、Lab 注册表实际归档摘要（`4dcd82a0…97ef5`，4,371,898 字节）与上述 `main` 后续提交说明同步到相应文档入口。
+- Workspace 的 `PROGRESS.md`、`GOALS.md`、`repositories.tsv`、`docs/engineering/release.md`、两份验收矩阵及根 README 由主对话维护，本任务未修改它们；P5-B 当时要求主对话把本目录链接、两个 GitHub Release 链接、Lab 注册表实际归档摘要（`4dcd82a0…97ef5`，4,371,898 字节）与上述 `main` 后续提交说明同步到相应文档入口。

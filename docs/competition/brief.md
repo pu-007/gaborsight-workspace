@@ -1,6 +1,6 @@
 # 同一次视觉实验，库和应用各解决什么问题
 
-[阶段验收](../../GOALS.md#当前阶段验收) · [申报清单](checklist.md) · [两份讨论稿](README.md) · [实验场景](../architecture.md)
+[阶段验收](../../GOALS.md#当前阶段验收) · [申报清单](checklist.md) · [两份讨论稿](#12-月-23-日讨论稿) · [实验场景](../architecture.md)
 
 [Science](https://github.com/pu-007/gaborsight-science) 要回答“给定条件和作答，科学计算应该输出什么”。[Lab](https://github.com/pu-007/gaborsight-lab) 要回答“使用者真的完成了哪些操作，中断后记录还对不对”。两项分别准备，Workspace 和 Archive 不参赛。
 

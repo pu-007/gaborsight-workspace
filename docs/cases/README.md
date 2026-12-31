@@ -109,7 +109,7 @@
 
 ## 案例 8 benchmark variance 字段校验遗漏
 
-- **实际背景**：Science `0.6.0` 候选新增可重复的帧生成 benchmark（1080p/1440p 全帧、1080p/1440p/4K 局部窗口与多目标局部场景），由 `examples/benchmark` 输出记录，`validation/benchmark.py` 校验并汇总。记录包含平台、工具链、重复次数、均值、离散度、场景、统计量与 backend。[PROGRESS P0](../competition/acceptance-matrix-science.md)
+- **实际背景**：Science `0.6.0` 候选新增可重复的帧生成 benchmark（1080p/1440p 全帧、1080p/1440p/4K 局部窗口与多目标局部场景），由 `examples/benchmark` 输出记录，`validation/benchmark.py` 校验并汇总。记录包含平台、工具链、重复次数、均值、离散度、场景、统计量与 backend。[PROGRESS P0](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/PROGRESS.md#L76)
 - **观察到的现象**：校验脚本曾接受字符串形式的 `variance` 值，而不是要求的数值字段；同时缺少对布尔、非有限数、负方差、统计量不一致、重复/缺失场景、非法次数和后端不符的完整结构检查。也就是说，一份明显损坏或伪造的 benchmark 记录可能通过校验，进而进入文档或跨端比较。
 - **最小反例**：把某场景记录中的 `variance` 改成字符串（如 `"0.1"`），或负数/非有限值/布尔，或让均值、标准差与样本数互相矛盾；旧校验接受字符串，新校验必须拒绝。`validation/benchmark_test.py` 的 19 项正/负例包含这些类别。
 - **为什么原有测试没有发现**：校验主要检查正常输出的汇总与跨端 probe 字节，没有把记录当成带数值域和统计不变量的结构做负例测试；JSON 的动态类型让字符串看起来“有值”，缺少类型与范围断言。
@@ -133,7 +133,7 @@
 
 ## 案例 10 短协议测量可靠性限制
 
-- **实际背景**：Lab 的四题演示只需要走通流程，但研究测量需要知道有限试次与停止规则下估计是否可靠。Science `0.5.0` 已有确定性模拟观察者与 Weibull 拟合，`0.6.0` 候选新增 `examples/staircase_robustness`（8 个观察者 × 4 配置 × 200 种子 = 32 组）、独立 Python 重放与 SVG 图；同时分析三图侧翼间距的支持重叠与载波相位。[PROGRESS P1](../competition/acceptance-matrix-science.md) · [侧向掩蔽说明](https://github.com/pu-007/gaborsight-science/blob/ddcf32b159a00c14213122f7a21757ea053fb902/docs/lateral-masking.md)
+- **实际背景**：Lab 的四题演示只需要走通流程，但研究测量需要知道有限试次与停止规则下估计是否可靠。Science `0.5.0` 已有确定性模拟观察者与 Weibull 拟合，`0.6.0` 候选新增 `examples/staircase_robustness`（8 个观察者 × 4 配置 × 200 种子 = 32 组）、独立 Python 重放与 SVG 图；同时分析三图侧翼间距的支持重叠与载波相位。[PROGRESS P1](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/PROGRESS.md#L77) · [侧向掩蔽说明](https://github.com/pu-007/gaborsight-science/blob/ddcf32b159a00c14213122f7a21757ea053fb902/docs/lateral-masking.md)
 - **观察到的现象**：在固定 Weibull 观察者（目标 0.389、79.37% 正确率）下，基线短线性配置 200 个种子中 158 个能给出估计，RMSE 0.0667、平均 9.7 个有效试次；短几何配置估计率更高（177/200），但 RMSE 反而更大（0.1115）；`research-linear-30` 为 191/200、RMSE 0.0623、平均 19.3 试次；`research-linear-60` 为 199/200、RMSE 0.0420、平均 29.8 试次。极端阈值 0.95 超出 0.1–0.9 范围时出现大偏差。三图侧向掩蔽分析还发现 2–4λ 支持重叠明显，2λ 中心侧翼叠加约 `+0.0997`、2.5λ 约 `-0.0457`、固定 3σ = 3.6λ 约 `-0.0036`，0.5λ 步长会同时翻转载波相位。
 
   ![阶梯稳健性图：四组配置的估计率与 RMSE，来自 Science 固定提交的真实模拟输出。](../images/staircase-robustness.svg)
