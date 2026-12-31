@@ -4,7 +4,7 @@
 
 ## 当前队列
 
-[GS-022 · 0.6.1 清洁修复与记录整理](active/GS-022.md)　整理三仓文档，按仓核对发布与安装结果。[发布记录](../docs/releases/README.md#061-清洁修复)
+[GS-022 · 0.6.1 清洁修复与记录整理](active/GS-022.md)　Science 正式包独立安装通过，Lab 正在接包。[发布记录](../docs/releases/README.md#061-清洁修复)
 
 ## 历史任务
 

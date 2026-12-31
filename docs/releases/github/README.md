@@ -1,6 +1,8 @@
 # GitHub Release Notes 与版本溯源
 
-本目录保存 GaborSight Science 与 GaborSight Lab 的 GitHub 正式版本标签、Release Notes 来源和发布溯源对应表。每个软件仓库独立使用 `v0.6.0` 标签；Workspace 不创建软件版本标签。
+[Science v0.6.1 的标签、Release 与正式归档](../README.md#science-061)
+
+本目录保存 2026-12-30 的双仓 `v0.6.0` 标签、Release Notes 来源和发布溯源对应表。Workspace 不创建软件版本标签。
 
 [Science Release Notes](science-v0.6.0.md) · [Lab Release Notes](lab-v0.6.0.md) · [发布溯源表](release-manifest.md) · [Workspace 发布与版本](../README.md) · [发布记录](../../engineering/release.md) · [GS-016 发布与升级记录](../../../tasks/history/GS-016.md)
 

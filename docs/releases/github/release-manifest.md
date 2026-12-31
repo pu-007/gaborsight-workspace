@@ -2,7 +2,9 @@
 
 [发布说明目录](README.md) · [Science v0.6.0 Notes](science-v0.6.0.md) · [Lab v0.6.0 Notes](lab-v0.6.0.md) · [Workspace 发布与版本](../README.md)
 
-本表记录 2026-12-30 由 P5-B 发布管理任务为 `pu-007/gaborsight-science` 与 `pu-007/gaborsight-lab` 创建的 GitHub 正式版本标签、Release、Mooncakes 注册表摘要、发布源提交与验证证据。P5 主任务（GS-017）自身未执行标签/Release 创建，这不表示项目尚无正式 Release。两个仓库独立使用 `v0.6.0`；未创建其他版本标签，未给 Workspace 创建软件版本标签。
+[Science v0.6.1 发布溯源](../README.md#science-061)
+
+本表记录 2026-12-30 由 P5-B 发布管理任务为 `pu-007/gaborsight-science` 与 `pu-007/gaborsight-lab` 创建的 GitHub 正式版本标签、Release、Mooncakes 注册表摘要、发布源提交与验证证据。P5 主任务（GS-017）自身未执行标签/Release 创建，这不表示项目尚无正式 Release。截至当日，两个仓库各有一个 `v0.6.0` 标签，Workspace 无软件版本标签。
 
 ## 正式标签与 Release
 
@@ -13,7 +15,7 @@
 
 - **Science 标题：** `GaborSight Science v0.6.0 — Reproducible Visual Psychophysics`
 - **Lab 标题：** `GaborSight Lab v0.6.0 — Configurable Visual Experiments and Training History`
-- 两个 Release 均为正式版本（`draft=false`、`prerelease=false`），各自仓库均无更高版本，均标记为 `Latest`（`releases/latest` 已核对）。
+- 两个 Release 均为正式版本（`draft=false`、`prerelease=false`），当日各自仓库均无更高版本，均标记为 `Latest`（`releases/latest` 已核对）。
 - 两个 Release 正文与本地文件逐字一致（去尾随换行比较）：Science `20016` 字符（[science-v0.6.0.md](science-v0.6.0.md)）；Lab `24218` 字符（[lab-v0.6.0.md](lab-v0.6.0.md)）。
 - 标签使用 GitHub Git Data REST API 创建 annotated tag 对象，再由 tag 对象创建 `refs/tags/v0.6.0`；未移动、删除或覆盖已有标签。创建前两仓 tags 与 releases 均为空。
 - 独立回查：远端 `git/ref/tags/v0.6.0` 的 `object.type=tag`；在独立克隆 `git fetch` 后 `git cat-file -t v0.6.0` 为 `tag`，`git rev-parse v0.6.0^{commit}` 分别为上表目标提交；`git for-each-ref` 显示 `tag <tag-object> commit <target-commit>`。Release 使用 `gh release create v0.6.0 -R <repo> --verify-tag --latest --title ... --notes-file ...` 创建，未依赖默认 `target`。

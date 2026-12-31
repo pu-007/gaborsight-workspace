@@ -2,7 +2,7 @@
 
 [首页](README.md) · [任务索引](tasks/README.md) · [目标与未决事项](GOALS.md) · [发布与安装](docs/releases/README.md)
 
-Science 和 Lab 已于 12 月 30 日发布 `0.6.0`。两个包内的 README 仍指向旧版本，安装时请使用[固定版本命令](docs/releases/README.md#安装勘误)。本轮准备 [0.6.1 清洁修复](docs/releases/README.md#061-清洁修复)，逐仓回填发布与复验结果。[GS-022](tasks/active/GS-022.md)
+[Science 0.6.1](docs/releases/README.md#science-061) 已发布。独立安装后，包内 README 示例输出 `2`，364 个文件逐项匹配发布源 `248ecf9`。Lab 正在接包，当前正式版为 [0.6.0](docs/releases/README.md#安装勘误)。[GS-022](tasks/active/GS-022.md)
 
 ## 月赛公开快照复核 · 12 月 31 日
 
