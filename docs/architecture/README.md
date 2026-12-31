@@ -9,13 +9,13 @@
 | 版本配对、任务、跨仓决策、公开审查过程 | Workspace | 不成为下游的构建前提 |
 | 旧训练需求的历史解释 | 读 Archive，在新仓记录取舍 | 不修改归档或恢复第三方教程 |
 
-拆包的理由是调用者可以只使用一部分。已有 WebGL 实验可以仅用角距换算，听觉任务也可以提交布尔应答复用强度方向规则。无头模拟与浏览器应用共享方法而使用不同输入。证明这一点的办法是分别构建单用途示例，并检查 `moon tree --package` 没有导入无关依赖。现在已有间距示例与独立阶梯包，完整试次引擎仍在设计中。
+Science 的几何换算、刺激和阶梯可以分别调用。已有渲染器的程序可以只取角距换算，模拟观察者也能直接驱动阶梯。用 `moon tree --package` 查看实际依赖。[独立调用示例](https://github.com/pu-007/gaborsight-science/blob/f28e559aacc72cfc012bd106563d82be8cbfacdb/docs/independent-consumers.md)
 
 ## 组合架构
 
 ![组合架构：Workspace 记录决策与证据；Lab 通过已发布的 Mooncakes 包依赖 Science；Science 提供独立科学计算；Archive 只读历史。](../images/architecture.svg)
 
-*图注：依赖方向为 Lab → 已发布的 Science；Workspace 不参与构建，Archive 只作历史参照。Science 0.6.0 与 Lab 0.6.0 均已发布，Lab 通过公开包调用 Science 0.6.0（含 `photometry.contrast_sensitivity`），公开在线 Demo 部署在 GitHub Pages（<https://pu-007.github.io/gaborsight-lab/>）。*
+*图中记录的是 12 月 30 日的 0.6.0 组合。当前 Lab 0.6.1 从 Mooncakes 调用 Science 0.6.1。Workspace 保存路线和复现证据，Archive 用于追溯早期版本。*[发布与联验](../../PROGRESS.md)
 
 ## 刺激生成与实验数据流
 

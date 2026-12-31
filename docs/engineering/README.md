@@ -2,6 +2,7 @@
 
 [文档地图](../README.md) · [贡献入口](../../CONTRIBUTING.md)
 
+- [实验复现实施计划](implementation-plan.md)说明拟议的 PsychoPy 对照、算法比较和独立验收。
 - 工程定位与分层（MoonBit 优先、独立验证、工具边界与语言分账口径）见[决策 0003 · 用 MoonBit 描述、运行和验证实验](../decisions/0003-moonbit-first.md)。
 - 新环境与本机复现从[初始化和构建](build.md)开始。测试方法见[验证矩阵](../verification/README.md)。
 - 提交与审阅使用 [GitHub CLI](github-cli.md)，检查[持续集成](ci.md)的具体范围。

@@ -1,11 +1,10 @@
 # Lab 的产品终点
 
-[产品目录](README.md) · [Lab 规划基线](https://github.com/pu-007/gaborsight-lab/blob/21268a5d77cd5134c77cf6be3e0f4cadd141e6a5/docs/training.md) · [阶段目标](../../GOALS.md)
+[实验术语](README.md) · [Lab 操作说明](https://github.com/pu-007/gaborsight-lab/blob/main/docs/training.md) · [项目路线](../../ROADMAP.md)
 
-Lab 是面向成人弱视的实验性视觉感知训练应用，也是使用已发布 Science 包并实际运行完整训练流程的 MoonBit + Rabbita 应用（[决策 0003](../decisions/0003-moonbit-first.md)）：配置、校准、状态迁移、恢复、历史和导出由 MoonBit 表达，科学计算经 Mooncakes 公开 API 调用，下载结果再由独立实现复算。验收视角从“完成一次回答”延伸到“隔天回来能否接着训练、解释两次结果为什么不同”。旧产品是功能范围参考，科学规则允许纠正。应用负责设备、交互、训练编排与记录。Lab `0.6.0` 已发布（发布源 `12fa035`，依赖注册表 Science `0.6.0`），公开在线 Demo <https://pu-007.github.io/gaborsight-lab/> 已部署 GitHub Pages；首页新增首次使用说明、快速入口、模式/演示差异、校准与隐私/托管日志边界及版本页脚。[12 月 31 日复验](../../tasks/history/GS-021.md)时 Lab 解析到 Science `0.6.0`，首页可进入单图、三图两协议与对照、清晰图像、移图、拥挤中心存在性与拥挤方向识别；单图、移图、拥挤与方向识别使用 Science 阶梯会话和阈值估计，条件、布局和帧渲染调用 `moving_gabor` 与 `crowding`；单图检测与三图无侧翼对照通过 `photometry.contrast_sensitivity` 展示并导出对比敏感度（1/C，不表示视力或临床结果），旧 0.5.0 记录只读保留。[单图接包复验](../../tasks/history/GS-014.md#lab-接包与单图复验) · [移图与拥挤演示](../../tasks/history/GS-014.md#移图与拥挤演示实现) · [0.5.0 估计与方向识别](../../tasks/history/GS-014.md#science-050-与-lab-050) · [在线 Demo](https://github.com/pu-007/gaborsight-lab/blob/main/docs/pages.md)。
+Lab 是基于 MoonBit 和 Rabbita 的交互式实验与教学应用。0.6.1 通过 Mooncakes 调用已发布的 Science 0.6.1。练习与正式作答分开。正式尝试关联当时的校准条件，可从历史中查看和导出。隔天再打开记录，可以查清哪一题改变了对比度、中断后重试的是哪一题。[在线 Demo](https://pu-007.github.io/gaborsight-lab/) · [0.6.1 复验](../../tasks/history/GS-022.md#lab-061-与三仓联验)
 
-- 产品要有首次校准、练习、适应与正式训练、单模式练习、跨会话阈值记忆、可恢复草稿、历史趋势与导出。训练档位、反馈音、间隔、离线能力和游戏化在记录可信后接入。旧版数量和时长仅作为回归配置。
-- 首发 Lab 包提供预览与全屏校准。[早期单图源码预演](../../tasks/history/GS-012.md)保留固定版本与复算记录。三图的 Science 源码可生成两时段帧，普通构建已接入真实三图与清晰图像；移图和拥挤中心存在性已接入线性阶梯阈值估计，拥挤方向识别作为独立 4AFC 协议和独立存储键实现，使用同样的线性对比度阶梯并分别导出。[移图与拥挤回归](https://github.com/pu-007/gaborsight-lab/blob/main/docs/testing.md#移图与拥挤回归)。[三图读图结果](../../tasks/history/GS-014.md#science-三图源码与读图)。
+下表按五种模式列出检查方法。拥挤模式有两种作答任务，分别保存。单图检测和三图无侧翼对照可从对比度阈值 C 换算对比敏感度 1/C。三图调间距以角度或波长等计量，结果只作探索性估计。[单图下载与复算](https://github.com/pu-007/gaborsight-lab/blob/6ef8536578fad01eb49dfc6f2eae13748e142f9d/docs/testing.md#复跑与下载复算)
 
 ## 五种模式的完成条件
 

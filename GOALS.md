@@ -1,18 +1,18 @@
 # 阶段目标
 
-[进度](PROGRESS.md) · [任务索引](tasks/README.md) · [版本与发布](docs/engineering/release.md) · [五模式训练](docs/project/training.md)
+[长期路线图](ROADMAP.md) · [复验记录](PROGRESS.md) · [任务索引](tasks/README.md)
 
 ## 当前阶段验收
 
-[GS-022](tasks/history/GS-022.md) 完成 [双仓 0.6.1](docs/releases/README.md#061-清洁修复) 的正式归档核对、独立安装与联验。Lab 使用注册表 Science `0.6.1`，下载源码构建、旧记录兼容复核和浏览器预览通过。
+**已发布的基线为 Science 与 Lab 0.6.1。** Lab 解析注册表 Science 0.6.1。独立安装、源码联验、旧记录兼容与站点复验的范围见 [GS-022](tasks/history/GS-022.md#lab-061-与三仓联验)。十二月月赛采用当天较早的 [0.6.0 快照](docs/competition/evidence-navigation.md)。
 
-12 月 31 日两仓九项自查已完成。[月赛快照](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/competition/evidence-navigation.md) 固定当时的源码、注册表 `0.6.0` 和 Pages 结果。[三轮应用反馈](docs/feedback/README.md)已有复测记录。
+**当前目标是让读者能独立复算一次单图实验。** 从[首页](README.md#在线体验)可找到合成样例和下载复算方法。验收时核对 7 次有效作答、1 次中断、2 次反转和约 0.282843 的阈值。无有效作答的会话应保留空阈值与原因。
+
+**跨后端复现页正在开发。** 验收需能追到相同输入和各后端的输出，说明误差位置与判据。浏览器操作、部署与线上核对分别留证。[展示验收条件](docs/engineering/implementation-plan.md#第三步-跨平台展示与可追溯报告)
 
 ## 后续规划
 
-- **发布脚本**　用离线命令替身逐项核对脏树、错误提交或账号、主线 CI 失败、版本不符的停止路径。复查 Science 注册表地址与正式请求前的版本检查、Lab 超时处理。[首轮覆盖范围](docs/engineering/release.md#固定脚本)
-- **Science**　专题和外部参考仍有缺口。多阶段步长、恒定刺激、拟合不确定度与拟合质量指标待定。贝叶斯方法与双眼实验另行研究。[科学验证](docs/competition/acceptance-matrix-science.md#历史阶段)
-- **Lab**　长期训练编排、外部纵向数据、浏览器性能与内存基准待验证。完整模式的边界回归以 1440×900 为主。截图与用户手册扩展的优先级待确认。[应用验证](docs/competition/acceptance-matrix-lab.md#历史阶段)
+[项目路线图](ROADMAP.md)说明下一步要回答的问题。[实施计划](docs/engineering/implementation-plan.md)列出对照条件和交付判据。发布脚本对错误提交、账号、版本、CI 失败和超时的离线替身覆盖仍待补齐。[首轮检查范围](docs/engineering/release.md#固定脚本)
 
 ### 单图复验待核项
 
@@ -25,7 +25,6 @@
 
 ## 另行安排
 
-- **赛事**　按正式承诺核对交付、许可与展示授权。两项通知细节、终验、奖励及第三方采用待确认。[交付核查](docs/competition/checklist.md#交付核查)
-- **实机**　真实读屏、实体多窗口键盘焦点、亮度、视距和发光时序待测。短协议和模拟观察者仅有软件与合成数据证据，临床效果未验证。[证据边界](docs/verification/README.md)
+十二月赛事的通知、终验和奖励状态以[交付核查](docs/competition/checklist.md#交付核查)为准。此前的阶段决策可按日期追溯。
 
 [12 月 23 日原排期](https://github.com/pu-007/gaborsight-workspace/blob/b24bb88eeff9a2957300604ec50e99264b031fab/GOALS.md) · [12 月 28–30 日分支、版本与验收原记录](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/GOALS.md)

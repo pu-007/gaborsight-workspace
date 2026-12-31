@@ -3,17 +3,11 @@
 [赛事目录](README.md) · [三分钟介绍](three-minute-introduction.md) ·
 [评审证据导航](evidence-navigation.md) · [Workspace 首页](../../README.md)
 
-优先打开公开在线 Demo <https://pu-007.github.io/gaborsight-lab/>（GitHub Pages 静态站点，
-首页有首次使用说明、版本/部署提交页脚；数据仅保存在当前浏览器本地）。备用：准备一个
-Linux / WSL 终端（装有 MoonBit `0.1.20261218` / RC3、Python 3、Node.js、
-Linux Chromium Headless Shell）和一个已构建的 Lab 静态服务；演示前记录当前完整
-SHA 和工作树状态。**演示前准备（合成状态）：** 离线演示在 Lab 仓库根执行（不是 Workspace 根）；
-历史中心多条趋势需要预先在全新浏览器上下文中导入合成备份
-`tests/fixtures/backup/current-backup.json`（固定 Lab SHA 链接见下文），或使用已准备的合成会话；
-重型证明/四端/冷缓存下载命令不保证现场耗时，直接用已保存报告与固定截图替代。
-任何命令若因环境或网络失败，立即切换到本节给出的固定截图或文档证据，不现场修改依赖、不执行发布/上传。
+先打开[在线 Demo](https://pu-007.github.io/gaborsight-lab/)，在页脚核对部署版本。当前双仓版本为 0.6.1。复跑本页十二月自查时，使用下列固定提交和当时的注册表 Science 0.6.0。[现行安装方法](../releases/README.md#061-清洁修复)
 
-**演示版本**　12 月 31 日复核的 [Science `28e1445`](https://github.com/pu-007/gaborsight-science/tree/28e1445ff5a4e4ab8091cda8f16daba34616f307) 与 [Lab `02cbff0`](https://github.com/pu-007/gaborsight-lab/tree/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0) 是发布后的源码。现场以 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 为准。下文单图入口、配置和历史备用图来自 P6 `dc51642`，三图结果图来自 `a7c861e`。两档单图下载复算通过，两档均能检出隐藏结果焦点轮廓的负例。[Lab 反例](acceptance-matrix-lab.md#单图失败与工作流范围) · [0.6.0 安装勘误](../releases/README.md#安装勘误)
+**离线准备**　在 Linux / WSL 准备 MoonBit `0.1.20261218` / RC3、Python 3、Node.js、Linux Chromium Headless Shell 与已构建的 Lab 静态服务。记录当前完整 SHA 和工作树状态。按各节说明在 Science 或 Lab 根目录运行。用全新浏览器上下文导入 Lab 合成备份 `tests/fixtures/backup/current-backup.json`，便于展示多条历史。耗时较长或网络不可用时，改用各节给出的报告与截图。
+
+**十二月演示快照**　12 月 31 日复核的 [Science `28e1445`](https://github.com/pu-007/gaborsight-science/tree/28e1445ff5a4e4ab8091cda8f16daba34616f307) 与 [Lab `02cbff0`](https://github.com/pu-007/gaborsight-lab/tree/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0) 是发布后的源码。现场以 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 为准。下文单图入口、配置和历史备用图来自 P6 `dc51642`，三图结果图来自 `a7c861e`。两档单图下载复算通过，两档均能检出隐藏结果焦点轮廓的负例。[Lab 反例](acceptance-matrix-lab.md#单图失败与工作流范围) · [0.6.0 安装勘误](../releases/README.md#安装勘误)
 
 ## 时间分配总览
 
@@ -30,12 +24,9 @@ SHA 和工作树状态。**演示前准备（合成状态）：** 离线演示�
 
 ## 1. 0:00–1:00 项目定位（1 分钟）
 
-打开 [Workspace README](../../README.md) 或[架构图](../images/architecture.svg)，
-用一句话说明：Science 是独立心理物理库，Lab 是 MoonBit + Rabbita 浏览器应用，
-Workspace 记录证据；Science `0.6.0` 与 Lab `0.6.0` 均已于 2026-12-30 发布，Lab 在线 Demo 已部署到
-<https://pu-007.github.io/gaborsight-lab/>（页脚与 `version.json` 显示实际部署提交和 Science 摘要）。
+从 [Workspace 首页](../../README.md)打开单图。说明 GaborSight 是基于 MoonBit 的跨平台视觉心理物理学实验工具链。Science 生成刺激并控制阶梯。Lab 收集应答，调用已发布的 Science 包更新阶梯，保存并导出实验记录。Workspace 提供路线和复现证据。
 
-可展示[上次联验基线](../../repositories.tsv)、Lab 五模式表及两份验收矩阵（[Science](acceptance-matrix-science.md) / [Lab](acceptance-matrix-lab.md)）。
+[架构图](../images/architecture.svg)保留 12 月 30 日发布的 0.6.0 组合。[当时的联验清单](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/repositories.tsv)与[当前联验清单](../../repositories.tsv)可分别核查。
 
 ## 2. 1:00–2:30 Science：从参数到真实 Gabor 图（1.5 分钟）
 
@@ -103,14 +94,11 @@ Lab 的 `http://127.0.0.1:4178/`：指出「第一次使用？」说明与快速
   [Lab 单图入口图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/quality/single-1440x900-dpr1-entry.webp) 和
   [Lab 配置页图](https://github.com/pu-007/gaborsight-lab/blob/dc51642a6f02f0f83c5c0793de14243a4c234667/docs/images/config-page-default.webp)（均在 Lab 仓，链接固定到 Lab `dc51642`）。
 
-讲解：四题演示与完整实验有自己的协议 ID、存储键和结果字段；短阶梯用于流程/
-教学，完整流程更长反转上限，侧翼间距标为探索性估计。
+三图和清晰图像的演示与完整实验各有协议 ID、存储键和结果字段。短阶梯用于教学。三图调间距只提供探索性估计。
 
 ## 5. 5:30–7:00 校准、正式作答、结果、历史和趋势（1.5 分钟）
 
-从 Lab 首页进入单图或三图完整实验，按界面做一次合成校准（演示可用卡宽 401 CSS
-px、视距 500 mm），说明练习不写入正式记录；正式作答后的结果页显示阈值或具体
-缺失原因（没有有效作答、反转不足等），不补零。退出全屏后打开：
+从 Lab 首页进入单图。合成演示可用卡宽 401 CSS px、视距 500 mm。练习后开始正式题，按 `1` 或 `2` 选择有条纹的时段。连对三次后看对比度变化。举例说明中断后为什么要重试原题。结束时查看阈值或缺失原因，再退出全屏打开历史。
 
 `https://pu-007.github.io/gaborsight-lab/?view=history`（本地：`http://127.0.0.1:4178/?view=history`）
 
@@ -133,8 +121,7 @@ px、视距 500 mm），说明练习不写入正式记录；正式作答后的�
 
 1. 预览显示记录总数、可导入/已存在/冲突/损坏计数；取消不修改任何键。
 2. 确认后只写入只读导入命名空间，不覆盖实时训练槽位；再次导入幂等。
-3. 若时间允许，在历史中心查看导入只读记录并导出；独立 Python 参考从下载的
-   JSON/CSV 重放抽题、计划、阶梯、阈值或缺失原因。
+3. 在历史中心查看只读记录并导出。另打开 [0.6.1 固定单图下载样例](https://github.com/pu-007/gaborsight-lab/blob/6ef8536578fad01eb49dfc6f2eae13748e142f9d/docs/testing.md#复跑与下载复算)，按 0.2 和 0.4 两次反转手算几何平均，再核对独立重放结果约 0.282843。
 
 命令行备用（在已构建的 Lab 源码根，使用 Linux 无头 Chromium 和 Playwright 1.66.0）：
 
@@ -175,15 +162,8 @@ SciPy 管线缺少示例输入、内存探针名称与 Linux 产物不符（已�
 moon test --deny-warn
 ```
 
-预期各自通过 7 项和 6 项单元测试；它们已切到已发布 `0.6.0` 包（历史 `0.5.0` 验证记录保留），不导入 Lab、浏览器
-或私有源码。强调这是项目自带的消费者示例，不是第三方采用；它证明公开 API 能
-离开主仓单独构建和运行。证据见
-[Science 独立消费者](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/independent-consumers.md)。
+两个示例在十二月快照中解析注册表 `0.6.0`，分别通过 7 项和 6 项测试。发布后的 Science `f28e559` 将两个示例升级到 `0.6.1`，复跑同样通过。它们是项目自带的独立模块。[旧版记录](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/independent-consumers.md) · [升级复测](https://github.com/pu-007/gaborsight-science/blob/f28e559aacc72cfc012bd106563d82be8cbfacdb/docs/independent-consumers.md)
 
 ## 结束口播
 
-“这就是 GaborSight：一个可独立核对、跨四端运行的 MoonBit 心理物理库，加一个能
-真实完成五种训练和长期记录流程的浏览器应用。Science `0.6.0` 与 Lab `0.6.0` 均已发布，
-在线 Demo 可直接访问 <https://pu-007.github.io/gaborsight-lab/>（静态站点，数据只保存在当前浏览器；
-不与 Mooncakes 0.6.0 源码包逐字节相同），代码、失败反例和复跑证据都在三个公开仓库里。”
-不要声称临床有效性或第三方采用，也不要把未授权事项说成已完成。
+刚才我们从一张条纹图开始，选出它出现的时段，跟着每次作答看对比度怎样变化。拿到同一份记录，你也能复算最后的估计。要知道屏幕何时亮起、实际有多亮，还要在设备上测量。

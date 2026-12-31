@@ -1,10 +1,16 @@
 # 任务索引
 
-[进度](../PROGRESS.md) · [目标与未决事项](../GOALS.md) · [任务模板](TEMPLATE.md) · [工作树与交接](../docs/agents/workflow.md)
+[进度](../PROGRESS.md) · [当前目标](../GOALS.md) · [任务模板](TEMPLATE.md) · [工作树与交接](../docs/agents/workflow.md)
 
 ## 当前队列
 
-下一项待安排。[后续规划与未决事项](../GOALS.md#后续规划)
+### 12 月 31 日 · Workspace 读者入口与路线
+
+WSL 文档作者在独立目录 `vision-docs-workspace/`（分支 `pu-007/vision-docs-workspace`）从 `9f546b7264c67c7bc705a03c0982d64f9dcec7e5` 接手。先用 `scripts/status.sh` 和远端 `main` 核对三仓。此树仅检出父仓，Science 与 Lab 远端均匹配[联验清单](../repositories.tsv)。
+
+整理首页、目标、进度、本文及 `docs/` 下的现行说明、演进与展示入口。用单图下载样例解释阈值，标清十二月快照和双仓 0.6.1 的证据范围。新增[路线图](../ROADMAP.md)与[实施计划](../docs/engineering/implementation-plan.md)。
+
+WSL Linux，MoonBit RC2。`git diff --check`、`moonx scripts/docs.mbtx` 与 remark 本地链接、标题和配图检查通过。逐项核对历史提交链接与 PsychoPy、jsPsych 官方说明，保留原有标题、配图和示例代码块。软件结果沿用各自的复验记录。候选交由 gs-lead 独立复核。
 
 ## 历史任务
 

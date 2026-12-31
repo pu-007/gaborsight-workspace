@@ -1,21 +1,24 @@
 # GaborSight 文档地图
 
-[项目首页](../README.md) · [在线 Demo](https://pu-007.github.io/gaborsight-lab/) · [发布与版本](releases/README.md) · [品牌与封面](branding/README.md) · [当前进度](../PROGRESS.md) · [开发约定](../AGENTS.md)
+[项目首页](../README.md) · [路线与工具选择](../ROADMAP.md) · [当前进度](../PROGRESS.md)
 
 ## 按任务找入口
 
-- **第一次进入**　[在线 Demo](https://pu-007.github.io/gaborsight-lab/) · [视觉科学画廊](https://pu-007.github.io/gaborsight-lab/gallery/) · [运行示例](../README.md#快速运行与复现) · [三仓关系](architecture/README.md) · [验收结论](../PROGRESS.md)
-- **核对版本与安装**　[Science 0.6.1 安装与示例](releases/README.md#science-061) · [Lab 0.6.1 下载与构建](releases/README.md#lab-061) · [0.6.0 安装勘误](releases/README.md#安装勘误) · [GitHub Release 溯源](releases/github/release-manifest.md) · [工程发布记录](engineering/release.md)
-- **品牌规范与科学图版：** [品牌与 Social Preview](branding/README.md) → [视觉设计规范](branding/design-guide.md) → [重建脚本](../tools/branding/README.md) → [项目与术语](project/README.md)。三张最终社交封面、组合预览、真实素材溯源；[Lab 视觉科学画廊](https://pu-007.github.io/gaborsight-lab/gallery/) 已随 P6 部署上线。
-- **使用 Science 或 Lab：** [组合架构](architecture/README.md) → [Science 文档](https://github.com/pu-007/gaborsight-science/blob/main/docs/README.md) / [中文入口](https://github.com/pu-007/gaborsight-science/tree/main/docs/zh-CN) → [Lab 首页](https://github.com/pu-007/gaborsight-lab#readme) / [训练说明](https://github.com/pu-007/gaborsight-lab/blob/main/docs/training.md)。
-- **理解术语与项目范围** [条纹、间距与术语图解](project/README.md) → [范围决策](decisions/README.md) → [联验基线](../repositories.tsv)。
-- **理解项目为何这样演进：** [项目演进](story/evolution.md) → [工程案例](cases/README.md) → [问题簿](verification/incidents.md)。保留失败反例、修复与未验证边界。
-- **核对科学方法、证明与数值：** [验证矩阵](verification/README.md) → [数值验证](verification/numerical.md) → [证明范围与 Windows 限制](moonbit/proof.md) → [视觉复核](verification/visual.md)。默认与机器整数模型分别通过 22、30 个 Z3 目标、独立 Python/NumPy 参考、合成数据边界。
-- **评审证据与赛事展示：** [评审证据导航](competition/evidence-navigation.md) → [三分钟介绍](competition/three-minute-introduction.md) → [十分钟演示](competition/ten-minute-demo.md) → [四维证据](competition/quarterly-evidence.md) → [验收矩阵 Science](competition/acceptance-matrix-science.md) / [Lab](competition/acceptance-matrix-lab.md)。公网在线体验、发布与 Release 已补齐；终验与外部采用未确认。
-- **回查赛事申报与历史材料：** [赛事目录](competition/README.md) → [申报与验收清单](competition/checklist.md) → [格式与 Moon ELK 样本](competition/proposal.md)。12 月申报已完成（本人撰稿）；正式稿不由 AI 代写。
-- **用 MoonBit / AI Agent 协作：** [MoonBit 定位与分层验证](decisions/0003-moonbit-first.md) → [官方 Skills 与 AI 原生开发](moonbit/ai-native.md) → [协作方式](collaboration.md) → [任务与工作树](agents/workflow.md) → [MoonBit 工具](moonbit/README.md)。固定版本技能、唯一写入者、Windows/WSL 分工。
-- **接手任务或维护文档：** [任务索引](../tasks/README.md) → [Windows 开发与 WSL 复核](agents/workflow.md#windows-开发与-wsl-复核) → [审核](agents/review.md) → [切换开发与推送](engineering/github-cli.md)。本地验证命令与发布授权边界。
-- **历史任务与交接**　[按时间线查 GS-000 至 GS-021](../tasks/README.md#历史任务) · [真实应用反馈](feedback/README.md) · [开发交接索引](agents/development-status.md) · [交接与维护](agents/README.md)
-- **接手 MoonBit 365：** [Windows 原生环境与迁移说明](moonbit365-handoff.md)。
+| 想做什么 | 从哪里开始 |
+| --- | --- |
+| 体验一次单图实验 | 打开[在线 Demo](https://pu-007.github.io/gaborsight-lab/)，按[单图步骤](../README.md#在线体验)作答，再核对样例中的两次反转。 |
+| 生成第一幅图 | 读 [Science 中文快速上手](https://github.com/pu-007/gaborsight-science/blob/main/docs/zh-CN/quickstart.md)，再看[方向与间距图解](project/README.md)。 |
+| 选择 Lab 实验 | 对照[五种模式](project/training.md)的刺激、按键和结果单位。 |
+| 使用发布包或复现源码 | 从[双仓 0.6.1 安装](releases/README.md)或[固定提交与命令](../README.md#快速运行与复现)开始。 |
+| 判断结果能说明什么 | 查[验证矩阵](verification/README.md)与[复算和读图案例](cases/README.md)。 |
+| 了解设计取舍 | 从[项目演进](story/evolution.md)进入[组合架构](architecture/README.md)和[设计决策](decisions/README.md)。 |
+| 准备演示 | [三分钟介绍](competition/three-minute-introduction.md)讲一条实验轨迹。[十二月赛事目录](competition/README.md)保留当时的快照和原始证据。 |
+| 核对配图来源 | [品牌与封面](branding/README.md)提供素材、设计规范和重建入口。 |
 
-约定由所属仓维护。科学公式以 Science 为准，产品需求在 Lab，跨仓流程、发布溯源与展示记录在 Workspace。原有 [架构页](architecture.md)、[MoonBit 实测表](moonbit.md)、[协作页](collaboration.md) 保留稳定入口。新文档应从上一级可达，并提供返回路径和验证入口。
+## 研究与开发
+
+[当前目标](../GOALS.md)列出验收条件。[实施计划](engineering/implementation-plan.md)说明如何复跑对照、记录不匹配和收集外部反馈。历史结果按[任务时间线](../tasks/README.md#历史任务)和[应用反馈](feedback/README.md)追溯。
+
+接手开发先读[开发约定](../AGENTS.md)和[协作入口](agents/README.md)。构建与发布查[工程手册](engineering/README.md)。语言和工具查[MoonBit 开发地图](moonbit/README.md)。Windows 原生环境另见[迁移说明](moonbit365-handoff.md)。
+
+旧链接仍可从[顶层设计](architecture.md)、[MoonBit 实测表](moonbit.md)和[协作页](collaboration.md)进入。

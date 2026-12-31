@@ -1,14 +1,18 @@
 # 进度 · 2026-12-31
 
-[首页](README.md) · [任务索引](tasks/README.md) · [目标与未决事项](GOALS.md) · [发布与安装](docs/releases/README.md)
+[首页](README.md) · [任务索引](tasks/README.md) · [当前目标](GOALS.md) · [路线图](ROADMAP.md) · [发布与安装](docs/releases/README.md)
 
-[Science 和 Lab 0.6.1](docs/releases/README.md#061-清洁修复) 均已发布。Science 的 364 个文件对应发布源 `248ecf9`，首页示例输出 `2`。Lab 的 227 个文件对应 `6ef8536`，下载源码独立构建与 Git 检出的 `web.js` 一致。线上 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 与该提交构建的站点一致。
+## 0.6.1 发布与联验 · 12 月 31 日
 
-[联验清单](repositories.tsv) 采用 Science 发布后主线 `f28e559` 和 Lab `6ef8536`。Science 四端各 139/139，数学整数与机器整数分别通过 22、30 个证明目标。Lab 解析注册表 Science `0.6.1`，JS 115/115，无头预览、校准及站点冒烟通过。[GS-022 复验与限制](tasks/history/GS-022.md#lab-061-与三仓联验)
+[Science 和 Lab 0.6.1](docs/releases/README.md#061-清洁修复) 均已发布。Science 的 364 个文件对应发布源 `248ecf9`，新模块中输入对比度阈值 `0.5`，首页示例输出对比敏感度 `2`。Lab 的 227 个文件对应 `6ef8536`，下载源码独立构建与 Git 检出的 `web.js` 一致。线上 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 与该提交构建的站点一致。
+
+[联验清单](repositories.tsv) 采用 Science 发布后主线 `f28e559` 和 Lab `6ef8536`。Science 四端各 139/139，数学整数与机器整数分别通过 22、30 个证明目标。Lab 解析注册表 Science `0.6.1`，JS 115/115。本轮 Workspace 用 Linux 无头 Chromium 在 360 和 1200 两档宽度验证预览与校准，另做了站点冒烟检查。
+
+发布执行者在下载包上复算两档单图，每档会话 a 有 7 次有效作答、1 次无效尝试。每档均拒绝 43 个会话反例和 216 个校准反例。兼容性复核覆盖 15 条合成旧记录的导入、重导出和回导。实机亮度、视距与发光时序待测。[证据出处](tasks/history/GS-022.md#lab-061-与三仓联验)
 
 ## 月赛公开快照复核 · 12 月 31 日
 
-[Workspace `2bf2265`](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/competition/evidence-navigation.md) 记录两仓九项自查，表列范围内均通过。[文档 CI](https://github.com/pu-007/gaborsight-workspace/actions/runs/52891414488) · [当日联验清单](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/repositories.tsv) · [GS-021 复跑步骤](tasks/history/GS-021.md#lab-最终提交的最小复验)
+以下是当天较早的 `0.6.0` 快照。[Workspace `2bf2265`](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/competition/evidence-navigation.md) 记录两仓九项自查，表列范围内均通过。[文档 CI](https://github.com/pu-007/gaborsight-workspace/actions/runs/52891414488) · [当日联验清单](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/repositories.tsv) · [GS-021 复跑步骤](tasks/history/GS-021.md#lab-最终提交的最小复验)
 
 | 独立检出的源码 | WSL 联验与独立复核 |
 | --- | --- |
