@@ -2,7 +2,9 @@
 
 [首页](README.md) · [任务索引](tasks/README.md) · [目标与未决事项](GOALS.md) · [发布与安装](docs/releases/README.md)
 
-[Science 0.6.1](docs/releases/README.md#science-061) 已发布。独立安装后，包内 README 示例输出 `2`，364 个文件逐项匹配发布源 `248ecf9`。Lab 正在接包，当前正式版为 [0.6.0](docs/releases/README.md#安装勘误)。[GS-022](tasks/active/GS-022.md)
+[Science 和 Lab 0.6.1](docs/releases/README.md#061-清洁修复) 均已发布。Science 的 364 个文件对应发布源 `248ecf9`，首页示例输出 `2`。Lab 的 227 个文件对应 `6ef8536`，下载源码独立构建与 Git 检出的 `web.js` 一致。线上 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 与该提交构建的站点一致。
+
+[联验清单](repositories.tsv) 采用 Science 发布后主线 `f28e559` 和 Lab `6ef8536`。Science 四端各 139/139，数学整数与机器整数分别通过 22、30 个证明目标。Lab 解析注册表 Science `0.6.1`，JS 115/115，无头预览、校准及站点冒烟通过。[GS-022 复验与限制](tasks/history/GS-022.md#lab-061-与三仓联验)
 
 ## 月赛公开快照复核 · 12 月 31 日
 

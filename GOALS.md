@@ -4,7 +4,7 @@
 
 ## 当前阶段验收
 
-[GS-022](tasks/active/GS-022.md) 已核对 [Science 0.6.1](docs/releases/README.md#science-061) 的正式归档、独立安装和示例。Lab 接包后，待核对解析的依赖、下载源码构建、旧记录兼容与浏览器回归。
+[GS-022](tasks/history/GS-022.md) 完成 [双仓 0.6.1](docs/releases/README.md#061-清洁修复) 的正式归档核对、独立安装与联验。Lab 使用注册表 Science `0.6.1`，下载源码构建、旧记录兼容复核和浏览器预览通过。
 
 12 月 31 日两仓九项自查已完成。[月赛快照](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/docs/competition/evidence-navigation.md) 固定当时的源码、注册表 `0.6.0` 和 Pages 结果。[三轮应用反馈](docs/feedback/README.md)已有复测记录。
 

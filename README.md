@@ -12,7 +12,7 @@ GaborSight 是用 MoonBit 开发的视觉心理物理实验与训练项目。可
 | [Lab](https://github.com/pu-007/gaborsight-lab) | MoonBit + Rabbita 应用，使用已发布的 Science 包。支持单图、三图、清晰图像、移图和拥挤五种模式。[操作说明](https://github.com/pu-007/gaborsight-lab/blob/main/docs/training.md) |
 | [Workspace](docs/architecture/README.md) | 本仓记录跨仓接口、设计决策、独立复算和验收结果。[工程案例](docs/cases/README.md) · [历史任务](tasks/README.md#历史任务) |
 
-**12 月 31 日月赛快照联验通过。** Science 四端各 139 项、Lab JS 110 项通过。两档单图均通过下载和复算，并检出隐藏焦点轮廓的负例。两仓九项自查在表列范围内通过，赛事终验待确认。[复验与限制](docs/competition/evidence-navigation.md)
+**12 月 31 日，两仓已发布 0.6.1。** 联验通过 Science 四端各 139 项、Lab JS 115 项及两档浏览器预览和校准。十二月月赛自查采用当天较早的 0.6.0 快照，赛事终验待确认。[联验记录](tasks/history/GS-022.md#lab-061-与三仓联验) · [月赛证据](docs/competition/evidence-navigation.md)
 
 ## 在线体验
 
@@ -26,16 +26,16 @@ GaborSight 是用 MoonBit 开发的视觉心理物理实验与训练项目。可
 
 ## 快速运行与复现
 
-[安装 Science 0.6.1 并运行首个示例](docs/releases/README.md#science-061) · [下载并构建 Lab 0.6.0](docs/releases/README.md#安装勘误)
+[安装 Science 0.6.1 并运行首个示例](docs/releases/README.md#science-061) · [下载并构建 Lab 0.6.1](docs/releases/README.md#lab-061)
 
-以下命令从 Git 克隆复现 12 月 31 日的月赛快照，使用 MoonBit RC3、Python 3 和独立依赖环境。[构建环境](docs/engineering/build.md)
+以下命令从 Git 克隆复现 [0.6.1 联验清单](repositories.tsv)，使用 MoonBit RC3、Node.js、Python 3 和独立依赖环境。[构建环境](docs/engineering/build.md) · [月赛原始命令](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/tasks/active/GS-021.md#lab-最终提交的最小复验)
 
 **Science 示例（Linux / WSL）**
 
 ```sh
 git clone https://github.com/pu-007/gaborsight-science.git
 cd gaborsight-science
-git switch --detach 28e1445ff5a4e4ab8091cda8f16daba34616f307
+git switch --detach f28e559aacc72cfc012bd106563d82be8cbfacdb
 export MOON_WORK=off
 moon run examples/psychometric --target js | python3 validation/psychometric.py
 ```
@@ -47,7 +47,7 @@ moon run examples/psychometric --target js | python3 validation/psychometric.py
 ```sh
 git clone https://github.com/pu-007/gaborsight-lab.git
 cd gaborsight-lab
-git switch --detach 02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0
+git switch --detach 6ef8536578fad01eb49dfc6f2eae13748e142f9d
 export MOON_WORK=off
 moon update
 moon build --target js
@@ -94,7 +94,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 
 ## 发布与版本溯源
 
-12 月 31 日，[Science 0.6.1](docs/releases/README.md#science-061) 已发布。Lab 正在接包。12 月 30 日发布的 [Lab 0.6.0](docs/releases/README.md#lab-060) 依赖 [Science 0.6.0](docs/releases/README.md#science-060)。在线 Demo 和画廊由 Pages 工作流部署。[0.6.0 正式标签与摘要](docs/releases/github/release-manifest.md)
+[Lab 0.6.1](docs/releases/README.md#lab-061) 使用 Mooncakes 上的 [Science 0.6.1](docs/releases/README.md#science-061)。Science 发布源为 `248ecf9`，联验检出的是补入发布证据后的 `f28e559`。Lab 发布源与本次 Pages 部署均为 `6ef8536`。[0.6.0 正式标签与摘要](docs/releases/github/release-manifest.md)
 
 ## 项目故事、协作与赛事材料
 
@@ -122,7 +122,7 @@ python3 -m http.server 4178 --bind 127.0.0.1
 
 GaborSight is an open-source MoonBit project for visual psychophysics and experimental vision training. [Science](https://github.com/pu-007/gaborsight-science) is the standalone calculation library (display geometry, photometry, Gabor/Tumbling-E/crowding/moving layouts, deterministic trial plans, staircase sessions, simulated observers, Weibull fitting); [Lab](https://github.com/pu-007/gaborsight-lab) is the local Rabbita browser application for five training modes, calibration, practice/formal trials, recovery, experiment configuration, history/trends, backup/restore, and JSON/CSV export. Workspace records architecture, failure cases, independent verification, release provenance, and competition material.
 
-[Science 0.6.1](docs/releases/README.md#science-061) was published on 31 December. Its README example printed `2` in a fresh module. [Lab 0.6.0](docs/releases/README.md#安装勘误) depends on Science `0.6.0`.
+[Science 0.6.1](docs/releases/README.md#science-061) and [Lab 0.6.1](docs/releases/README.md#lab-061) were published on 31 December. In a fresh module, the Science README example printed `2`. The Lab package resolved Science `0.6.1` from Mooncakes and passed all 115 JavaScript tests.
 
 In the 31 December competition snapshot, [Science `28e1445`](docs/competition/acceptance-matrix-science.md) passed 22 mathematical-integer and 30 machine-integer proof goals. [Lab `02cbff0`](docs/competition/acceptance-matrix-lab.md) used the published Science `0.6.0` package. Both viewport sizes passed the download and replay checks. The single-target test rejected a hidden focus outline at both sizes. Check [version.json](https://pu-007.github.io/gaborsight-lab/version.json) for the deployed commit.
 

@@ -2,7 +2,7 @@
 
 [发布说明目录](README.md) · [Science v0.6.0 Notes](science-v0.6.0.md) · [Lab v0.6.0 Notes](lab-v0.6.0.md) · [Workspace 发布与版本](../README.md)
 
-[Science v0.6.1 发布溯源](../README.md#science-061)
+[Science v0.6.1 发布溯源](../README.md#science-061) · [Lab v0.6.1 发布溯源](../README.md#lab-061)
 
 本表记录 2026-12-30 由 P5-B 发布管理任务为 `pu-007/gaborsight-science` 与 `pu-007/gaborsight-lab` 创建的 GitHub 正式版本标签、Release、Mooncakes 注册表摘要、发布源提交与验证证据。P5 主任务（GS-017）自身未执行标签/Release 创建，这不表示项目尚无正式 Release。截至当日，两个仓库各有一个 `v0.6.0` 标签，Workspace 无软件版本标签。
 

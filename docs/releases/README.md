@@ -4,7 +4,7 @@
 
 ## 0.6.1 清洁修复
 
-12 月 31 日，Science 已发布 `0.6.1`。Lab 正在接入该包，已发布的 [Lab 0.6.0](#lab-060) 使用 Science `0.6.0`。[Lab 下载与构建](#安装勘误) · [GS-022](../../tasks/active/GS-022.md)
+2026-12-31，Science 和 Lab 均已发布 `0.6.1`。按用途选择[运行科学计算示例](#science-061)或[下载并构建浏览器应用](#lab-061)。[GS-022 联验](../../tasks/history/GS-022.md#lab-061-与三仓联验) · [0.6.0 安装勘误](#安装勘误)
 
 ### Science 0.6.1
 
@@ -21,6 +21,29 @@ moon add pu-007/gaborsight-science@0.6.1
 - **发布源**　[248ecf95255b91c4d6a0b6ed0cbfb8f075c48acf](https://github.com/pu-007/gaborsight-science/tree/248ecf95255b91c4d6a0b6ed0cbfb8f075c48acf)。[主线 CI 52894801362](https://github.com/pu-007/gaborsight-science/actions/runs/52894801362) 与 [标签 CI 52897806433](https://github.com/pu-007/gaborsight-science/actions/runs/52897806433) 均在此提交成功。
 - **GitHub**　标注标签 `v0.6.1` 的对象 `722dde7f77fd6eda283b61e991471536dc623278` 指向上述发布源。[Release 504886100](https://github.com/pu-007/gaborsight-science/releases/tag/v0.6.1) 于 `2026-12-31T04:02:12Z` 发布。
 - **发布后主线**　[f28e559aacc72cfc012bd106563d82be8cbfacdb](https://github.com/pu-007/gaborsight-science/blob/f28e559aacc72cfc012bd106563d82be8cbfacdb/docs/zh-CN/maintenance.md#061-发布证据) 补入发布证据，更新两个独立消费者的依赖。[CI 52898760846](https://github.com/pu-007/gaborsight-science/actions/runs/52898760846) 通过。此提交的改动在发行包之外。
+
+### Lab 0.6.1
+
+在新的 MoonBit 模块根目录下载 Lab 源码，复制到临时目录，按[包内 README](https://github.com/pu-007/gaborsight-lab/blob/6ef8536578fad01eb49dfc6f2eae13748e142f9d/README.md#本地运行)独立构建。打开 <http://127.0.0.1:4178/>，页脚应显示 Lab 与 Science 均为 `0.6.1`。
+
+```sh
+export MOON_WORK=off
+moon update
+moon add pu-007/gaborsight-lab@0.6.1
+lab_source=$(mktemp -d)
+cp -aL -- .mooncakes/pu-007/gaborsight-lab "$lab_source/lab-0.6.1"
+cd "$lab_source/lab-0.6.1"
+moon update
+moon tree
+moon check --deny-warn
+moon test --deny-warn
+moon build
+python3 -m http.server 4178 --bind 127.0.0.1
+```
+
+- **Mooncakes**　[pu-007/gaborsight-lab@0.6.1](https://mooncakes.io/docs/pu-007/gaborsight-lab@0.6.1) 于 `2026-12-31T05:07:17.715945Z` 发布。MIT，未弃用，依赖 Science `0.6.1` 和 Rabbita `0.18.0`。ZIP 共 227 项，压缩 3,553,541 字节，解压 6,125,685 字节，SHA-256 `ebb88e290025883b003b5d3395806906d6863760ea257a2aa79080e91f88a2f6`。
+- **发布源**　[6ef8536578fad01eb49dfc6f2eae13748e142f9d](https://github.com/pu-007/gaborsight-lab/tree/6ef8536578fad01eb49dfc6f2eae13748e142f9d)。同提交 [主 CI 52903148699](https://github.com/pu-007/gaborsight-lab/actions/runs/52903148699)、[quality 52903148737](https://github.com/pu-007/gaborsight-lab/actions/runs/52903148737) 和 [Pages 52903148702](https://github.com/pu-007/gaborsight-lab/actions/runs/52903148702) 成功。公网 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 与本次构建逐字节一致。
+- **GitHub**　标注标签 `v0.6.1` 的对象 `89df4981500b6917b6671841487ea9f316b950b8` 指向上述发布源。[Release 504941451](https://github.com/pu-007/gaborsight-lab/releases/tag/v0.6.1) 于 `2026-12-31T05:15:34Z` 正式发布。[包内变更记录](https://github.com/pu-007/gaborsight-lab/blob/6ef8536578fad01eb49dfc6f2eae13748e142f9d/docs/changelog.md#061-候选)保留发布前的「候选」标题。[标签 CI 52907154898](https://github.com/pu-007/gaborsight-lab/actions/runs/52907154898) 在 12 月 31 日回查时仍在运行。
 
 ## 0.6.0 发布记录
 

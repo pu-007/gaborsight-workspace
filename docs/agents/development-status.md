@@ -5,8 +5,8 @@
 ## 当前基线
 
 - **接手开发**　进入各自工作树，按[工作流](workflow.md#直接分派)核对远端、分支、提交和未提交改动。Workspace 根的 `scripts/status.sh` 可显示本机已检出的仓库。用[联验清单](../../repositories.tsv)查上一次通过的源码组合。
-- **复跑月赛**　[12 月 31 日固定清单](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/repositories.tsv)与 [GS-021](../../tasks/history/GS-021.md#lab-最终提交的最小复验)给出工具链、代码和最小命令。[Science](../releases/README.md#science-060)、[Lab](../releases/README.md#lab-060) 两仓的 0.6.0 发布源和 [Pages 部署版本](https://pu-007.github.io/gaborsight-lab/version.json)可分别核对。
-- **接续发布**　[Science 0.6.1](../releases/README.md#science-061) 已发布，独立安装通过。Lab 正在接包。[GS-022](../../tasks/active/GS-022.md) · [固定脚本](../engineering/release.md#固定脚本)
+- **复跑月赛**　[12 月 31 日固定清单](https://github.com/pu-007/gaborsight-workspace/blob/2bf2265e87c639a6103f844c95ea317f0194f437/repositories.tsv)与 [GS-021](../../tasks/history/GS-021.md#lab-最终提交的最小复验)给出工具链、代码和最小命令。[Science 0.6.0 发布源](../releases/README.md#science-060) · [Lab 0.6.0 发布源及当时的 Pages 部署](../releases/README.md#lab-060)
+- **复跑 0.6.1**　[双仓发布源和安装](../releases/README.md#061-清洁修复) · [GS-022 联验与站点核对](../../tasks/history/GS-022.md#lab-061-与三仓联验) · [固定脚本](../engineering/release.md#固定脚本)
 
 ## 12 月 30 日各阶段交接记录
 

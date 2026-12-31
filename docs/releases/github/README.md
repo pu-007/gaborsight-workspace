@@ -1,6 +1,6 @@
 # GitHub Release Notes 与版本溯源
 
-[Science v0.6.1 的标签、Release 与正式归档](../README.md#science-061)
+v0.6.1 的标签、Release 与正式归档见 [Science](../README.md#science-061) 和 [Lab](../README.md#lab-061)。
 
 本目录保存 2026-12-30 的双仓 `v0.6.0` 标签、Release Notes 来源和发布溯源对应表。Workspace 不创建软件版本标签。
 

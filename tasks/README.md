@@ -4,7 +4,7 @@
 
 ## 当前队列
 
-[GS-022 · 0.6.1 清洁修复与记录整理](active/GS-022.md)　Science 正式包独立安装通过，Lab 正在接包。[发布记录](../docs/releases/README.md#061-清洁修复)
+下一项待安排。[后续规划与未决事项](../GOALS.md#后续规划)
 
 ## 历史任务
 
@@ -12,6 +12,7 @@
 
 | 2026 年 12 月 | 记录 |
 | --- | --- |
+| 31 日 · 0.6.1 | [GS-022 清洁修复、独立安装与三仓联验](history/GS-022.md) · [双仓正式发布](../docs/releases/README.md#061-清洁修复) |
 | 31 日 · 月赛公开快照 | [GS-021 三仓联验、两仓九项自查与 CI 收尾](history/GS-021.md) · [固定提交及复跑](history/GS-021.md#lab-最终提交的最小复验) |
 | 30 日 · 视觉与画廊 | [GS-018 P6 首页与画廊](history/GS-018.md) · [GS-019 P6.1 焦点与窄屏](history/GS-019.md) · [GS-020 P6.2 图源、语言统计和本地集成](history/GS-020.md) |
 | 30 日 · 0.6.0 | [GS-015 干净环境、并发与打包](history/GS-015.md) · [GS-016 Science 发布与 Lab 接包](history/GS-016.md) · [GS-017 Lab 发布、Pages 与清理](history/GS-017.md) · [标签与 Release](../docs/releases/github/README.md) |
