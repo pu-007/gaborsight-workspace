@@ -12,6 +12,8 @@ WSL 文档作者在独立目录 `vision-docs-workspace/`（分支 `pu-007/vision
 
 WSL Linux，MoonBit RC2。`git diff --check`、`moonx scripts/docs.mbtx` 与 remark 本地链接、标题和配图检查通过。逐项核对历史提交链接与 PsychoPy、jsPsych 官方说明，保留原有标题、配图和示例代码块。软件结果沿用各自的复验记录。候选交由 gs-lead 独立复核。
 
+**RC3 复跑。** 从候选 `adb103779ddea6fde5201a77fd02257f1d42444e` 续查。先在空环境复现缺少 `MOON_WORK=off` 和私有 `TMPDIR` 的失败，再补齐[单图复算](../docs/engineering/build.md#单图下载复算)和[十分钟备用步骤](../docs/competition/ten-minute-demo.md)。独立目录中按固定提交构建，WSL Linux 隔离无头 Chromium 通过 0.6.1 两档合成会话重放与 0.6.0 备份回归。Science 帧、拟合和十二月演示的两种证明模型均通过。复查 GitHub 跳转、图例与阈值。PsychoPy 对照只核对一手文档与条件，实验待做。
+
 ## 历史任务
 
 日期和结论按当时提交理解。查找旧版的失败输入、复跑命令和独立复核结果时，按下表进入原记录。正式包另见[发布手册](../docs/engineering/release.md)。

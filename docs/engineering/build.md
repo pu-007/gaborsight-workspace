@@ -28,6 +28,51 @@ python3 -m http.server 4178 --bind 127.0.0.1 --directory gaborsight-lab
 
 访问 <http://127.0.0.1:4178/>。Lab 入口引用 `_build/js/debug/build/cmd/web/web.js`。改 `.mbt` 后重新构建。停止服务用 Ctrl+C。该服务只用于本机，公开部署需独立打包静态文件并处理第三方许可。
 
+## 单图下载复算
+
+这组命令复跑 Lab 0.6.1 的固定合成会话。按[首页的 Lab 本地构建步骤](../../README.md#快速运行与复现)检出 `6ef8536578fad01eb49dfc6f2eae13748e142f9d`，运行到 `moon build --target js` 即可。脚本会启动自己的回环服务。使用同一套 MoonBit RC3 工具链和注册表缓存，准备 Bash、Python 3.10+、`unzip`、`diff` 和 `sha256sum`。来源戳检查会联网查询 Mooncakes。
+
+### 准备无头浏览器
+
+在 WSL Linux 的 Lab 根目录打开 Bash，激活已装 Playwright 的 Python 虚拟环境。首次使用可在仓库外创建环境，安装配套的 Chromium Headless Shell。
+
+```sh
+qa=$(mktemp -d /var/tmp/gs-qa.XXXXXXXX)
+python3 -m venv "$qa/venv"
+source "$qa/venv/bin/activate"
+python -m pip install playwright==1.66.1
+python -m playwright install --only-shell chromium
+```
+
+在同一个终端设置两个绝对路径。下面的 `CHROMIUM` 采用 Playwright 1.66.1 默认的 Linux x86_64 安装位置。自定义缓存时，按 `python -m playwright install --list` 列出的目录改到实际的 Linux 可执行文件。
+
+```sh
+export PYTHON="$(command -v python)"
+export CHROMIUM=~/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell
+"$PYTHON" -I -c 'import playwright.sync_api'
+"$CHROMIUM" --version
+```
+
+### 重放两档单图
+
+下面的命令从已构建的 Lab 0.6.1 根目录运行。`MOON_WORK=off` 让 Lab 解析注册表依赖。校验脚本在私有 `TMPDIR` 中解压 Science，与安装目录逐项比较。先确认来源戳为注册表 `0.6.1`，再用隔离的无头浏览器下载记录并独立重放。
+
+```sh
+export MOON_WORK=off
+TMPDIR=$(mktemp -d /var/tmp/gs.XXXXXXXX)
+export TMPDIR
+stamp="$TMPDIR/science-stamp.json"
+evidence="$TMPDIR/evidence"
+moonx scripts/science-stamp.mbtx check-registry "$PWD" "$stamp"
+moonx tests/single-demo.mbtx "$PWD" "$evidence" "$PYTHON" "$CHROMIUM" "$stamp"
+"$PYTHON" -B tests/recompute_single_session.py \
+  "$evidence/1440x900-dpr1" "$evidence/1920x1080-dpr2" --stamp "$stamp" --mutations
+```
+
+两档的 `a.json` 和 `a.csv` 各有 7 次有效作答、1 次中断。两次反转前的对比度为 0.2 和 0.4。会话 b 没有有效作答，`b.json` 的阈值为 `null`，`b.csv` 的 `threshold` 为空字段，`threshold_reason` 均为 `no_valid_responses`。
+
+在 `$evidence` 下按视口查看下载文件、截图和 `frames.json`。首题只生成居中的 512×512 局部帧。在偶数宽高的缓冲上，中心读点沿两轴各偏半个像素。1440×900、DPR 1 的目标读数为 217，1920×1080、DPR 2 为 218，灰底均为 188。[固定版本的复算判据与反例](https://github.com/pu-007/gaborsight-lab/blob/6ef8536578fad01eb49dfc6f2eae13748e142f9d/docs/testing.md#复跑与下载复算)
+
 ## WSL 无头全量复现
 
 上述本地服务仅供手动预览。自动化在 WSL 内使用 Linux 浏览器，直接运行测试，无需打开个人浏览器或显示窗口。首次安装时在 Workspace 根目录执行以下命令。已有兼容的 Linux Chromium 时可跳过最后一行。

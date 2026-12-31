@@ -51,9 +51,9 @@ python3 -m http.server 4178 --bind 127.0.0.1
 
 ### 安装勘误
 
-以下命令适用于 **0.6.0**。Mooncakes 展示的是打包时的 README。[Science 第 11 行](https://github.com/pu-007/gaborsight-science/blob/9687f4c82bc9e3dfa822293c0aaa899fa19de201/README.md#L11) 仍推荐 `0.5.0` 并称 `0.6.0` 未发布。[Lab 第 64 行](https://github.com/pu-007/gaborsight-lab/blob/12fa03529962718606214f534bcd47a3a263fad4/README.md#L64) 仍链接 `0.5.0`，将 Science 依赖升级列为待发布。请在独立消费者模块根运行对应命令，先执行 `export MOON_WORK=off` 和 `moon update`。
+以下命令适用于 **0.6.0**。Mooncakes 展示的是打包时的 README。[Science 第 11 行](https://github.com/pu-007/gaborsight-science/blob/9687f4c82bc9e3dfa822293c0aaa899fa19de201/README.md?plain=1#L11) 仍推荐 `0.5.0` 并称 `0.6.0` 未发布。[Lab 第 64 行](https://github.com/pu-007/gaborsight-lab/blob/12fa03529962718606214f534bcd47a3a263fad4/README.md?plain=1#L64) 仍链接 `0.5.0`，将 Science 依赖升级列为待发布。请在独立消费者模块根运行对应命令，先执行 `export MOON_WORK=off` 和 `moon update`。
 
-- **Science**　`moon add pu-007/gaborsight-science@0.6.0`。按[首次运行示例](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/README.md#L17-L42) 写好 `moon.pkg` 与 `main.mbt`，执行 `moon run . --target native`。阈值 0.5 应输出 `2`。同一示例在 `0.5.0` 上运行 `moon check --explain` 报 E4021。
+- **Science**　`moon add pu-007/gaborsight-science@0.6.0`。按[首次运行示例](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/README.md?plain=1#L17-L42) 写好 `moon.pkg` 与 `main.mbt`，执行 `moon run . --target native`。阈值 0.5 应输出 `2`。同一示例在 `0.5.0` 上运行 `moon check --explain` 报 E4021。
 - **Lab**　`moon add pu-007/gaborsight-lab@0.6.0` 下载应用源码。在该消费者根目录执行下列命令，复制到新的临时目录单独构建，再访问 <http://127.0.0.1:4178/>。[下载与构建脚本](https://github.com/pu-007/gaborsight-lab/blob/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0/scripts/release.mbtx#L324-L378)
 
 ```sh

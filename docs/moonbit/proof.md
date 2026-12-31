@@ -11,11 +11,11 @@
 | 模型 | 结果 | 证据与范围 |
 | --- | --- | --- |
 | 默认数学整数 | 通过 | `moon prove --deny-warn` 和[门禁脚本](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/validation/prove.mbtx) 均为 frame 18、staircase 2、two_interval 2，共 22 个有效目标。[同提交 CI](https://github.com/pu-007/gaborsight-science/actions/runs/52812847160) |
-| 附加机器整数 | 通过 | 本地全仓 frame 19、staircase 2、two_interval 9，共 30 个有效目标。三份报告均为 `success`，失败列表为空。[求解配置及复现](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/proof.md#L54-L77) |
+| 附加机器整数 | 通过 | 本地全仓 frame 19、staircase 2、two_interval 9，共 30 个有效目标。三份报告均为 `success`，失败列表为空。[求解配置及复现](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/proof.md?plain=1#L54-L77) |
 
 旧版 [b9a7f75](https://github.com/pu-007/gaborsight-science/blob/b9a7f75949ed75535c64bcc38fb297b44d4dbb18/frame/index.mbtp#L122-L158) 默认 22 项通过。机器整数复跑全仓仍为 65 个有效、2 个超时，均在 `pixel_in_buffer`，分别涉及下一行起点的可表示性与面积上界。超时没有给出越界输入。求解器会拆分未解决的目标，不能按拆分后的总数比较契约强弱。[GS-007](../../tasks/history/GS-007.md) 的 5 个超时属于更早一轮。
 
-宽高为正、面积可用 Int32 表达、缓冲长度等于面积且至多 4,194,304、行列合法时，下一行起点等于当前行起点加一行宽度。[新增断言](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/frame/index.mbtp#L122-L160) 在乘法前显式证明这个等式，沿用原前提和严格上界。四端各通过 3 个 `GS-010` 测试。取宽、高、长度均为 1，正确末索引为 0。若将末列加一或允许行号等于高度，索引会达到 1。Science 修复时两种变体在两模型下均各有 1 个超时，具体越界由这个算例给出。[负对照](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/proof.md#L85-L89)
+宽高为正、面积可用 Int32 表达、缓冲长度等于面积且至多 4,194,304、行列合法时，下一行起点等于当前行起点加一行宽度。[新增断言](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/frame/index.mbtp#L122-L160) 在乘法前显式证明这个等式，沿用原前提和严格上界。四端各通过 3 个 `GS-010` 测试。取宽、高、长度均为 1，正确末索引为 0。若将末列加一或允许行号等于高度，索引会达到 1。Science 修复时两种变体在两模型下均各有 1 个超时，具体越界由这个算例给出。[负对照](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/proof.md?plain=1#L85-L89)
 
 在固定提交的 Science 根启动新的 Bash 会话，确认 `MOON_HOME` 指向 RC3 工具链，`MOON_PROVE_PRELUDE_OVERRIDE` 初始为空。对照各目录 `verif/frame/frame.proof.json` 和生成的 WhyML，单独记录每次退出码与超时位置。
 

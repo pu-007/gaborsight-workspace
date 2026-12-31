@@ -5,7 +5,9 @@
 
 先打开[在线 Demo](https://pu-007.github.io/gaborsight-lab/)，在页脚核对部署版本。当前双仓版本为 0.6.1。复跑本页十二月自查时，使用下列固定提交和当时的注册表 Science 0.6.0。[现行安装方法](../releases/README.md#061-清洁修复)
 
-**离线准备**　在 Linux / WSL 准备 MoonBit `0.1.20261218` / RC3、Python 3、Node.js、Linux Chromium Headless Shell 与已构建的 Lab 静态服务。记录当前完整 SHA 和工作树状态。按各节说明在 Science 或 Lab 根目录运行。用全新浏览器上下文导入 Lab 合成备份 `tests/fixtures/backup/current-backup.json`，便于展示多条历史。耗时较长或网络不可用时，改用各节给出的报告与截图。
+**联网准备**　在 WSL Linux 准备 MoonBit `0.1.20261218` / RC3、C 编译器、Node.js、Python 3.10+ 和 Z3 4.15.4。分别检出下列两个固定提交，记录完整 SHA 和工作树状态。在两个仓的终端都执行 `export MOON_WORK=off`。提前完成第 6 节的构建、来源戳核对与备份回归，以及第 8 节的依赖下载。
+
+**离线演示**　在已构建的 Lab 根目录运行 `python3 -m http.server 4178 --bind 127.0.0.1`。用全新浏览器上下文导入 Lab 合成备份 `tests/fixtures/backup/current-backup.json`，便于展示多条历史。耗时较长或网络不可用时，改用各节给出的报告与截图。
 
 **十二月演示快照**　12 月 31 日复核的 [Science `28e1445`](https://github.com/pu-007/gaborsight-science/tree/28e1445ff5a4e4ab8091cda8f16daba34616f307) 与 [Lab `02cbff0`](https://github.com/pu-007/gaborsight-lab/tree/02cbff04b7c4024aec1ef24fbbc688f70ac1f7a0) 是发布后的源码。现场以 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 为准。下文单图入口、配置和历史备用图来自 P6 `dc51642`，三图结果图来自 `a7c861e`。两档单图下载复算通过，两档均能检出隐藏结果焦点轮廓的负例。[Lab 反例](acceptance-matrix-lab.md#单图失败与工作流范围) · [0.6.0 安装勘误](../releases/README.md#安装勘误)
 
@@ -50,10 +52,10 @@ moon run examples/generate_stimulus --target native | python3 validation/frame.p
 Exact gray8 matches: 42461
 ```
 
-讲解：同一个“3”在 `Wavelengths(3.0)` 和 `Sigmas(3.0)` 中走不同分支；七个合成
-场景的 42,461 个 gray8 字节由独立 Python 参考逐字节匹配，比较的是原始缓冲而非
-截图。打开 [Science Quickstart](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/quickstart.md#L56-L71)
-里的 `oblique` 图，解释灰度码 `218` 和 `188`。
+`Wavelengths(3.0)` 和 `Sigmas(3.0)` 用同一个数字表示不同的间距。独立 Python 参考逐字节核对七个合成场景的原始缓冲。管道输出校验汇总。要看灰度码，先读 [Expected Output](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/quickstart.md#expected-output)，或在管道中加入 `tee frame.txt`，查看 `center` 和 `flat` 下以 `2 2` 开头的行。
+
+- **中心值算例**　两帧均为 5×5、2 cpd、`Nearest` 量化。`center` 的中心线性光 0.7 经 sRGB 编码得到灰度码 218。`flat` 对比度为零，背景 0.5 对应 188。
+- **斜纹图**　同页下方的 `oblique` 是另一帧，240×176、4.5 cpd、方向 33°、相位 57°，使用 `Bayer4` 抖动。看条纹走向与偏离画面中心的位置。
 
 失败备用：直接打开 [Science 帧示例](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/frame/README.mbt.md) 的图与诊断，或
 [Science Quickstart](https://github.com/pu-007/gaborsight-science/blob/28e1445ff5a4e4ab8091cda8f16daba34616f307/docs/quickstart.md)。
@@ -121,17 +123,27 @@ Lab 的 `http://127.0.0.1:4178/`：指出「第一次使用？」说明与快速
 
 1. 预览显示记录总数、可导入/已存在/冲突/损坏计数；取消不修改任何键。
 2. 确认后只写入只读导入命名空间，不覆盖实时训练槽位；再次导入幂等。
-3. 在历史中心查看只读记录并导出。另打开 [0.6.1 固定单图下载样例](https://github.com/pu-007/gaborsight-lab/blob/6ef8536578fad01eb49dfc6f2eae13748e142f9d/docs/testing.md#复跑与下载复算)，按 0.2 和 0.4 两次反转手算几何平均，再核对独立重放结果约 0.282843。
+3. 在历史中心查看只读记录并导出。另打开 [0.6.1 固定单图下载样例](../engineering/build.md#单图下载复算)，按 0.2 和 0.4 两次反转手算几何平均，再核对独立重放结果约 0.282843。
 
-命令行备用（在已构建的 Lab 源码根，使用 Linux 无头 Chromium 和 Playwright 1.66.0）：
+**联网核对来源。** 在 Lab `02cbff0` 根目录，准备 `unzip`、`diff` 和 `sha256sum`。按[无头环境准备](../engineering/build.md#准备无头浏览器)安装 Playwright 1.66.1 和 Linux Chromium Headless Shell，设置 `PYTHON`、`CHROMIUM` 两个绝对路径。这里只复跑十二月快照的备份组。单图回归另用上面的 0.6.1 入口。
 
 ```sh
+export MOON_WORK=off
+TMPDIR=$(mktemp -d /var/tmp/gs.XXXXXXXX)
+export TMPDIR
+moon update
+moon build --target js
 moonx scripts/science-stamp.mbtx check-registry "$PWD" "$PWD/_build/science-stamp.json"
-python -B tests/quality_all.py "$PWD" "$PWD/_build/backup-demo" \
+```
+
+检查输出中的 `registry` 和 `0.6.0`。这一步调用 `moon view`，保存的来源戳只配合这次构建使用。保持同一终端，在演示前运行下段，现场可直接打开保存的结果。
+
+```sh
+CHROMIUM_PATH="$CHROMIUM" "$PYTHON" -B tests/quality_all.py "$PWD" "$PWD/_build/backup-demo" \
   --stamp "$PWD/_build/science-stamp.json" --groups backup
 ```
 
-结果预期：`backup: ok`。展示 [Workspace 备份预览图](../images/backup-preview.webp)（若现场无服务）；
+预期看到 `backup: ok`，汇总保存在 `_build/backup-demo/summary.json`。展示 [Workspace 备份预览图](../images/backup-preview.webp)（若现场无服务）；
 说明导入失败会逆序回滚、隔离原件不进入趋势/恢复、同标识不同内容不覆盖。
 
 ## 7. 8:30–9:30 MoonBit 类型、证明和 AI 发现的反例（1 分钟）

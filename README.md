@@ -13,7 +13,7 @@ GaborSight 是基于 MoonBit 的跨平台视觉心理物理学实验工具链。
 
 **怎样核对结果？** 在固定的 2 cpd（每度两个周期）合成样例中，7 次有效作答依次为「对、对、对、错、对、对、对」。第 1 次答对后另有 1 次中断。
 
-对比度从 0.4 降到 0.2，回到 0.4，再降到 0.2。调节方向改变了两次，这叫反转。取两次反转处的对比度，几何平均为 `√(0.2 × 0.4) ≈ 0.282843`。独立 Python 脚本会按同一组输入重放下载记录。你自己的结果随作答而变。[复跑这个样例](https://github.com/pu-007/gaborsight-lab/blob/6ef8536578fad01eb49dfc6f2eae13748e142f9d/docs/testing.md#复跑与下载复算)
+对比度从 0.4 降到 0.2，回到 0.4，再降到 0.2。调节方向改变了两次，这叫反转。取两次反转处的对比度，几何平均为 `√(0.2 × 0.4) ≈ 0.282843`。独立 Python 脚本会按同一组输入重放下载记录。你自己的结果随作答而变。[复跑这个样例](docs/engineering/build.md#单图下载复算)
 
 ![GaborSight Lab P6 首页：统一品牌导航、探索视觉感知主行动、实验原理预览与五模式实验大厅入口（1440×900 合成无头截图）](docs/images/p6-home-1440.webp)
 
@@ -33,7 +33,7 @@ GaborSight 是基于 MoonBit 的跨平台视觉心理物理学实验工具链。
 
 **当前版本为 0.6.1。** 可以直接[安装 Science 并运行首个示例](docs/releases/README.md#science-061)。输入对比度阈值 `0.5`，应输出对比敏感度 `2`。也可以[下载 Lab 源码包](docs/releases/README.md#lab-061)。
 
-从 Git 复现时，以下两组命令可独立运行。按[联验清单](repositories.tsv)固定提交，准备 MoonBit RC3、Node.js、Python 3 和独立依赖环境。[构建说明](docs/engineering/build.md)
+从 Git 复现时，以下两组命令可独立运行。按[联验清单](repositories.tsv)固定提交，准备 MoonBit RC3、C 编译器、Node.js、Python 3.10+ 和独立依赖环境。[构建说明](docs/engineering/build.md)
 
 **Science 示例（Linux / WSL）**
 
@@ -45,7 +45,9 @@ export MOON_WORK=off
 moon run examples/psychometric --target js | python3 validation/psychometric.py
 ```
 
-固定种子与已知 Weibull 观察者下应报告 7 次模拟试次、192 条拟合观测、约 `0.476011` 的拟合阈值。首帧示例 `moon run examples/generate_stimulus --target native | python3 validation/frame.py` 的末行应为 `Exact gray8 matches: 42461`。[Quickstart](https://github.com/pu-007/gaborsight-science/blob/main/docs/quickstart.md) · [Windows MSVC 说明](https://github.com/pu-007/gaborsight-science/blob/main/docs/quickstart.md#windows-native-builds)
+同一行输出有两个 `threshold`。`estimate=Estimated threshold=0.447213595499958` 是 7 次模拟试次的阶梯估计。`fit threshold=0.476011108662` 是另用 192 条观测拟合出的 Weibull 尺度 T。上面的 Lab 单图样例用固定作答计算，得到约 0.282843。
+
+首帧示例 `moon run examples/generate_stimulus --target native | python3 validation/frame.py` 的末行应为 `Exact gray8 matches: 42461`。[Quickstart](https://github.com/pu-007/gaborsight-science/blob/main/docs/quickstart.md) · [Windows MSVC 说明](https://github.com/pu-007/gaborsight-science/blob/main/docs/quickstart.md#windows-native-builds)
 
 **Lab 本地构建（另开 Linux / WSL 终端）**
 
@@ -59,7 +61,7 @@ moon build --target js
 python3 -m http.server 4178 --bind 127.0.0.1
 ```
 
-打开 <http://127.0.0.1:4178/>，按[在线体验](#在线体验)的步骤操作。上面的 Science 示例用合成观察者拟合曲线。单图下载样例则从两次反转估计阈值，两者的输入和估计方法各不相同。
+打开 <http://127.0.0.1:4178/>，按[在线体验](#在线体验)的步骤操作。自动复算固定样例时，运行到 `moon build --target js` 即可。接着按[单图下载复算](docs/engineering/build.md#单图下载复算)准备无头浏览器并核对来源戳。
 
 ## 真实应用画面
 

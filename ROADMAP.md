@@ -9,12 +9,12 @@ GaborSight 是基于 MoonBit 的跨平台视觉心理物理学实验工具链。
 在[单图实验](README.md#在线体验)中，Science 根据参数生成 Gabor 条纹。Lab 显示两个时段，问你哪一段有条纹。有效作答决定下一题的对比度。Lab 调用 Mooncakes 发布的 Science 包，把每次尝试、当时的校准和阶梯变化一起保存。两个仓库都已发布 0.6.1。[安装与联验](PROGRESS.md)
 
 - **换后端，能重建同一幅图吗？** Science 的同一份 MoonBit 源码在 Native、JavaScript、Wasm 与 Wasm GC 上各通过 139 项测试。在十二月的专项复验中，独立 Python 参考逐字节核对过[七个场景的 42,461 个灰度码](tasks/history/GS-014.md#science-集成内容与验证)。三图另有 226,367 个灰度码的[复验记录](tasks/history/GS-014.md#science-三图源码与读图)。
-- **能从导出文件查出哪次回答改变了结果吗？** 固定样例里有 1 次中断、7 次有效作答。独立脚本用已知输入核对 JSON 和 CSV，重放两次反转，得到对比度阈值约 0.282843。另一组没有有效作答，阈值为空。[单图复算](https://github.com/pu-007/gaborsight-lab/blob/6ef8536578fad01eb49dfc6f2eae13748e142f9d/docs/testing.md#复跑与下载复算)
+- **能从导出文件查出哪次回答改变了结果吗？** 固定样例里有 1 次中断、7 次有效作答。独立脚本用已知输入核对 JSON 和 CSV，重放两次反转，得到对比度阈值约 0.282843。另一组没有有效作答，JSON 阈值为 `null`，CSV 对应字段留空。[单图复算](docs/engineering/build.md#单图下载复算)
 - **哪些错误可以事先排除？** 在契约前提下，Science 用 Z3 检查帧索引、阶梯单步和两时段计划中的离散规则。数学整数和机器整数模型分别通过 22、30 个目标。浮点数和图像另做数值对照。[契约范围](docs/moonbit/proof.md) · [数值参考](docs/verification/numerical.md)
 
 ## 正在做 · 跨后端复现页
 
-该页仍在开发，尚待验证与上线。目标是让读者选定同一组参数，看到各后端的原始输出、误差位置和复跑方法。0.6.1 的复现入口是[命令行示例](README.md#快速运行与复现)。现有[视觉科学画廊](https://pu-007.github.io/gaborsight-lab/gallery/)可用于读图和教学。
+2026 年 12 月 31 日复核时，页面正在集成验证。目标是让读者选定同一组参数，看到各后端的原始输出、误差位置和复跑方法。0.6.1 的复现入口是[命令行示例](README.md#快速运行与复现)。现有[视觉科学画廊](https://pu-007.github.io/gaborsight-lab/gallery/)可用于读图和教学。
 
 ## 与同类工具如何选择
 
@@ -39,4 +39,4 @@ GaborSight 是基于 MoonBit 的跨平台视觉心理物理学实验工具链。
 
 ## English
 
-GaborSight is a cross-platform toolkit for reproducible visual psychophysics in MoonBit. [Science](https://github.com/pu-007/gaborsight-science) provides the reusable computation library. [Lab](https://github.com/pu-007/gaborsight-lab) uses the published package for interactive experiments and teaching. Both are available at 0.6.1. The cross-backend reproduction page is in development. A matched PsychoPy comparison, Bayesian adaptive methods and traceable reports are proposals. [Current examples](README.md#english) · [Verification records](PROGRESS.md)
+GaborSight is a cross-platform toolkit for reproducible visual psychophysics in MoonBit. [Science](https://github.com/pu-007/gaborsight-science) provides the reusable computation library. [Lab](https://github.com/pu-007/gaborsight-lab) uses the published package for interactive experiments and teaching. Both are available at 0.6.1. At the 31 December 2026 review, the cross-backend reproduction page was undergoing integration checks. A matched PsychoPy comparison, Bayesian adaptive methods and traceable reports are proposals. [Current examples](README.md#english) · [Verification records](PROGRESS.md)
