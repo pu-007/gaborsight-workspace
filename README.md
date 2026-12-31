@@ -31,7 +31,9 @@ GaborSight 是基于 MoonBit 的跨平台视觉心理物理学实验工具链。
 
 ## 快速运行与复现
 
-**当前版本为 0.6.1。** 可以直接[安装 Science 并运行首个示例](docs/releases/README.md#science-061)。输入对比度阈值 `0.5`，应输出对比敏感度 `2`。也可以[下载 Lab 源码包](docs/releases/README.md#lab-061)。
+打开 [Gabor 跨平台复现](https://pu-007.github.io/gaborsight-lab/repro/)，把方向改为 45°，切换后端查看差异图。下载 JSON 可逐像素核对浏览器实算结果与构建时生成的 Native 参考。这是 Lab 0.6.1 发布后新增的在线演示。
+
+**当前发布包版本为 0.6.1。** 可以直接[安装 Science 并运行首个示例](docs/releases/README.md#science-061)。输入对比度阈值 `0.5`，应输出对比敏感度 `2`。也可以[下载 Lab 源码包](docs/releases/README.md#lab-061)。
 
 从 Git 复现时，以下两组命令可独立运行。按[联验清单](repositories.tsv)固定提交，准备 MoonBit RC3、C 编译器、Node.js、Python 3.10+ 和独立依赖环境。[构建说明](docs/engineering/build.md)
 
@@ -112,6 +114,8 @@ python3 -m http.server 4178 --bind 127.0.0.1
 GaborSight is a cross-platform toolkit for reproducible visual psychophysics in MoonBit.
 
 In the [online demo](https://pu-007.github.io/gaborsight-lab/), choose which of two intervals contained a striped target. Each valid response updates the contrast staircase. Export JSON and CSV to trace the estimate back to the reversals.
+
+The [cross-backend demo](https://pu-007.github.io/gaborsight-lab/repro/) went online after the Lab 0.6.1 release. Compare pixels computed in your browser with the Native reference generated at build time.
 
 [Science](https://github.com/pu-007/gaborsight-science) is the reusable computation library. [Lab](https://github.com/pu-007/gaborsight-lab) is an interactive browser app for experiments and teaching. Lab 0.6.1 uses the published Science 0.6.1 package. Run the [fixed-seed example](https://github.com/pu-007/gaborsight-science/blob/main/docs/examples.md) independently, or use this workspace to find the [roadmap](ROADMAP.md) and [verification records](PROGRESS.md). The synthetic examples exercise software. Physical display measurements and clinical effectiveness remain unverified.
 

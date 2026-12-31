@@ -2,9 +2,15 @@
 
 [首页](README.md) · [任务索引](tasks/README.md) · [当前目标](GOALS.md) · [路线图](ROADMAP.md) · [发布与安装](docs/releases/README.md)
 
+## 跨后端复现页上线 · 12 月 31 日
+
+Lab 0.6.1 发布后，[Gabor 跨平台复现](https://pu-007.github.io/gaborsight-lab/repro/)随提交 `7bd555108aa2d87c48dfe6f19957be2a11a655a5` 上线，使用注册表 Science 0.6.1。[Pages 部署记录](https://github.com/pu-007/gaborsight-lab/actions/runs/52958319235)
+
+北京时间 19:51，独立复核者在 WSL Linux 隔离无头 Chromium 中下载全部 12 个合成预设的 JSON。JavaScript、Wasm 和 Wasm GC 共 331,776 个灰度值均与独立运行的 Native 程序输出一致。页面上的 Native 参考在构建时生成。此次复核只覆盖该浏览器环境下的计算结果。
+
 ## 0.6.1 发布与联验 · 12 月 31 日
 
-[Science 和 Lab 0.6.1](docs/releases/README.md#061-清洁修复) 均已发布。Science 的 364 个文件对应发布源 `248ecf9`，新模块中输入对比度阈值 `0.5`，首页示例输出对比敏感度 `2`。Lab 的 227 个文件对应 `6ef8536`，下载源码独立构建与 Git 检出的 `web.js` 一致。线上 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 与该提交构建的站点一致。
+[Science 和 Lab 0.6.1](docs/releases/README.md#061-清洁修复) 均已发布。Science 的 364 个文件对应发布源 `248ecf9`，新模块中输入对比度阈值 `0.5`，首页示例输出对比敏感度 `2`。Lab 的 227 个文件对应 `6ef8536`，下载源码独立构建与 Git 检出的 `web.js` 一致。发包时的线上 [version.json](https://pu-007.github.io/gaborsight-lab/version.json) 与该提交构建的站点一致。
 
 [联验清单](repositories.tsv) 采用 Science 发布后主线 `f28e559` 和 Lab `6ef8536`。Science 四端各 139/139，数学整数与机器整数分别通过 22、30 个证明目标。Lab 解析注册表 Science `0.6.1`，JS 115/115。本轮 Workspace 用 Linux 无头 Chromium 在 360 和 1200 两档宽度验证预览与校准，另做了站点冒烟检查。
 
